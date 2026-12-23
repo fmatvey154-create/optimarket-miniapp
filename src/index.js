@@ -1,5 +1,13 @@
 const APP_URL = "https://optimarket-miniapp.optimarket.workers.dev/";
-const ALLOWED_CATEGORIES = new Set(["robux", "game_item", "fastonate"]);
+const GAME_CATEGORIES = {
+roblox:["limited_item","game_item","design_service","coaching","robux","fastonate"],
+fortnite:["official_gift","coaching","creative_service"],brawl:["coaching","creative_service"],genshin:["coaching","creative_service"],
+minecraft:["server_items","server_resources","server_armor","server_tools","server_pets","building","maps","textures"],
+standoff:["coaching","creative_service"],cs2:["steam_items","coaching","creative_service"],pubg:["coaching","creative_service"],
+dota:["steam_items","coaching","creative_service"],freefire:["coaching","creative_service"],valorant:["official_gift","coaching"],
+telegram:["collectible_gifts","creative_service"],gta6:["activation_key","digital_copy","physical_copy","guides"]
+};
+const ALLOWED_GAMES = new Set(Object.keys(GAME_CATEGORIES));
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -91,9 +99,11 @@ export default {
     if (url.pathname === "/api/listings" && request.method === "GET") {
       const category = url.searchParams.get("category");
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 30, 1), 50);
-      let query = "SELECT l.id, l.category, l.title, l.description, l.price_minor, l.currency, l.game_name, l.image_url, l.created_at, u.username AS seller_username FROM listings l JOIN users u ON u.id=l.seller_id WHERE l.status='active'";
+      let query = "SELECT l.id, l.category, l.game_slug, l.title, l.description, l.price_minor, l.currency, l.game_name, l.image_url, l.image_urls, l.created_at, u.username AS seller_username FROM listings l JOIN users u ON u.id=l.seller_id WHERE l.status='active'";
       const values = [];
-      if (category && ALLOWED_CATEGORIES.has(category)) { query += " AND l.category=?"; values.push(category); }
+      const game = url.searchParams.get("game");
+      if (game && ALLOWED_GAMES.has(game)) { query += " AND l.game_slug=?"; values.push(game); }
+      if (category) { query += " AND l.category=?"; values.push(category); }
       query += " ORDER BY l.created_at DESC LIMIT ?";
       values.push(limit);
       const result = await env.DB.prepare(query).bind(...values).all();
@@ -109,16 +119,17 @@ export default {
       if (auth.error) return auth.error;
       let body;
       try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
-      const { category, title, description = "", price, gameName = null, imageUrl = null } = body || {};
-      if (!ALLOWED_CATEGORIES.has(category)) return json({ error: "Unsupported category" }, 400);
+      const { gameSlug, category, title, description = "", price, gameName = null, imageUrl = null, imageUrls = [] } = body || {};
+      if (!ALLOWED_GAMES.has(gameSlug) || !GAME_CATEGORIES[gameSlug].includes(category)) return json({ error: "Unsupported game category" }, 400);
       if (typeof title !== "string" || title.trim().length < 3 || title.trim().length > 80) return json({ error: "Title must be 3–80 characters" }, 400);
       if (typeof description !== "string" || description.length > 1000) return json({ error: "Description is too long" }, 400);
       const amount = Number(price);
       if (!Number.isFinite(amount) || amount < 0 || amount > 1000000) return json({ error: "Invalid price" }, 400);
-      if (imageUrl && (typeof imageUrl !== "string" || !/^https:\/\//i.test(imageUrl))) return json({ error: "Image must use HTTPS" }, 400);
+      if (imageUrl && (typeof imageUrl !== "string" || !imageUrl.startsWith("https://"))) return json({ error: "Image must use HTTPS" }, 400);
+      if (!Array.isArray(imageUrls) || imageUrls.length > 10 || imageUrls.some(url => typeof url !== "string" || !url.startsWith("https://"))) return json({ error: "Up to 10 HTTPS image URLs are allowed" }, 400);
       const id = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO listings (id,seller_id,category,title,description,price_minor,currency,game_name,image_url) VALUES (?,?,?,?,?,?,?,?,?)")
-        .bind(id, auth.user.id, category, title.trim(), description.trim(), Math.round(amount * 100), "RUB", typeof gameName === "string" ? gameName.slice(0,80) : null, imageUrl || null).run();
+      await env.DB.prepare("INSERT INTO listings (id,seller_id,category,game_slug,title,description,price_minor,currency,game_name,image_url,image_urls) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(id, auth.user.id, category, gameSlug, title.trim(), description.trim(), Math.round(amount * 100), "RUB", typeof gameName === "string" ? gameName.slice(0,80) : null, imageUrl || (imageUrls[0] || null), JSON.stringify(imageUrls.length ? imageUrls : (imageUrl ? [imageUrl] : []))).run();
       return json({ ok: true, id }, 201);
     }
     if (url.pathname === "/api/favorites" && request.method === "POST") {
