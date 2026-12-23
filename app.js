@@ -178,7 +178,9 @@ async function loadListings(category="",game=""){
     listingsGrid.innerHTML=items.map(item=>{
       const imageSource=item.image_url||('assets/games/'+(item.game_slug||'roblox')+'.svg');const image='<img src="'+escapeText(imageSource)+'" alt="" loading="lazy">';
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
-      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(item.category==="robux"?"ДОНАТ РОБУКСОВ":item.category==="fastonate"?"FASTOnATE":item.category==="game_item"?"ПРЕДМЕТЫ ПЛЕЙСОВ":item.category==="pass"?"ПАСС":"ДРУГОЕ")+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||"Roblox")+'</small><strong>'+price+'</strong></div></article>';
+      const categoryLabel=(categories[item.game_slug]||[]).find(([key])=>key===item.category)?.[1]||item.category;
+      const gameLabel=({roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"})[item.game_slug]||"Игра";
+      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><strong>'+price+'</strong></div></article>';
     }).join("");
   }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
