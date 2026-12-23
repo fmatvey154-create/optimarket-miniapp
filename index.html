@@ -45,6 +45,80 @@
       </button>
     </section>
   </main>
+
+  <nav class="bottom-dock" aria-label="Главное меню">
+    <button class="dock-button dock-create" id="createButton" aria-label="Создать объявление"><span>＋</span></button>
+    <button class="dock-button" id="dockProfileButton" aria-label="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"/></svg></button>
+    <button class="dock-button" id="settingsButton" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.3.8l-.2 1.5h-2.2l-.4-1.4a7.5 7.5 0 0 1-1.7 0l-.8 1.2-2-.9.2-1.5a7.6 7.6 0 0 1-1.2-1.2l-1.5.2-.8-2 1.2-.8a7.5 7.5 0 0 1 0-1.7l-1.2-.8.9-2 1.5.2a7.6 7.6 0 0 1 1.2-1.2l-.2-1.5 2-.8.8 1.2a7.5 7.5 0 0 1 1.7 0l.8-1.2 2 .9-.2 1.5a7.6 7.6 0 0 1 1.2 1.2l1.5-.2.8 2-1.2.8a7.5 7.5 0 0 1 0 1.7Z"/></svg></button>
+  </nav>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close="authModal" aria-label="Закрыть">×</button>
+      <div class="sheet-kicker">АККАУНТ OPTIMARKET</div>
+      <h2 id="authTitle">Войди в свой аккаунт</h2>
+      <p class="sheet-description">Сохраняй избранное, публикуй объявления и управляй покупками.</p>
+      <div class="auth-providers">
+        <button class="provider-button" data-provider="Google"><span class="provider-mark google-mark">G</span>Продолжить с Google</button>
+        <button class="provider-button" data-provider="Яндекс"><span class="provider-mark yandex-mark">Я</span>Продолжить с Яндексом</button>
+        <button class="provider-button" data-provider="Telegram"><span class="provider-mark telegram-mark">➤</span>Продолжить с Telegram</button>
+      </div>
+      <div class="or-divider"><span>или по электронной почте</span></div>
+      <form id="emailAuthForm" class="email-form">
+        <label for="authEmail">Электронная почта</label>
+        <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
+        <button class="primary-action" type="submit">Продолжить по почте</button>
+      </form>
+      <p class="fine-print">Безопасная авторизация появится после подключения провайдеров.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close="settingsModal" aria-label="Закрыть">×</button>
+      <div class="sheet-kicker">ПЕРСОНАЛИЗАЦИЯ</div>
+      <h2 id="settingsTitle">Настройки</h2>
+      <div class="setting-row">
+        <div><strong>Тема оформления</strong><small>Выбери настроение интерфейса</small></div>
+        <div class="theme-switch">
+          <button class="theme-choice active" data-theme="dark">Тёмная</button>
+          <button class="theme-choice" data-theme="light">Светлая</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><strong>Зелёное свечение</strong><small>Неоновая подсветка элементов</small></div>
+        <button class="toggle-switch active" id="glowToggle" role="switch" aria-checked="true" aria-label="Зелёное свечение"></button>
+      </div>
+      <div class="setting-row">
+        <div><strong>Стеклянные эффекты</strong><small>Прозрачность и размытие панелей</small></div>
+        <button class="toggle-switch active" id="glassToggle" role="switch" aria-checked="true" aria-label="Стеклянные эффекты"></button>
+      </div>
+      <div class="setting-row">
+        <div><strong>Анимации</strong><small>Плавные переходы и движение</small></div>
+        <button class="toggle-switch active" id="motionToggle" role="switch" aria-checked="true" aria-label="Анимации"></button>
+      </div>
+      <button class="secondary-action" id="resetSettings">Сбросить настройки</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="createModal" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close="createModal" aria-label="Закрыть">×</button>
+      <div class="sheet-kicker">ТОРГОВАЯ ПЛОЩАДКА</div>
+      <h2 id="createTitle">Создать объявление</h2>
+      <p class="sheet-description">Выбери, что хочешь выставить на продажу.</p>
+      <div class="create-options">
+        <button data-create="Роблокс аккаунт">♙ <span>Роблокс аккаунт</span><b>↗</b></button>
+        <button data-create="Пасс">✧ <span>Пасс</span><b>↗</b></button>
+        <button data-create="Донат робуксов">R$ <span>Донат робуксов</span><b>↗</b></button>
+        <button data-create="Предмет плейса">◇ <span>Предмет плейса</span><b>↗</b></button>
+      </div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
