@@ -1,5 +1,5 @@
 const APP_URL = "https://optimarket-miniapp.optimarket.workers.dev/";
-const ALLOWED_CATEGORIES = new Set(["pass", "game_item", "other"]);
+const ALLOWED_CATEGORIES = new Set(["robux", "game_item", "fastonate"]);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
