@@ -146,6 +146,135 @@ export default {
         .bind(id, auth.user.id, category, gameSlug, title.trim(), description.trim(), Math.round(amount * 100), "RUB", typeof gameName === "string" ? gameName.slice(0,80) : null, imageUrl || (imageUrls[0] || null), JSON.stringify(imageUrls.length ? imageUrls : (imageUrl ? [imageUrl] : []))).run();
       return json({ ok: true, id }, 201);
     }
+
+    if (url.pathname === "/api/me" && request.method === "GET") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      const userId = auth.user.id;
+      const stats = await env.DB.prepare(
+        "SELECT COUNT(*) AS review_count, ROUND(AVG(rating),2) AS rating FROM reviews WHERE target_user_id=?"
+      ).bind(userId).first();
+      const trades = await env.DB.prepare(
+        "SELECT SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed, COUNT(*) AS total FROM orders WHERE buyer_id=? OR seller_id=?"
+      ).bind(userId, userId).first();
+      return json({ user: { id: userId, username: auth.user.username || null, displayName: [auth.user.first_name, auth.user.last_name].filter(Boolean).join(" ") }, rating: stats?.rating ?? null, reviewCount: stats?.review_count ?? 0, completedTrades: trades?.completed ?? 0, totalTrades: trades?.total ?? 0 });
+    }
+    if (url.pathname === "/api/orders" && request.method === "POST") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+      if (!body?.listingId || typeof body.listingId !== "string") return json({ error: "listingId is required" }, 400);
+      const listing = await env.DB.prepare("SELECT id,seller_id,price_minor,currency,status FROM listings WHERE id=?").bind(body.listingId).first();
+      if (!listing || listing.status !== "active") return json({ error: "Объявление недоступно" }, 404);
+      if (listing.seller_id === auth.user.id) return json({ error: "Нельзя купить собственное объявление" }, 400);
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO orders (id,listing_id,buyer_id,seller_id,amount_minor,currency,payment_status,status) VALUES (?,?,?,?,?,?,'pending','awaiting_payment')")
+        .bind(id, listing.id, auth.user.id, listing.seller_id, listing.price_minor, listing.currency || "RUB").run();
+      return json({ ok: true, orderId: id, status: "awaiting_payment", checkoutAvailable: false, message: "Приём платежей ещё не подключён. Деньги не списаны, продавец не может передать товар." }, 201);
+    }
+    if (url.pathname === "/api/orders" && request.method === "GET") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      const rows = await env.DB.prepare(
+        "SELECT o.*, l.title AS listing_title, l.image_url, CASE WHEN o.buyer_id=? THEN su.username ELSE bu.username END AS other_username FROM orders o JOIN listings l ON l.id=o.listing_id JOIN users su ON su.id=o.seller_id JOIN users bu ON bu.id=o.buyer_id WHERE o.buyer_id=? OR o.seller_id=? ORDER BY o.created_at DESC LIMIT 50"
+      ).bind(auth.user.id, auth.user.id, auth.user.id).all();
+      const now = Date.now();
+      const orders = [];
+      for (const order of (rows.results || [])) {
+        if (order.status === "transferred" && order.release_at && Date.parse(order.release_at) <= now) {
+          await env.DB.prepare("UPDATE orders SET status='awaiting_payout', updated_at=datetime('now') WHERE id=? AND status='transferred' AND release_at<=?")
+            .bind(order.id, new Date(now).toISOString()).run();
+          order.status = "awaiting_payout";
+        }
+        orders.push(order);
+      }
+      return json({ orders });
+    }
+    if (url.pathname.startsWith("/api/orders/") && request.method === "GET") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      const id = decodeURIComponent(url.pathname.slice("/api/orders/".length));
+      const order = await env.DB.prepare(
+        "SELECT o.*, l.title AS listing_title, l.image_url FROM orders o JOIN listings l ON l.id=o.listing_id WHERE o.id=? AND (o.buyer_id=? OR o.seller_id=?)"
+      ).bind(id, auth.user.id, auth.user.id).first();
+      if (!order) return json({ error: "Order not found" }, 404);
+      if (order.status === "transferred" && order.release_at && Date.parse(order.release_at) <= Date.now()) {
+        await env.DB.prepare("UPDATE orders SET status='awaiting_payout', updated_at=datetime('now') WHERE id=? AND status='transferred'")
+          .bind(id).run();
+        order.status = "awaiting_payout";
+      }
+      const dispute = await env.DB.prepare("SELECT id,reason,description,status,created_at FROM disputes WHERE order_id=?").bind(id).first();
+      return json({ order, dispute, paymentProviderConnected: false });
+    }
+    if (url.pathname.startsWith("/api/orders/") && url.pathname.endsWith("/transfer") && request.method === "POST") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      const id = decodeURIComponent(url.pathname.split("/")[3] || "");
+      const order = await env.DB.prepare("SELECT id,seller_id,payment_status,status FROM orders WHERE id=?").bind(id).first();
+      if (!order) return json({ error: "Order not found" }, 404);
+      if (order.seller_id !== auth.user.id) return json({ error: "Только продавец может подтвердить передачу" }, 403);
+      if (order.payment_status !== "paid" || order.status !== "paid") return json({ error: "Передача недоступна: подтверждённая оплата ещё не получена" }, 409);
+      const transferAt = new Date();
+      const releaseAt = new Date(transferAt.getTime() + 72 * 60 * 60 * 1000);
+      await env.DB.prepare("UPDATE orders SET status='transferred',transfer_at=?,release_at=?,updated_at=datetime('now') WHERE id=? AND status='paid' AND payment_status='paid'")
+        .bind(transferAt.toISOString(), releaseAt.toISOString(), id).run();
+      return json({ ok: true, status: "transferred", transferAt: transferAt.toISOString(), releaseAt: releaseAt.toISOString(), timerHours: 72 });
+    }
+    if (url.pathname.startsWith("/api/orders/") && url.pathname.endsWith("/disputes") && request.method === "POST") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+      const id = decodeURIComponent(url.pathname.split("/")[3] || "");
+      const order = await env.DB.prepare("SELECT id,buyer_id,status,release_at FROM orders WHERE id=?").bind(id).first();
+      if (!order) return json({ error: "Order not found" }, 404);
+      if (order.buyer_id !== auth.user.id) return json({ error: "Спор может открыть только покупатель" }, 403);
+      if (order.status !== "transferred" || !order.release_at) return json({ error: "Для этой сделки спор сейчас недоступен" }, 409);
+      if (Date.now() > Date.parse(order.release_at)) return json({ error: "72 часа истекли. Открыть спор уже нельзя" }, 409);
+      const reason = typeof body.reason === "string" ? body.reason.trim().slice(0,80) : "";
+      const description = typeof body.description === "string" ? body.description.trim().slice(0,1500) : "";
+      if (!reason) return json({ error: "Укажи причину спора" }, 400);
+      const disputeId = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO disputes (id,order_id,opened_by,reason,description) VALUES (?,?,?,?,?)")
+        .bind(disputeId, id, auth.user.id, reason, description).run();
+      await env.DB.prepare("UPDATE orders SET status='disputed',updated_at=datetime('now') WHERE id=? AND status='transferred'")
+        .bind(id).run();
+      return json({ ok: true, disputeId, status: "disputed", payoutPaused: true }, 201);
+    }
+    if (url.pathname.startsWith("/api/orders/") && url.pathname.endsWith("/reviews") && request.method === "POST") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+      const id = decodeURIComponent(url.pathname.split("/")[3] || "");
+      const order = await env.DB.prepare("SELECT buyer_id,seller_id,status FROM orders WHERE id=?").bind(id).first();
+      if (!order) return json({ error: "Order not found" }, 404);
+      if (order.status !== "completed") return json({ error: "Отзыв можно оставить после завершения сделки" }, 409);
+      const isBuyer = order.buyer_id === auth.user.id;
+      const isSeller = order.seller_id === auth.user.id;
+      if (!isBuyer && !isSeller) return json({ error: "Нет доступа к этой сделке" }, 403);
+      const rating = Number(body.rating);
+      const comment = typeof body.comment === "string" ? body.comment.trim().slice(0,500) : "";
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: "Оценка должна быть от 1 до 5" }, 400);
+      const target = isBuyer ? order.seller_id : order.buyer_id;
+      try {
+        await env.DB.prepare("INSERT INTO reviews (id,order_id,reviewer_id,target_user_id,rating,comment) VALUES (?,?,?,?,?,?)")
+          .bind(crypto.randomUUID(), id, auth.user.id, target, rating, comment).run();
+      } catch {
+        return json({ error: "Отзыв по этой сделке уже оставлен" }, 409);
+      }
+      return json({ ok: true });
+    }
+    if (url.pathname.startsWith("/api/users/") && url.pathname.endsWith("/profile") && request.method === "GET") {
+      const userId = decodeURIComponent(url.pathname.split("/")[3] || "");
+      const user = await env.DB.prepare("SELECT id,username,display_name,created_at FROM users WHERE id=?").bind(userId).first();
+      if (!user) return json({ error: "User not found" }, 404);
+      const rating = await env.DB.prepare("SELECT ROUND(AVG(rating),2) AS average,COUNT(*) AS count FROM reviews WHERE target_user_id=?").bind(userId).first();
+      const trades = await env.DB.prepare("SELECT SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed,COUNT(*) AS total FROM orders WHERE buyer_id=? OR seller_id=?").bind(userId,userId).first();
+      const recent = await env.DB.prepare("SELECT r.rating,r.comment,r.created_at,u.username AS reviewer_username FROM reviews r JOIN users u ON u.id=r.reviewer_id WHERE r.target_user_id=? ORDER BY r.created_at DESC LIMIT 20").bind(userId).all();
+      return json({ user, rating: rating?.average ?? null, reviewCount: rating?.count ?? 0, completedTrades: trades?.completed ?? 0, totalTrades: trades?.total ?? 0, reviews: recent.results || [] });
+    }
     if (url.pathname === "/api/favorites" && request.method === "POST") {
       const auth = await requireUser(request, env);
       if (auth.error) return auth.error;
