@@ -113,12 +113,11 @@
       <form id="listingForm" class="email-form listing-form">
         <label for="listingCategory">Категория</label>
         <select id="listingCategory" required>
-          <option value="accounts">Roblox аккаунты</option>
+          <option value="accounts" disabled>Roblox аккаунты — размещение недоступно</option>
           <option value="robux">Донат робуксов</option>
           <option value="game_item">Предметы плейсов</option>
           <option value="fastonate">Fastonate — быстрый донат робуксов</option>
         </select>
-        <div id="accountUsernameField" class="listing-field" hidden><label for="accountUsername">Никнейм Roblox-аккаунта</label><input id="accountUsername" maxlength="40" placeholder="Например, Player123"></div>
         <label for="listingTitle">Название объявления</label>
         <input id="listingTitle" maxlength="80" minlength="3" placeholder="Например, Game Pass" required>
         <label for="listingDescription">Описание</label>
@@ -129,10 +128,8 @@
         </div>
         <label for="listingPrice">Цена, ₽</label>
         <input id="listingPrice" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0" required>
-        <label for="listingImages">Фотографии (до 10 изображений)</label>
-        <input id="listingImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-        <small class="fine-print">Выбери до 10 изображений прямо из галереи. JPG, PNG или WebP, до 5 МБ каждое.</small>
-        <div id="listingImagePreview" class="listing-image-preview" aria-live="polite"></div>
+        <label for="listingImage">Ссылка на изображение (необязательно)</label>
+        <input id="listingImage" type="url" placeholder="https://...">
         <button class="primary-action" type="submit">Опубликовать объявление</button>
         <p class="fine-print">Публикация бесплатная. Оплата и передача товаров проходят вне OPTIMARKET. Не указывай пароли и личные данные.</p>
       </form>
