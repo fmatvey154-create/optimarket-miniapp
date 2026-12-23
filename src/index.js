@@ -67,7 +67,7 @@ export default {
 
     if (url.pathname === "/api/game-thumbnail") {
       const universeId = url.searchParams.get("universeId");
-      if (!universeId || !/^\\d+$/.test(universeId)) {
+      if (!universeId || !/^\d+$/.test(universeId)) {
         return json({ error: "Invalid universeId" }, 400);
       }
       try {
