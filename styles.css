@@ -276,3 +276,18 @@ body.light-theme .listing-form input,body.light-theme .listing-form textarea,bod
 .listing-card[hidden]{display:none}
 body.light-theme .catalog-tools input,body.light-theme .catalog-tools select{background:rgba(255,255,255,.75);color:#172019;border-color:rgba(20,40,22,.14)}
 @media(max-width:360px){.catalog-tools{grid-template-columns:1fr}.catalog-tools select{height:38px}}
+
+
+/* Full-screen profile slide and category-only listings */
+.profile-page{position:fixed;z-index:60;inset:0;display:block;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 85% 0%,rgba(121,225,91,.12),transparent 38%),linear-gradient(155deg,#111812,#050706 58%);padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .32s cubic-bezier(.22,.78,.22,1);visibility:hidden}
+.profile-page[hidden]{display:none}
+.profile-page.is-open{transform:translateX(0);visibility:visible}
+.profile-page-content{width:min(100%,620px);min-height:100%;margin:0 auto;padding:8px 4px 30px}
+.profile-page-top{display:flex;align-items:center;gap:15px;margin-bottom:32px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}
+.profile-back{width:42px;height:42px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font-size:25px;line-height:1}
+.profile-page-content h2{margin:0 0 22px;color:#f5f8f5;font-size:28px;letter-spacing:-.8px}
+.profile-page-content .listings-heading{margin-top:30px}
+.profile-page-content .listings-empty{margin-top:12px}
+.profile-page-content .fine-print{margin-top:25px}
+body.light-theme .profile-page{background:linear-gradient(155deg,#f3f8f2,#fff 60%)}
+body.light-theme .profile-page-content h2{color:#172019}
