@@ -163,6 +163,16 @@ document.querySelector("#resetSettings").addEventListener("click",()=>{
 
 const listingForm=document.querySelector("#listingForm");
 const listingsGrid=document.querySelector("#listingsGrid");
+const listingCategory=document.querySelector("#listingCategory");
+const listingGameField=document.querySelector("#listingGameField");
+function syncGameField(){
+  const needsGame=listingCategory?.value==="game_item";
+  if(listingGameField)listingGameField.hidden=!needsGame;
+  const gameInput=document.querySelector("#listingGame");
+  if(gameInput&&!needsGame)gameInput.value="";
+}
+listingCategory?.addEventListener("change",syncGameField);
+syncGameField();
 function escapeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 async function loadListings(category=""){
   if(!listingsGrid)return;
@@ -190,7 +200,7 @@ listingForm?.addEventListener("submit",async event=>{
     category:document.querySelector("#listingCategory").value,
     title:document.querySelector("#listingTitle").value.trim(),
     description:document.querySelector("#listingDescription").value.trim(),
-    gameName:document.querySelector("#listingGame").value.trim(),
+    gameName:listingCategory.value==="game_item"?document.querySelector("#listingGame").value.trim():null,
     price:document.querySelector("#listingPrice").value,
     imageUrl:document.querySelector("#listingImage").value.trim()||null
   };
