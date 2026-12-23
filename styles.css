@@ -152,3 +152,17 @@ body.no-motion .games-track.animate{animation:none!important;transform:none!impo
 body.no-glow .games-section:before{filter:none;opacity:.35}
 body.no-motion .games-section:before,body.no-motion .bottom-dock:after{animation:none!important}
 body.light-theme .games-section:before{opacity:.42}
+
+
+/* Reliable, continuous Roblox-place marquee on iOS/WebKit */
+.games-section{overflow:visible}
+.games-window{display:block;position:relative;overflow:hidden;touch-action:pan-y}
+.games-track{display:flex;flex-flow:row nowrap;align-items:stretch;width:max-content;min-width:max-content;transform:translate3d(0,0,0);will-change:transform}
+.games-track>.game-group{display:flex;flex:0 0 auto;flex-flow:row nowrap;align-items:stretch;width:max-content}
+.games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}
+@keyframes optiMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@-webkit-keyframes optiMarquee{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
+/* The requested game carousel keeps moving even if decorative UI motion is disabled. */
+body.no-motion .games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}}
+.games-window:active .games-track{animation-play-state:paused!important;-webkit-animation-play-state:paused!important}
