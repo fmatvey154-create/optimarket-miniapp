@@ -27,7 +27,7 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
-  const artwork=document.createElement("img");artwork.src="assets/games/"+game.tone+".svg";artwork.alt="";artwork.loading="lazy";card.appendChild(artwork);
+  const artwork=document.createElement("img");artwork.src="assets/games/"+game.tone+".svg";artwork.alt="";artwork.loading="lazy";artwork.addEventListener("load",()=>artwork.classList.add("loaded"));card.appendChild(artwork);
   card.setAttribute("aria-label","Открыть раздел "+game.name);
   const glow=document.createElement("span");
   glow.className="banner-orbit";
@@ -176,7 +176,7 @@ async function loadListings(category="",game=""){
     const items=data.listings||[];
     if(!items.length){listingsGrid.innerHTML='<p class="listings-empty">Пока нет объявлений. Можно стать первым!</p>';return;}
     listingsGrid.innerHTML=items.map(item=>{
-      const image=item.image_url?'<img src="'+escapeText(item.image_url)+'" alt="" loading="lazy">':'';
+      const imageSource=item.image_url||('assets/games/'+(item.game_slug||'roblox')+'.svg');const image='<img src="'+escapeText(imageSource)+'" alt="" loading="lazy">';
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
       return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(item.category==="robux"?"ДОНАТ РОБУКСОВ":item.category==="fastonate"?"FASTOnATE":item.category==="game_item"?"ПРЕДМЕТЫ ПЛЕЙСОВ":item.category==="pass"?"ПАСС":"ДРУГОЕ")+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||"Roblox")+'</small><strong>'+price+'</strong></div></article>';
     }).join("");
