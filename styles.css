@@ -130,3 +130,25 @@ body.no-motion .bottom-dock:after{animation:none}
 body.light-theme .bottom-dock:before{opacity:.42}
 body.light-theme .bottom-dock .dock-button{color:#273b29}
 body.light-theme .bottom-dock .dock-create{color:#397f2c}
+
+
+/* Sharp autograph strokes behind the game carousel */
+.games-section{position:relative;isolation:isolate}
+.games-section:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:10px -20px 14px;opacity:.82;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 220' fill='none'%3E%3Cpath d='M-24 174 72 92 44 149 161 36 123 119 232 58 193 143 302 20 270 109 378 62 342 154 464 29 420 133 553 55 501 157 636 38 594 128 784 8' stroke='%239cf36a' stroke-width='3.2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M-18 46 79 133 52 75 174 190 139 105 250 178 215 89 335 202 298 111 425 178 387 80 512 192 473 101 602 170 561 77 690 185 651 99 779 143' stroke='%23f4fff1' stroke-width='2.1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M34 205 105 163 86 198 180 130 153 183 246 119 218 175 320 105 288 168 396 99 367 160 473 94 440 155 554 83 522 146 637 74 602 139 730 63' stroke='%23b9ff9a' stroke-width='1.25' stroke-linecap='square' stroke-linejoin='miter' opacity='.9'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 0 7px rgba(156,243,106,.5)) drop-shadow(0 0 15px rgba(156,243,106,.18))}
+.games-window{position:relative;z-index:1}
+.games-track{position:relative;z-index:1}
+.game-card{opacity:1;transform:none}
+.game-card img{z-index:0}
+.game-card:after{z-index:1}
+.game-name,.game-accent{z-index:2}
+/* If motion is disabled, cards must remain visible */
+body.no-motion .game-card{opacity:1!important;transform:none!important;animation:none!important}
+body.no-motion .games-track.animate{animation:none!important;transform:none!important}
+
+/* Replace the old loopy dock artwork with sharp green-white autograph strokes */
+.bottom-dock:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 76' fill='none'%3E%3Cpath d='M-10 61 39 21 24 54 83 8 65 43 123 17 102 58 161 10 143 48 207 13 185 59 250 8 228 47 292 16 269 59 333 9 311 47 378 13 358 50 432 6' stroke='%239cf36a' stroke-width='2.5' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M-8 12 48 57 30 23 98 72 78 35 148 69 126 31 197 72 176 34 245 68 224 28 294 70 272 33 342 66 320 29 390 60 372 27 430 48' stroke='%23f7fff5' stroke-width='1.7' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M18 72 72 39 56 65 119 25 101 54 168 20 149 54 216 18 198 52 264 21 246 55 314 19 294 53 362 20 344 52 408 18' stroke='%23c7ffb0' stroke-width='1.1' stroke-linecap='square' stroke-linejoin='miter' opacity='.9'/%3E%3C/svg%3E");background-size:100% 100%;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 0 5px rgba(156,243,106,.72)) drop-shadow(0 0 10px rgba(255,255,255,.18));opacity:.95}
+.bottom-dock:after{z-index:1}
+.bottom-dock .dock-button{z-index:2}
+body.no-glow .games-section:before{filter:none;opacity:.35}
+body.no-motion .games-section:before,body.no-motion .bottom-dock:after{animation:none!important}
+body.light-theme .games-section:before{opacity:.42}
