@@ -234,3 +234,7 @@ body.light-theme .listing-form input,body.light-theme .listing-form textarea,bod
 .directory-arrow{position:absolute;right:11px;bottom:11px;color:var(--green);font-size:14px}
 @media(min-width:560px){.game-card{width:285px;height:165px}.directory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.directory-card{min-height:116px;padding:14px}}
 @media(max-width:350px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-card{min-height:94px}}
+
+/* GTA VI directory identity */
+.game-card-gta6{--banner-a:#4c3828;--banner-b:#171411;--banner-glow:#e7b77d}
+.icon-gta6{color:#f1d2a5;border-color:rgba(231,183,125,.3);background:rgba(231,183,125,.1);letter-spacing:-1px;font-size:13px}
