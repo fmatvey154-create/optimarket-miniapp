@@ -82,7 +82,7 @@ function closeSheet(id){
   sheet.hidden=true;
   if(!document.querySelector(".modal-backdrop:not([hidden])"))document.body.style.overflow="";
 }
-function openAuth(){openSheet("authModal")}
+function openAuth(){if(tg?.initData){openSheet("profileModal");loadMyProfile();}else{openSheet("authModal")}}
 document.querySelector("#profileButton").addEventListener("click",openAuth);
 document.querySelector("#dockProfileButton").addEventListener("click",openAuth);
 document.querySelector("#settingsButton").addEventListener("click",()=>openSheet("settingsModal"));
@@ -180,7 +180,7 @@ async function loadListings(category="",game=""){
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
       const categoryLabel=(categories[item.game_slug]||[]).find(([key])=>key===item.category)?.[1]||item.category;
       const gameLabel=({roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"})[item.game_slug]||"Игра";
-      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><strong>'+price+'</strong></div></article>';
+      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
     }).join("");
   }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
@@ -208,6 +208,65 @@ listingForm?.addEventListener("submit",async event=>{
     document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
   }catch(error){notify(error.message||"Не удалось опубликовать объявление");}
   finally{submit.disabled=false;submit.textContent="Опубликовать объявление";}
+});
+
+async function loadMyProfile(){
+  const summary=document.querySelector("#profileSummary");
+  const ordersBox=document.querySelector("#myOrders");
+  if(!tg?.initData){summary.innerHTML='<p class="listings-empty">Открой OPTIMARKET через Telegram, чтобы увидеть профиль.</p>';return;}
+  summary.innerHTML='<p class="listings-empty">Загружаем профиль…</p>';
+  ordersBox.innerHTML='<p class="listings-empty">Загружаем сделки…</p>';
+  const headers={"X-Telegram-Init-Data":tg.initData};
+  try{
+    const [profileResponse,ordersResponse]=await Promise.all([
+      fetch("/api/me",{headers}),
+      fetch("/api/orders",{headers})
+    ]);
+    const profile=await profileResponse.json();
+    const orderData=await ordersResponse.json();
+    if(!profileResponse.ok)throw new Error(profile.error||"Не удалось загрузить профиль");
+    summary.innerHTML='<div class="profile-stats"><strong>'+(profile.user?.displayName||profile.user?.username||"Пользователь")+'</strong><span>★ '+(profile.rating??"—")+' · '+(profile.reviewCount||0)+' отзывов</span><span>Завершённых сделок: '+(profile.completedTrades||0)+'</span></div>';
+    const items=orderData.orders||[];
+    if(!items.length){ordersBox.innerHTML='<p class="listings-empty">Пока нет сделок.</p>';return;}
+    const labels={awaiting_payment:"Ожидает оплаты",paid:"Оплачено · ожидает передачи",transferred:"Товар передан · идёт проверка",disputed:"Открыт спор",awaiting_payout:"72 часа истекли · ожидает подключения выплат",completed:"Завершена",refunded:"Возврат выполнен",cancelled:"Отменена"};
+    ordersBox.innerHTML=items.map(order=>{
+      const amount=(Number(order.amount_minor||0)/100).toLocaleString("ru-RU")+' ₽';
+      const role=order.buyer_id===profile.user.id?"Покупатель":"Продавец";
+      let action="";
+      if(order.status==="paid"&&role==="Продавец")action='<button class="primary-action order-transfer" data-order="'+escapeText(order.id)+'" type="button">Товар передан</button>';
+      if(order.status==="transferred"&&role==="Покупатель"&&order.release_at&&Date.parse(order.release_at)>Date.now())action='<button class="secondary-action order-dispute" data-order="'+escapeText(order.id)+'" type="button">Открыть спор</button>';
+      let timer="";
+      if(order.status==="transferred"&&order.release_at){const left=Math.max(0,Date.parse(order.release_at)-Date.now());timer='<small>До окончания 72 часов: '+Math.floor(left/3600000)+' ч '+Math.floor((left%3600000)/60000)+' мин</small>';}
+      return '<article class="listing-card order-card"><div class="listing-card-body"><span class="listing-category">'+role+'</span><h3>'+escapeText(order.listing_title||"Сделка")+'</h3><strong>'+amount+'</strong><small>'+escapeText(labels[order.status]||order.status)+'</small>'+timer+action+'</div></article>';
+    }).join("");
+  }catch(error){
+    summary.innerHTML='<p class="listings-empty">'+escapeText(error.message||"Не удалось загрузить профиль")+'</p>';
+    ordersBox.innerHTML='<p class="listings-empty">Не удалось загрузить сделки.</p>';
+  }
+}
+document.querySelector("#refreshOrders")?.addEventListener("click",loadMyProfile);
+document.querySelector("#myOrders")?.addEventListener("click",async event=>{
+  const transfer=event.target.closest(".order-transfer");
+  const dispute=event.target.closest(".order-dispute");
+  if(transfer){
+    transfer.disabled=true;
+    try{
+      const response=await fetch("/api/orders/"+encodeURIComponent(transfer.dataset.order)+"/transfer",{method:"POST",headers:{"X-Telegram-Init-Data":tg.initData}});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Не удалось подтвердить передачу");
+      notify("Передача отмечена. Таймер 72 часа запущен.");await loadMyProfile();
+    }catch(error){notify(error.message||"Ошибка");transfer.disabled=false;}
+  }
+  if(dispute){
+    const reason=prompt("Кратко укажи серьёзную причину спора:");
+    if(!reason)return;
+    const description=prompt("Опиши проблему (не отправляй пароли и коды):")||"";
+    dispute.disabled=true;
+    try{
+      const response=await fetch("/api/orders/"+encodeURIComponent(dispute.dataset.order)+"/disputes",{method:"POST",headers:{"content-type":"application/json","X-Telegram-Init-Data":tg.initData},body:JSON.stringify({reason,description})});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Не удалось открыть спор");
+      notify("Спор открыт. Выплата приостановлена.");await loadMyProfile();
+    }catch(error){notify(error.message||"Ошибка");dispute.disabled=false;}
+  }
 });
 if(tg?.initDataUnsafe?.user){
   document.querySelectorAll("[data-provider='Telegram']").forEach(button=>button.textContent="Продолжить с Telegram");
