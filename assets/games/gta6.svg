@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="gta6 artwork">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35271d"/><stop offset="1" stop-color="#080c10"/></linearGradient><radialGradient id="glow"><stop stop-color="#f0bf80" stop-opacity=".85"/><stop offset="1" stop-color="#f0bf80" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d7" stop-opacity=".85"/><stop offset="1" stop-color="#f0bf80" stop-opacity=".05"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#bg)"/><circle cx="470" cy="145" r="210" fill="url(#glow)"/>
+<path d="M0 278 145 185 228 240 354 112 472 235 565 164 640 224V360H0Z" fill="#f0bf80" opacity=".17"/>
+<path d="M0 320 158 250 260 296 390 180 520 280 640 215V360H0Z" fill="url(#beam)" opacity=".42"/>
+<g fill="none" stroke="#fff0d7" stroke-opacity=".62"><circle cx="472" cy="150" r="104" stroke-width="2"/><circle cx="472" cy="150" r="132" stroke-width="1" stroke-dasharray="7 12"/><path d="M310 40 585 310M585 40 310 310" stroke-opacity=".18"/></g>
+<path d="M0 0H640V360H0Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<text x="468" y="188" text-anchor="middle" fill="#fff0d7" font-family="Arial,sans-serif" font-size="92" font-weight="900" letter-spacing="-8" opacity=".92">VI</text>
+<path d="M30 304H225" stroke="#f0bf80" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="304" r="5" fill="#fff0d7"/>
+</svg>
