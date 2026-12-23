@@ -180,7 +180,7 @@ async function loadListings(category="",game=""){
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
       const categoryLabel=(categories[item.game_slug]||[]).find(([key])=>key===item.category)?.[1]||item.category;
       const gameLabel=({roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"})[item.game_slug]||"Игра";
-      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
+      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small>Продавец: @'+escapeText(item.seller_username||"пользователь")+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
     }).join("");
   }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
@@ -234,6 +234,7 @@ async function loadMyProfile(){
       const role=order.buyer_id===profile.user.id?"Покупатель":"Продавец";
       let action="";
       if(order.status==="paid"&&role==="Продавец")action='<button class="primary-action order-transfer" data-order="'+escapeText(order.id)+'" type="button">Товар передан</button>';
+      if(order.status==="completed")action='<button class="secondary-action order-review" data-order="'+escapeText(order.id)+'" type="button">Оставить отзыв</button>';
       if(order.status==="transferred"&&role==="Покупатель"&&order.release_at&&Date.parse(order.release_at)>Date.now())action='<button class="secondary-action order-dispute" data-order="'+escapeText(order.id)+'" type="button">Открыть спор</button>';
       let timer="";
       if(order.status==="transferred"&&order.release_at){const left=Math.max(0,Date.parse(order.release_at)-Date.now());timer='<small>До окончания 72 часов: '+Math.floor(left/3600000)+' ч '+Math.floor((left%3600000)/60000)+' мин</small>';}
@@ -248,6 +249,7 @@ document.querySelector("#refreshOrders")?.addEventListener("click",loadMyProfile
 document.querySelector("#myOrders")?.addEventListener("click",async event=>{
   const transfer=event.target.closest(".order-transfer");
   const dispute=event.target.closest(".order-dispute");
+  const review=event.target.closest(".order-review");
   if(transfer){
     transfer.disabled=true;
     try{
@@ -255,6 +257,17 @@ document.querySelector("#myOrders")?.addEventListener("click",async event=>{
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Не удалось подтвердить передачу");
       notify("Передача отмечена. Таймер 72 часа запущен.");await loadMyProfile();
     }catch(error){notify(error.message||"Ошибка");transfer.disabled=false;}
+  }
+  if(review){
+    const rating=Number(prompt("Оценка от 1 до 5:","5"));
+    if(!Number.isInteger(rating)||rating<1||rating>5){notify("Укажи оценку от 1 до 5");return;}
+    const comment=prompt("Комментарий (необязательно):")||"";
+    review.disabled=true;
+    try{
+      const response=await fetch("/api/orders/"+encodeURIComponent(review.dataset.order)+"/reviews",{method:"POST",headers:{"content-type":"application/json","X-Telegram-Init-Data":tg.initData},body:JSON.stringify({rating,comment})});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Не удалось оставить отзыв");
+      notify("Спасибо за отзыв!");await loadMyProfile();
+    }catch(error){notify(error.message||"Ошибка");review.disabled=false;}
   }
   if(dispute){
     const reason=prompt("Кратко укажи серьёзную причину спора:");
