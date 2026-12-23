@@ -180,10 +180,30 @@ async function loadListings(category="",game=""){
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
       const categoryLabel=(categories[item.game_slug]||[]).find(([key])=>key===item.category)?.[1]||item.category;
       const gameLabel=({roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"})[item.game_slug]||"Игра";
-      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small>Продавец: @'+escapeText(item.seller_username||"пользователь")+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
+      const searchText=[item.title,item.description,item.game_name,gameLabel,categoryLabel,item.seller_username].join(" ").toLocaleLowerCase("ru");
+      return '<article class="listing-card" data-search="'+escapeText(searchText)+'" data-price="'+Number(item.price_minor||0)+'">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small>Продавец: @'+escapeText(item.seller_username||"пользователь")+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
     }).join("");
   }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
+function applyCatalogTools(){
+  if(!listingsGrid)return;
+  const query=(document.querySelector("#listingSearch")?.value||"").trim().toLocaleLowerCase("ru");
+  const sort=document.querySelector("#listingSort")?.value||"newest";
+  const cards=[...listingsGrid.querySelectorAll(".listing-card")];
+  cards.sort((left,right)=>{
+    if(sort==="price-low")return Number(left.dataset.price)-Number(right.dataset.price);
+    if(sort==="price-high")return Number(right.dataset.price)-Number(left.dataset.price);
+    return 0;
+  });
+  cards.forEach(card=>{card.hidden=!!query&&!card.dataset.search.includes(query);listingsGrid.appendChild(card);});
+  let empty=listingsGrid.querySelector(".catalog-no-results");
+  if(!cards.some(card=>!card.hidden)){
+    if(!empty){empty=document.createElement("p");empty.className="listings-empty catalog-no-results";empty.textContent="Ничего не найдено. Попробуй изменить запрос.";}
+    listingsGrid.appendChild(empty);
+  }else empty?.remove();
+}
+document.querySelector("#listingSearch")?.addEventListener("input",applyCatalogTools);
+document.querySelector("#listingSort")?.addEventListener("change",applyCatalogTools);
 document.querySelector("#refreshListings")?.addEventListener("click",()=>loadListings());
 listingForm?.addEventListener("submit",async event=>{
   event.preventDefault();
