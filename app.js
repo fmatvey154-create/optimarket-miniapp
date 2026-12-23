@@ -66,8 +66,8 @@ function notify(message){
 document.querySelector("#categoryButtons").addEventListener("click",event=>{
   const button=event.target.closest("[data-section]");
   if(!button)return;
-  const mapping={passes:"pass",items:"game_item"};
-  const labels={accounts:"Продажа Roblox-аккаунтов не поддерживается",robux:"Раздел доната пока не поддерживается",passes:"Пассы",items:"Предметы плейсов"};
+  const mapping={robux:"robux",items:"game_item",fastonate:"fastonate"};
+  const labels={accounts:"Размещение Roblox-аккаунтов недоступно",robux:"Донат робуксов",items:"Предметы плейсов",fastonate:"Fastonate — быстрый донат робуксов"};
   if(!mapping[button.dataset.section]){notify(labels[button.dataset.section]);return;}
   loadListings(mapping[button.dataset.section]);
   document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
@@ -176,7 +176,7 @@ async function loadListings(category=""){
     listingsGrid.innerHTML=items.map(item=>{
       const image=item.image_url?'<img src="'+escapeText(item.image_url)+'" alt="" loading="lazy">':'';
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
-      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(item.category==="pass"?"ПАСС":item.category==="game_item"?"ПРЕДМЕТ ПЛЕЙСА":"ДРУГОЕ")+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||"Roblox")+'</small><strong>'+price+'</strong></div></article>';
+      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(item.category==="robux"?"ДОНАТ РОБУКСОВ":item.category==="fastonate"?"FASTOnATE":item.category==="game_item"?"ПРЕДМЕТЫ ПЛЕЙСОВ":item.category==="pass"?"ПАСС":"ДРУГОЕ")+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||"Roblox")+'</small><strong>'+price+'</strong></div></article>';
     }).join("");
   }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
