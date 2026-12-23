@@ -163,6 +163,6 @@ body.light-theme .games-section:before{opacity:.42}
 @keyframes optiMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @-webkit-keyframes optiMarquee{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
 /* The requested game carousel keeps moving even if decorative UI motion is disabled. */
-body.no-motion .games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important;transform:translate3d(0,0,0)}
+body.no-motion .games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}
 @media(prefers-reduced-motion:reduce){.games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}}
 .games-window:active .games-track{animation-play-state:paused!important;-webkit-animation-play-state:paused!important}
