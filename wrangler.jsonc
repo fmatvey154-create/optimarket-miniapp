@@ -3,7 +3,7 @@
   "name": "optimarket-miniapp",
   "main": "src/index.js",
   "compatibility_date": "2026-12-23",
-  "assets": {
+  "d1_databases": [\n    {\n      "binding": "DB",\n      "database_name": "optimarket-db",\n      "database_id": "1f310b5b-8438-40f2-98f7-93b628572cc8"\n    }\n  ],\n  "assets": {
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/telegram/webhook"]
