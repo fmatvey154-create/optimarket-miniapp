@@ -116,7 +116,7 @@ document.querySelector("#emailAuthForm").addEventListener("submit",event=>{
 });
 
 function setPreference(key,enabled,className,button){
-  document.body.classList.toggle(className,enabled);
+  document.body.classList.toggle(className,!enabled);
   button.classList.toggle("active",enabled);
   button.setAttribute("aria-checked",String(enabled));
   try{localStorage.setItem("opti-"+key,enabled?"1":"0")}catch{}
