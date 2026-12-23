@@ -27,6 +27,7 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
+  const artwork=document.createElement("img");artwork.src="assets/games/"+game.tone+".svg";artwork.alt="";artwork.loading="lazy";card.appendChild(artwork);
   card.setAttribute("aria-label","Открыть раздел "+game.name);
   const glow=document.createElement("span");
   glow.className="banner-orbit";
@@ -55,14 +56,11 @@ function notify(message){
 }
 
 function openDirectorySection(section){
-  const supported={roblox:"robux"};
-  if(supported[section]){
-    loadListings(supported[section]);
+  if(categories[section]){
+    loadListings("",section);
     document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
   }else{
-    const names={gta6:"GTA VI",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram"};
-    if(section==="gta6"){notify("GTA VI: ключи активации · цифровые версии · физические копии · услуги");}
-    else notify("Раздел "+(names[section]||section)+" скоро появится");
+    notify("Выбери категорию "+section.toUpperCase()+" в форме объявления");
   }
   tg?.HapticFeedback?.impactOccurred?.("light");
 }
@@ -160,22 +158,19 @@ document.querySelector("#resetSettings").addEventListener("click",()=>{
 
 const listingForm=document.querySelector("#listingForm");
 const listingsGrid=document.querySelector("#listingsGrid");
-const listingCategory=document.querySelector("#listingCategory");
-const listingGameField=document.querySelector("#listingGameField");
-function syncGameField(){
-  const needsGame=listingCategory?.value==="game_item";
-  if(listingGameField)listingGameField.hidden=!needsGame;
-  const gameInput=document.querySelector("#listingGame");
-  if(gameInput&&!needsGame)gameInput.value="";
-}
-listingCategory?.addEventListener("change",syncGameField);
-syncGameField();
+const listingCategory=document.querySelector('#listingCategory');
+const listingGameSelect=document.querySelector('#listingGameSelect');
+const listingGameField=document.querySelector('#listingGameField');
+const categories={"roblox":[["limited_item","Limited-предметы"],["game_item","Предметы плейсов"],["design_service","Дизайн и создание контента"],["coaching","Обучение и помощь"]],"fortnite":[["official_gift","Официальные подарки"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"brawl":[["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"genshin":[["coaching","Обучение и гайды"],["creative_service","Творческие услуги"]],"minecraft":[["server_items","Игровые предметы"],["server_resources","Ресурсы"],["server_armor","Броня"],["server_tools","Инструменты"],["server_pets","Питомцы"],["building","Строительство"],["maps","Карты и миры"],["textures","Текстуры и оформление"]],"standoff":[["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"cs2":[["steam_items","Предметы Steam с разрешённым обменом"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"pubg":[["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"dota":[["steam_items","Предметы Steam с разрешённым обменом"],["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"freefire":[["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"valorant":[["official_gift","Официальные подарки"],["coaching","Обучение и тренировки"]],"telegram":[["collectible_gifts","Коллекционные подарки с официальной передачей"],["creative_service","Дизайн и оформление"]],"gta6":[["activation_key","Ключи активации"],["digital_copy","Цифровые версии"],["physical_copy","Физические копии"],["guides","Гайды и услуги"]]};
+function syncGameField(){const needsGame=listingGameSelect?.value==='minecraft' && ['server_items','server_resources','server_armor','server_tools','server_pets'].includes(listingCategory?.value);if(listingGameField)listingGameField.hidden=!needsGame;const gameInput=document.querySelector('#listingGame');if(gameInput){gameInput.required=needsGame;if(!needsGame)gameInput.value='';}}
+function populateListingCategories(){const items=categories[listingGameSelect?.value||'']||[];listingCategory.innerHTML=items.length?'<option value="">Выбери категорию</option>'+items.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join(''):'<option value="">Сначала выбери игру</option>';listingCategory.disabled=!items.length;syncGameField();}
+listingGameSelect?.addEventListener('change',populateListingCategories);listingCategory?.addEventListener('change',syncGameField);populateListingCategories();
 function escapeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-async function loadListings(category=""){
+async function loadListings(category="",game=""){
   if(!listingsGrid)return;
   listingsGrid.innerHTML='<p class="listings-empty">Загружаем объявления…</p>';
   try{
-    const response=await fetch("/api/listings"+(category?"?category="+encodeURIComponent(category):""));
+    const params=new URLSearchParams();if(category)params.set("category",category);if(game)params.set("game",game);const response=await fetch("/api/listings"+(params.toString()?"?"+params.toString():""));
     if(!response.ok)throw new Error("Не удалось загрузить объявления");
     const data=await response.json();
     const items=data.listings||[];
@@ -194,10 +189,11 @@ listingForm?.addEventListener("submit",async event=>{
   const submit=listingForm.querySelector('button[type="submit"]');
   submit.disabled=true;submit.textContent="Публикуем…";
   const payload={
+    gameSlug:listingGameSelect.value,
     category:document.querySelector("#listingCategory").value,
     title:document.querySelector("#listingTitle").value.trim(),
     description:document.querySelector("#listingDescription").value.trim(),
-    gameName:listingCategory.value==="game_item"?document.querySelector("#listingGame").value.trim():null,
+    gameName:!listingGameField.hidden?document.querySelector("#listingGame").value.trim():null,
     price:document.querySelector("#listingPrice").value,
     imageUrl:document.querySelector("#listingImage").value.trim()||null
   };
@@ -205,7 +201,7 @@ listingForm?.addEventListener("submit",async event=>{
     const response=await fetch("/api/listings",{method:"POST",headers:{"content-type":"application/json","X-Telegram-Init-Data":tg.initData},body:JSON.stringify(payload)});
     const result=await response.json();
     if(!response.ok)throw new Error(result.error||"Ошибка публикации");
-    listingForm.reset();closeSheet("createModal");notify("Объявление опубликовано!");
+    listingForm.reset();populateListingCategories();closeSheet("createModal");notify("Объявление опубликовано!");
     await loadListings();
     document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
   }catch(error){notify(error.message||"Не удалось опубликовать объявление");}
