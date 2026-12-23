@@ -57,21 +57,32 @@ function notify(message){
 
 let activeGameSlug="";
 const gameNames={roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"};
+let activeGameCategory="recommendations";
 function openDirectorySection(section){
   if(!categories[section]){notify("Раздел скоро появится");return;}
   activeGameSlug=section;
+  activeGameCategory="recommendations";
   const page=document.querySelector("#gameCategoryPage");
   page.querySelector("#gameCategoryTitle").textContent=gameNames[section]||section.toUpperCase();
   const artwork=games.find(game=>game.tone===section);
   const categoryBanner=page.querySelector("#gameCategoryBanner");
   if(artwork?.banner){categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";categoryBanner.hidden=false;}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
-  const grid=page.querySelector("#gameCategoryGrid");
-  grid.innerHTML=categories[section].map(([value,label],index)=>'<button class="game-category-card" type="button" data-category="'+escapeText(value)+'"><span class="game-category-symbol">'+String(index+1).padStart(2,"0")+'</span><span class="game-category-label">'+escapeText(label)+'</span><span class="game-category-arrow">↗</span></button>').join("");
+  const tabs=page.querySelector("#gameCategoryTabs");
+  tabs.innerHTML='<button class="game-category-tab active" type="button" data-category="recommendations">Рекомендации</button>'+categories[section].map(([value,label])=>'<button class="game-category-tab" type="button" data-category="'+escapeText(value)+'">'+escapeText(label)+'</button>').join("");
   page.hidden=false;
   requestAnimationFrame(()=>page.classList.add("is-open"));
   document.body.style.overflow="hidden";
   document.querySelector("#listingsSection").hidden=true;
+  renderGameCategory("recommendations");
   tg?.HapticFeedback?.impactOccurred?.("light");
+}
+function renderGameCategory(category){
+  activeGameCategory=category;
+  const page=document.querySelector("#gameCategoryPage");
+  page.querySelectorAll(".game-category-tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.category===category));
+  const heading=page.querySelector("#gameRecommendationsTitle");
+  heading.textContent=category==="recommendations"?"Рекомендации":(categories[activeGameSlug]||[]).find(([key])=>key===category)?.[1]||"Объявления";
+  loadListings(category==="recommendations"?"":category,activeGameSlug,page.querySelector("#gameRecommendationsGrid"));
 }
 function closeGameCategoryPage(){
   const page=document.querySelector("#gameCategoryPage");
@@ -92,9 +103,9 @@ document.querySelector("#categoryButtons").addEventListener("click",event=>{
   const button=event.target.closest("[data-section]");
   if(button)openDirectorySection(button.dataset.section);
 });
-document.querySelector("#gameCategoryGrid").addEventListener("click",event=>{
+document.querySelector("#gameCategoryTabs").addEventListener("click",event=>{
   const button=event.target.closest("[data-category]");
-  if(button)openCategoryListings(button.dataset.category);
+  if(button)renderGameCategory(button.dataset.category);
 });
 document.querySelector("#gameCategoryBack").addEventListener("click",closeGameCategoryPage);
 document.querySelector("#catalogBack").addEventListener("click",()=>openDirectorySection(activeGameSlug));
@@ -204,21 +215,21 @@ const listingsGrid=document.querySelector("#listingsGrid");
 const listingCategory=document.querySelector('#listingCategory');
 const listingGameSelect=document.querySelector('#listingGameSelect');
 const listingGameField=document.querySelector('#listingGameField');
-const categories={"roblox":[["limited_item","Limited-предметы"],["game_item","Предметы плейсов"],["design_service","Дизайн и создание контента"],["coaching","Обучение и помощь"]],"fortnite":[["official_gift","Официальные подарки"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"brawl":[["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"genshin":[["coaching","Обучение и гайды"],["creative_service","Творческие услуги"]],"minecraft":[["server_items","Игровые предметы"],["server_resources","Ресурсы"],["server_armor","Броня"],["server_tools","Инструменты"],["server_pets","Питомцы"],["building","Строительство"],["maps","Карты и миры"],["textures","Текстуры и оформление"]],"standoff":[["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"cs2":[["steam_items","Предметы Steam с разрешённым обменом"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"pubg":[["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"dota":[["steam_items","Предметы Steam с разрешённым обменом"],["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"freefire":[["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"valorant":[["official_gift","Официальные подарки"],["coaching","Обучение и тренировки"]],"telegram":[["collectible_gifts","Коллекционные подарки с официальной передачей"],["creative_service","Дизайн и оформление"]],"gta6":[["activation_key","Ключи активации"],["digital_copy","Цифровые версии"],["physical_copy","Физические копии"],["guides","Гайды и услуги"]]};
+const categories={"roblox":[["robux","Robux и пополнение"],["limited_item","Limited-предметы"],["game_item","Предметы плейсов"],["boost","Буст и прокачка"],["coaching","Обучение и помощь"],["design_service","Дизайн и создание контента"],["creative_service","Услуги"],["subscription","Подписки и доступные официальные предложения"]],"fortnite":[["game_currency","V-Bucks и официальное пополнение"],["official_gift","Официальные подарки"],["game_item","Игровые предметы"],["boost","Тренировки и буст навыков"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"brawl":[["game_currency","Самоцветы и официальное пополнение"],["game_item","Игровые предметы"],["boost","Буст и прокачка навыков"],["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"genshin":[["game_currency","Кристаллы и официальное пополнение"],["game_item","Игровые материалы и предметы"],["boost","Помощь с прокачкой"],["coaching","Обучение и гайды"],["creative_service","Творческие услуги"]],"minecraft":[["server_items","Игровые предметы"],["server_resources","Ресурсы"],["server_armor","Броня"],["server_tools","Инструменты"],["server_pets","Питомцы"],["building","Строительство"],["maps","Карты и миры"],["textures","Текстуры и оформление"],["server_currency","Валюта серверов"],["server_boost","Услуги и помощь на серверах"]],"standoff":[["game_currency","Gold и официальное пополнение"],["game_item","Предметы и скины"],["boost","Буст навыков"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"cs2":[["steam_items","Предметы Steam с разрешённым обменом"],["game_item","Скины и предметы"],["boost","Буст навыков"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"pubg":[["game_currency","UC и официальное пополнение"],["game_item","Игровые предметы"],["boost","Буст навыков"],["coaching","Обучение и тренировки"],["creative_service","Творческие услуги"]],"dota":[["steam_items","Предметы Steam с разрешённым обменом"],["game_item","Скины и предметы"],["boost","Буст навыков"],["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"freefire":[["game_currency","Алмазы и официальное пополнение"],["game_item","Игровые предметы"],["boost","Буст навыков"],["coaching","Обучение и помощь"],["creative_service","Творческие услуги"]],"valorant":[["game_currency","VP и официальное пополнение"],["official_gift","Официальные подарки"],["game_item","Предметы и косметика"],["boost","Тренировки и буст навыков"],["coaching","Обучение и тренировки"]],"telegram":[["collectible_gifts","Коллекционные подарки с официальной передачей"],["game_currency","Stars и официальное пополнение"],["creative_service","Дизайн и оформление"]],"gta6":[["activation_key","Ключи активации"],["digital_copy","Цифровые версии"],["physical_copy","Физические копии"],["guides","Гайды и услуги"]]};
 function syncGameField(){const needsGame=listingGameSelect?.value==='minecraft' && ['server_items','server_resources','server_armor','server_tools','server_pets'].includes(listingCategory?.value);if(listingGameField)listingGameField.hidden=!needsGame;const gameInput=document.querySelector('#listingGame');if(gameInput){gameInput.required=needsGame;if(!needsGame)gameInput.value='';}}
 function populateListingCategories(){const items=categories[listingGameSelect?.value||'']||[];listingCategory.innerHTML=items.length?'<option value="">Выбери категорию</option>'+items.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join(''):'<option value="">Сначала выбери игру</option>';listingCategory.disabled=!items.length;syncGameField();}
 listingGameSelect?.addEventListener('change',populateListingCategories);listingCategory?.addEventListener('change',syncGameField);populateListingCategories();
 function escapeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 async function loadListings(category="",game=""){
   if(!listingsGrid)return;
-  listingsGrid.innerHTML='<p class="listings-empty">Загружаем объявления…</p>';
+  targetGrid.innerHTML='<p class="listings-empty">Загружаем объявления…</p>';
   try{
     const params=new URLSearchParams();if(category)params.set("category",category);if(game)params.set("game",game);const response=await fetch("/api/listings"+(params.toString()?"?"+params.toString():""));
     if(!response.ok)throw new Error("Не удалось загрузить объявления");
     const data=await response.json();
     const items=data.listings||[];
-    if(!items.length){listingsGrid.innerHTML='<p class="listings-empty">Пока нет объявлений. Можно стать первым!</p>';return;}
-    listingsGrid.innerHTML=items.map(item=>{
+    if(!items.length){targetGrid.innerHTML='<p class="listings-empty">Пока нет объявлений. Можно стать первым!</p>';return;}
+    targetGrid.innerHTML=items.map(item=>{
       const imageSource=item.image_url||('assets/games/'+(item.game_slug||'roblox')+'.svg');const image='<img src="'+escapeText(imageSource)+'" alt="" loading="lazy">';
       const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
       const categoryLabel=(categories[item.game_slug]||[]).find(([key])=>key===item.category)?.[1]||item.category;
@@ -226,7 +237,7 @@ async function loadListings(category="",game=""){
       const searchText=[item.title,item.description,item.game_name,gameLabel,categoryLabel,item.seller_username].join(" ").toLocaleLowerCase("ru");
       return '<article class="listing-card" data-search="'+escapeText(searchText)+'" data-price="'+Number(item.price_minor||0)+'">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(categoryLabel.toUpperCase())+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||gameLabel)+'</small><small>Продавец: @'+escapeText(item.seller_username||"пользователь")+'</small><small class="seller-rating">'+(item.seller_rating?'★ '+escapeText(item.seller_rating)+' · ':'Без оценок · ')+escapeText(item.seller_review_count||0)+' отзывов</small><strong>'+price+'</strong></div></article>';
     }).join("");
-  }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
+  }catch(error){targetGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
 }
 function applyCatalogTools(){
   if(!listingsGrid)return;
