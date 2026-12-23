@@ -5,18 +5,18 @@ tg?.setHeaderColor?.("#050706");
 tg?.setBackgroundColor?.("#050706");
 
 const games=[
-  {name:"ROBLOX",tag:"ИГРОВОЙ МАРКЕТ",tone:"roblox"},
-  {name:"FORTNITE",tag:"BATTLE ROYALE",tone:"fortnite"},
-  {name:"BRAWL STARS",tag:"АРЕНА И БОЙ",tone:"brawl"},
-  {name:"GENSHIN IMPACT",tag:"ОТКРЫТЫЙ МИР",tone:"genshin"},
-  {name:"MINECRAFT",tag:"ТВОРЧЕСТВО И ВЫЖИВАНИЕ",tone:"minecraft"},
-  {name:"STANDOFF 2",tag:"TACTICAL ACTION",tone:"standoff"},
-  {name:"COUNTER-STRIKE 2",tag:"COMPETITIVE",tone:"cs2"},
-  {name:"PUBG MOBILE",tag:"BATTLE ROYALE",tone:"pubg"},
-  {name:"DOTA 2",tag:"STRATEGY",tone:"dota"},
-  {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire"},
-  {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant"},
-  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6"}
+  {name:"ROBLOX",tag:"ИГРОВОЙ МАРКЕТ",tone:"roblox",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",banner:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",logoArt:true},
+  {name:"FORTNITE",tag:"BATTLE ROYALE",tone:"fortnite",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/f5/8f/9bf58f21-c585-e524-03cb-097571b8bbdb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",banner:"https://assets.nintendo.com/image/upload/c_fill%2Cw_1200/q_auto%3Abest/f_auto/dpr_2.0/ncom/fr_CA/games/switch/f/fortnite-switch/hero",logoArt:false},
+  {name:"BRAWL STARS",tag:"АРЕНА И БОЙ",tone:"brawl",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/06/9c/ab/069cab4d-bf33-454f-8af6-bc53558924d7/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-85-220.png/512x512bb.jpg",banner:"https://prod.assets.earlygamecdn.com/images/Brawl-Stars-Codes_2025-12-05-084900_ttsw.jpg?transform=Banner+Webp",logoArt:false},
+  {name:"GENSHIN IMPACT",tag:"ОТКРЫТЫЙ МИР",tone:"genshin",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",banner:"https://fastcdn.hoyoverse.com/content-v2/hk4e/160135/955c15d941c59a310054b5b362cc8657_3903070371413693894.jpg",logoArt:false},
+  {name:"MINECRAFT",tag:"ТВОРЧЕСТВО И ВЫЖИВАНИЕ",tone:"minecraft",icon:"https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/10/29/2f/10292fd0-d87a-6856-7523-f67fa8051df7/AppIcon-0-1x_U007emarketing-0-85-220-9.png/512x512bb.jpg",banner:"https://m9ucxvccuvc8ygly.public.blob.vercel-storage.com/games/minecraft-bedrock-server-hosting-1770734002030.webp",logoArt:false},
+  {name:"STANDOFF 2",tag:"TACTICAL ACTION",tone:"standoff",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9e/37/a29e3709-5546-bb08-4790-26f11cf37ecc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",banner:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9e/37/a29e3709-5546-bb08-4790-26f11cf37ecc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",logoArt:true},
+  {name:"COUNTER-STRIKE 2",tag:"COMPETITIVE",tone:"cs2",icon:"https://www.crshr.fun/images/games/cs2.png",banner:"https://www.crshr.fun/images/games/cs2.png",logoArt:true},
+  {name:"PUBG MOBILE",tag:"BATTLE ROYALE",tone:"pubg",icon:"https://i.pinimg.com/originals/8c/68/ae/8c68aeeb39d99f0219e6868e42a0b008.png",banner:"https://i.pinimg.com/originals/8c/68/ae/8c68aeeb39d99f0219e6868e42a0b008.png",logoArt:true},
+  {name:"DOTA 2",tag:"STRATEGY",tone:"dota",icon:"https://cdn.patchbot.io/images/games/dota_2_sm.png",banner:"https://cdn.patchbot.io/images/games/dota_2_sm.png",logoArt:true},
+  {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",banner:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",logoArt:true},
+  {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant",icon:"https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png",banner:"https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png",logoArt:true},
+  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",logoArt:true}
 ];
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
@@ -27,7 +27,7 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
-  const artwork=document.createElement("img");artwork.src="assets/games/"+game.tone+".svg";artwork.alt="";artwork.loading="lazy";artwork.addEventListener("load",()=>artwork.classList.add("loaded"));card.appendChild(artwork);
+  const artwork=document.createElement("img");artwork.src=game.banner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{artwork.src=game.icon;});card.appendChild(artwork);
   card.setAttribute("aria-label","Открыть раздел "+game.name);
   const glow=document.createElement("span");
   glow.className="banner-orbit";
