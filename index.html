@@ -143,6 +143,19 @@
     <div id="listingsGrid" class="listings-grid"><p class="listings-empty">Загружаем объявления…</p></div>
   </section>
 
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close="profileModal" aria-label="Закрыть">×</button>
+      <div class="sheet-kicker">OPTIMARKET</div>
+      <h2 id="profileTitle">Мой профиль</h2>
+      <div id="profileSummary"><p class="listings-empty">Загружаем профиль…</p></div>
+      <div class="listings-heading"><span>МОИ СДЕЛКИ</span><button id="refreshOrders" type="button">Обновить ↻</button></div>
+      <div id="myOrders"><p class="listings-empty">Загружаем сделки…</p></div>
+      <p class="fine-print">Приём платежей пока не подключён. Деньги не списываются, а выплаты не выполняются. Не отправляй пароли и коды доступа.</p>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
