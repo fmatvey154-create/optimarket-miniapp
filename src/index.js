@@ -61,6 +61,20 @@ async function handleTelegramWebhook(request, env) {
   if (!env.TELEGRAM_BOT_TOKEN) return json({ error: "Bot token is not configured" }, 503);
   let update;
   try { update = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
+  const channelPost = update.channel_post;
+  if (channelPost?.chat?.type === "channel" && channelPost.text === "OPTIMARKET TEST") {
+    const channelId = channelPost.chat.id;
+    const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        chat_id: channelId,
+        text: "OPTIMARKET: канал распознан!\\nID канала: " + channelId
+      })
+    });
+    if (!response.ok) return json({ error: "Telegram channel confirmation failed" }, 502);
+    return json({ ok: true, channelDetected: true });
+  }
   const message = update.message;
   const chatId = message?.chat?.id;
   const text = message?.text || "";
