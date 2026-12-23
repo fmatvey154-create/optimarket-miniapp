@@ -7,7 +7,6 @@
     {
       "binding": "DB",
       "database_name": "optimarket-db",
-      "migrations_dir": "migrations",
       "database_id": "1f310b5b-8438-40f2-98f7-93b628572cc8"
     }
   ],
