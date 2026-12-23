@@ -66,8 +66,11 @@ function notify(message){
 document.querySelector("#categoryButtons").addEventListener("click",event=>{
   const button=event.target.closest("[data-section]");
   if(!button)return;
-  const labels={accounts:"Роблокс аккаунты",passes:"Пассы",robux:"Донат робуксов",items:"Предметы плейсов"};
-  notify("Раздел «"+labels[button.dataset.section]+"» скоро откроется");
+  const mapping={passes:"pass",items:"game_item"};
+  const labels={accounts:"Продажа Roblox-аккаунтов не поддерживается",robux:"Раздел доната пока не поддерживается",passes:"Пассы",items:"Предметы плейсов"};
+  if(!mapping[button.dataset.section]){notify(labels[button.dataset.section]);return;}
+  loadListings(mapping[button.dataset.section]);
+  document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
   tg?.HapticFeedback?.impactOccurred?.("light");
 });
 
@@ -106,8 +109,8 @@ document.addEventListener("keydown",event=>{
 
 document.querySelectorAll("[data-provider]").forEach(button=>{
   button.addEventListener("click",()=>{
-    const provider=button.dataset.provider;
-    notify("Вход через "+provider+" подключим после настройки авторизации");
+    if(button.dataset.provider==="Telegram" && tg?.initData){closeSheet("authModal");notify("Вы вошли через Telegram");return;}
+    notify("Для входа открой OPTIMARKET через Telegram-бота");
   });
 });
 document.querySelector("#emailAuthForm").addEventListener("submit",event=>{
@@ -158,10 +161,51 @@ document.querySelector("#resetSettings").addEventListener("click",()=>{
   notify("Настройки сброшены");
 });
 
-document.querySelectorAll("[data-create]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const kind=button.dataset.create;
-    closeSheet("createModal");
-    notify("Создание: "+kind+" — скоро откроется");
-  });
+const listingForm=document.querySelector("#listingForm");
+const listingsGrid=document.querySelector("#listingsGrid");
+function escapeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+async function loadListings(category=""){
+  if(!listingsGrid)return;
+  listingsGrid.innerHTML='<p class="listings-empty">Загружаем объявления…</p>';
+  try{
+    const response=await fetch("/api/listings"+(category?"?category="+encodeURIComponent(category):""));
+    if(!response.ok)throw new Error("Не удалось загрузить объявления");
+    const data=await response.json();
+    const items=data.listings||[];
+    if(!items.length){listingsGrid.innerHTML='<p class="listings-empty">Пока нет объявлений. Можно стать первым!</p>';return;}
+    listingsGrid.innerHTML=items.map(item=>{
+      const image=item.image_url?'<img src="'+escapeText(item.image_url)+'" alt="" loading="lazy">':'';
+      const price=(Number(item.price_minor||0)/100).toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₽";
+      return '<article class="listing-card">'+image+'<div class="listing-card-body"><span class="listing-category">'+escapeText(item.category==="pass"?"ПАСС":item.category==="game_item"?"ПРЕДМЕТ ПЛЕЙСА":"ДРУГОЕ")+'</span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.description)+'</p><small>'+escapeText(item.game_name||"Roblox")+'</small><strong>'+price+'</strong></div></article>';
+    }).join("");
+  }catch(error){listingsGrid.innerHTML='<p class="listings-empty">Не удалось загрузить объявления. Попробуй обновить страницу.</p>';}
+}
+document.querySelector("#refreshListings")?.addEventListener("click",()=>loadListings());
+listingForm?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!tg?.initData){notify("Открой приложение через Telegram-бота для публикации");return;}
+  const submit=listingForm.querySelector('button[type="submit"]');
+  submit.disabled=true;submit.textContent="Публикуем…";
+  const payload={
+    category:document.querySelector("#listingCategory").value,
+    title:document.querySelector("#listingTitle").value.trim(),
+    description:document.querySelector("#listingDescription").value.trim(),
+    gameName:document.querySelector("#listingGame").value.trim(),
+    price:document.querySelector("#listingPrice").value,
+    imageUrl:document.querySelector("#listingImage").value.trim()||null
+  };
+  try{
+    const response=await fetch("/api/listings",{method:"POST",headers:{"content-type":"application/json","X-Telegram-Init-Data":tg.initData},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Ошибка публикации");
+    listingForm.reset();closeSheet("createModal");notify("Объявление опубликовано!");
+    await loadListings();
+    document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){notify(error.message||"Не удалось опубликовать объявление");}
+  finally{submit.disabled=false;submit.textContent="Опубликовать объявление";}
 });
+if(tg?.initDataUnsafe?.user){
+  document.querySelectorAll("[data-provider='Telegram']").forEach(button=>button.textContent="Продолжить с Telegram");
+}
+loadListings();
+
