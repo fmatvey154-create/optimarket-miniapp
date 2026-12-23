@@ -250,3 +250,8 @@ body.light-theme .listing-form input,body.light-theme .listing-form textarea,bod
 .directory-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .directory-card{min-height:119px}
 .listing-card>img{background:#101810}
+
+/* Real game cover art and app icons */
+.directory-icon img{object-fit:contain;padding:2px;background:#101510;border-radius:12px}
+.game-card img.logo-art{object-fit:contain;padding:24px;background:radial-gradient(ellipse at center,rgba(156,243,106,.10),rgba(7,11,8,.95) 72%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.game-card img:not(.logo-art){object-fit:cover}
