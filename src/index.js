@@ -74,6 +74,16 @@ async function handleTelegramWebhook(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/game-thumbnail" && request.method === "GET") {
+      const universeId = url.searchParams.get("universeId") || "";
+      if (!/^\\d{1,20}$/.test(universeId)) return json({ error: "Invalid universeId" }, 400);
+      const thumb = await fetch("https://thumbnails.roblox.com/v1/games/icons?universeIds=" + universeId + "&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false");
+      if (!thumb.ok) return json({ error: "Thumbnail provider unavailable" }, 502);
+      const data = await thumb.json();
+      return new Response(JSON.stringify({ imageUrl: data?.data?.[0]?.imageUrl || null }), {
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" }
+      });
+    }
     if (url.pathname === "/api/health") {
       const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM listings").first();
       return json({ ok: true, service: "optimarket-api", database: "connected", listings: row?.count ?? 0 });
