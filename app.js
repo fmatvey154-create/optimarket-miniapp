@@ -5,13 +5,13 @@ tg?.setHeaderColor?.("#050706");
 tg?.setBackgroundColor?.("#050706");
 
 const games=[
-  {name:"ADOPT ME!",placeId:"920587237"},
-  {name:"MURDER MYSTERY 2",placeId:"142823291"},
-  {name:"GROW A GARDEN",placeId:"126884695634066"},
-  {name:"STEAL A BRAINROT",placeId:"109983668079237"},
-  {name:"STEAL AN EGG",placeId:"107778070777162"},
-  {name:"BLADE BALL",placeId:"13772394625"},
-  {name:"BROOKHAVEN",placeId:"4924922222"}
+  {name:"ADOPT ME!",universeId:"383310974"},
+  {name:"MURDER MYSTERY 2",universeId:"66654135"},
+  {name:"GROW A GARDEN",universeId:"7436755782"},
+  {name:"STEAL A BRAINROT",universeId:"7709344486"},
+  {name:"STEAL AN EGG",universeId:"10563114921"},
+  {name:"BLADE BALL",universeId:"4777817887"},
+  {name:"BROOKHAVEN",universeId:"1686885941"}
 ];
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
@@ -19,15 +19,15 @@ const track=document.querySelector("#gamesTrack");
 const toast=document.querySelector("#toast");
 const iconCache=new Map();
 
-function getGameIcon(placeId){
-  if(!iconCache.has(placeId)){
-    const request=fetch("https://thumbnails.roblox.com/v1/places/gameicons?placeIds="+placeId+"&size=512x512&format=Png&isCircular=false")
+function getGameThumbnail(universeId){
+  if(!iconCache.has(universeId)){
+    const request=fetch("https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds="+universeId+"&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false")
       .then(response=>{if(!response.ok)throw new Error("Thumbnail request failed");return response.json()})
-      .then(result=>result.data?.[0]?.imageUrl||null)
+      .then(result=>result.data?.[0]?.thumbnails?.[0]?.imageUrl||null)
       .catch(()=>null);
-    iconCache.set(placeId,request);
+    iconCache.set(universeId,request);
   }
-  return iconCache.get(placeId);
+  return iconCache.get(universeId);
 }
 
 function makeCard(game){
@@ -43,7 +43,7 @@ function makeCard(game){
   const accent=document.createElement("span");
   accent.className="game-accent";
   card.append(image,accent,label);
-  getGameIcon(game.placeId).then(url=>{
+  getGameThumbnail(game.universeId).then(url=>{
     if(!url){card.classList.add("image-fallback");return}
     image.src=url;
   });
