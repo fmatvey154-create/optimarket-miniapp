@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OPTIMARKET</title></head>
-<body><h1>OPTIMARKET</h1><p>Telegram Mini App — скоро здесь.</p></body>
-</html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101114"><title>OPTIMARKET</title><link rel="stylesheet" href="styles.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
+<body><div class="app"><header class="topbar"><div class="brand"><span class="brand-mark">O</span><span>OPTI<span class="accent">MARKET</span></span></div><button class="icon-button" id="profileButton" aria-label="Профиль">♙</button></header>
+<main><section class="hero"><p class="eyebrow">МАРКЕТПЛЕЙС В TELEGRAM</p><h1>Покупай.<br><span class="accent">Продавай.</span> Выбирай.</h1><p class="hero-copy">Интересные товары — в одном месте.</p><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти товар..." autocomplete="off"></div></section>
+<section class="section"><div class="section-heading"><h2>Категории</h2><span class="muted">Выбери своё</span></div><div class="categories" id="categories"><button class="category active" data-category="all">Все</button><button class="category" data-category="tech">Техника</button><button class="category" data-category="style">Одежда</button><button class="category" data-category="home">Для дома</button><button class="category" data-category="other">Другое</button></div></section>
+<section class="section"><div class="section-heading"><h2>Популярное</h2><span class="muted" id="productCount"></span></div><div class="products" id="products"></div><div class="empty-state" id="emptyState" hidden>Ничего не найдено. Попробуй другой запрос.</div></section></main>
+<nav class="bottom-nav"><button class="nav-item selected" data-tab="home"><span>⌂</span>Главная</button><button class="nav-item" data-tab="favorites"><span>♡</span>Избранное</button><button class="nav-item cart-nav" id="cartButton"><span>▣</span>Корзина <i id="cartCount">0</i></button></nav></div><div class="toast" id="toast" role="status"></div><script src="app.js"></script></body></html>
