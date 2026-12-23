@@ -113,7 +113,7 @@ export default {
     if (url.pathname === "/api/listings" && request.method === "GET") {
       const category = url.searchParams.get("category");
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 30, 1), 50);
-      let query = "SELECT l.id, l.category, l.game_slug, l.title, l.description, l.price_minor, l.currency, l.game_name, l.image_url, l.image_urls, l.created_at, u.username AS seller_username FROM listings l JOIN users u ON u.id=l.seller_id WHERE l.status='active'";
+      let query = "SELECT l.id, l.category, l.game_slug, l.title, l.description, l.price_minor, l.currency, l.game_name, l.image_url, l.image_urls, l.created_at, u.username AS seller_username, (SELECT ROUND(AVG(r.rating),2) FROM reviews r WHERE r.target_user_id=l.seller_id) AS seller_rating, (SELECT COUNT(*) FROM reviews r WHERE r.target_user_id=l.seller_id) AS seller_review_count FROM listings l JOIN users u ON u.id=l.seller_id WHERE l.status='active'";
       const values = [];
       const game = url.searchParams.get("game");
       if (game && ALLOWED_GAMES.has(game)) { query += " AND l.game_slug=?"; values.push(game); }
