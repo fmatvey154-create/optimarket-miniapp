@@ -50,6 +50,16 @@
     </section>
   </main>
 
+  <section class="game-category-page" id="gameCategoryPage" hidden aria-label="Категории игры">
+    <div class="game-category-content">
+      <div class="game-category-top"><button class="game-category-back" id="gameCategoryBack" aria-label="Назад">←</button><span>OPTIMARKET</span></div>
+      <div class="game-category-kicker">КАТАЛОГ OPTIMARKET</div>
+      <h1 id="gameCategoryTitle">Roblox</h1>
+      <p class="game-category-description">Выбери, что ищешь</p>
+      <div class="game-category-grid" id="gameCategoryGrid"></div>
+    </div>
+  </section>
+
   <nav class="bottom-dock" aria-label="Главное меню">
     <button class="dock-button dock-create" id="createButton" aria-label="Создать объявление"><span>＋</span></button>
     <button class="dock-button" id="dockProfileButton" aria-label="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"/></svg></button>
@@ -139,7 +149,7 @@
   </div>
 
   <section class="listings-section" id="listingsSection" aria-live="polite" hidden>
-    <div class="listings-heading"><span>ОБЪЯВЛЕНИЯ</span><button id="refreshListings" type="button">Обновить ↻</button></div>
+    <div class="listings-heading"><div class="catalog-heading-main"><button id="catalogBack" type="button" aria-label="Назад к категориям">←</button><span>ОБЪЯВЛЕНИЯ</span></div><button id="refreshListings" type="button">Обновить ↻</button></div>
     <div class="catalog-tools"><input id="listingSearch" type="search" placeholder="Найти товар или игру…" aria-label="Поиск объявлений"><select id="listingSort" aria-label="Сортировка объявлений"><option value="newest">Сначала новые</option><option value="price-low">Сначала дешевле</option><option value="price-high">Сначала дороже</option></select></div>
     <div id="listingsGrid" class="listings-grid"><p class="listings-empty">Загружаем объявления…</p></div>
   </section>
