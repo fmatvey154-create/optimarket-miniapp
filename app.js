@@ -17,6 +17,18 @@ const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
 const track=document.querySelector("#gamesTrack");
 const toast=document.querySelector("#toast");
+const iconCache=new Map();
+
+function getGameIcon(placeId){
+  if(!iconCache.has(placeId)){
+    const request=fetch("https://thumbnails.roblox.com/v1/places/gameicons?placeIds="+placeId+"&size=512x512&format=Png&isCircular=false")
+      .then(response=>{if(!response.ok)throw new Error("Thumbnail request failed");return response.json()})
+      .then(result=>result.data?.[0]?.imageUrl||null)
+      .catch(()=>null);
+    iconCache.set(placeId,request);
+  }
+  return iconCache.get(placeId);
+}
 
 function makeCard(game){
   const card=document.createElement("article");
@@ -31,11 +43,12 @@ function makeCard(game){
   const accent=document.createElement("span");
   accent.className="game-accent";
   card.append(image,accent,label);
-  image.src="https://thumbnails.roblox.com/v1/places/gameicons?placeIds="+game.placeId+"&size=512x512&format=Png&isCircular=false";
-  image.addEventListener("error",()=>{image.style.display="none";card.classList.add("image-fallback")});
-  image.addEventListener("load",()=>{
-    if(image.naturalWidth>0)image.classList.add("loaded");
+  getGameIcon(game.placeId).then(url=>{
+    if(!url){card.classList.add("image-fallback");return}
+    image.src=url;
   });
+  image.addEventListener("error",()=>{image.style.display="none";card.classList.add("image-fallback")});
+  image.addEventListener("load",()=>{if(image.naturalWidth>0)image.classList.add("loaded")});
   return card;
 }
 
@@ -53,12 +66,7 @@ function notify(message){
 document.querySelector("#categoryButtons").addEventListener("click",event=>{
   const button=event.target.closest("[data-section]");
   if(!button)return;
-  const labels={
-    accounts:"Роблокс аккаунты",
-    passes:"Пассы",
-    robux:"Донат робуксов",
-    items:"Предметы плейсов"
-  };
+  const labels={accounts:"Роблокс аккаунты",passes:"Пассы",robux:"Донат робуксов",items:"Предметы плейсов"};
   notify("Раздел «"+labels[button.dataset.section]+"» скоро откроется");
   tg?.HapticFeedback?.impactOccurred?.("light");
 });
