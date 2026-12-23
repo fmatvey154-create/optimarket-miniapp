@@ -320,3 +320,15 @@ body.light-theme .game-category-page{background:linear-gradient(155deg,#f3f8f2,#
 body.light-theme .game-category-content h1{color:#172019}
 body.light-theme .game-category-card{color:#172019;background:rgba(255,255,255,.78);border-color:rgba(20,40,22,.14)}
 body.light-theme .game-category-back,body.light-theme #catalogBack{color:#172019;border-color:rgba(20,40,22,.15)}
+
+
+/* OPTIMARKET launch screen */
+.opti-splash{position:fixed;z-index:9999;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:#050706;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.opti-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-mark{width:72px;height:72px;display:grid;place-items:center;border:2px solid rgba(156,243,106,.76);border-radius:23px;color:#d9ffd0;font-family:"Unbounded",sans-serif;font-size:49px;font-weight:900;line-height:1;text-shadow:0 0 9px rgba(156,243,106,.9),0 0 25px rgba(116,240,83,.7);box-shadow:0 0 14px rgba(156,243,106,.2),inset 0 0 18px rgba(156,243,106,.12);animation:splashPulse 1.35s ease-in-out infinite}
+.splash-caption{font-family:"Unbounded",sans-serif;font-size:10px;font-weight:800;letter-spacing:2.4px;color:rgba(247,250,247,.76)}
+.splash-loader{width:42px;height:2px;margin-top:8px;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.12)}
+.splash-loader i{display:block;width:45%;height:100%;border-radius:4px;background:#9cf36a;box-shadow:0 0 9px rgba(156,243,106,.9);animation:splashLoad 1s ease-in-out infinite}
+@keyframes splashPulse{0%,100%{transform:scale(.96);box-shadow:0 0 12px rgba(156,243,106,.18),inset 0 0 12px rgba(156,243,106,.08)}50%{transform:scale(1.04);box-shadow:0 0 27px rgba(156,243,106,.4),inset 0 0 22px rgba(156,243,106,.16)}}
+@keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(235%)}}
+@media(prefers-reduced-motion:reduce){.splash-mark,.splash-loader i{animation:none}}
