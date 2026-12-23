@@ -122,8 +122,10 @@
         <input id="listingTitle" maxlength="80" minlength="3" placeholder="Например, Game Pass" required>
         <label for="listingDescription">Описание</label>
         <textarea id="listingDescription" maxlength="1000" rows="3" placeholder="Расскажи о предложении"></textarea>
-        <label for="listingGame">Игра</label>
-        <input id="listingGame" maxlength="80" placeholder="Например, Adopt Me">
+        <div id="listingGameField" class="listing-field">
+          <label for="listingGame">Игра</label>
+          <input id="listingGame" maxlength="80" placeholder="Например, Adopt Me">
+        </div>
         <label for="listingPrice">Цена, ₽</label>
         <input id="listingPrice" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0" required>
         <label for="listingImage">Ссылка на изображение (необязательно)</label>
