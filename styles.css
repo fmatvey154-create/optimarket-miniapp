@@ -255,3 +255,13 @@ body.light-theme .listing-form input,body.light-theme .listing-form textarea,bod
 .directory-icon img{object-fit:contain;padding:2px;background:#101510;border-radius:12px}
 .game-card img.logo-art{object-fit:contain;padding:24px;background:radial-gradient(ellipse at center,rgba(156,243,106,.10),rgba(7,11,8,.95) 72%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
 .game-card img:not(.logo-art){object-fit:cover}
+
+/* Profile, ratings and protected-order UI */
+.seller-rating{color:#b8e9c5!important;font-weight:700}
+.profile-stats{display:grid;gap:8px;padding:16px;margin:12px 0 20px;border:1px solid rgba(133,255,170,.16);border-radius:18px;background:rgba(255,255,255,.035)}
+.profile-stats strong{font-size:18px;color:#fff}
+.profile-stats span{font-size:13px;color:var(--muted,#a8b2aa)}
+.order-card{margin:10px 0}
+.order-card .listing-card-body{gap:8px}
+.order-card .primary-action,.order-card .secondary-action{margin-top:8px;width:100%}
+.secondary-action{border:1px solid rgba(145,255,172,.35);background:rgba(91,220,125,.09);color:#d9ffe3;border-radius:14px;padding:13px 16px;font:inherit;font-weight:700}
