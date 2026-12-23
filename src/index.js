@@ -65,6 +65,39 @@ export default {
       return json({ ok: true, service: "optimarket-api" });
     }
 
+    if (url.pathname === "/api/game-thumbnail") {
+      const universeId = url.searchParams.get("universeId");
+      if (!universeId || !/^\\d+$/.test(universeId)) {
+        return json({ error: "Invalid universeId" }, 400);
+      }
+      try {
+        const thumbnailUrl = new URL("https://thumbnails.roblox.com/v1/games/multiget/thumbnails");
+        thumbnailUrl.searchParams.set("universeIds", universeId);
+        thumbnailUrl.searchParams.set("countPerUniverse", "1");
+        thumbnailUrl.searchParams.set("defaults", "true");
+        thumbnailUrl.searchParams.set("size", "768x432");
+        thumbnailUrl.searchParams.set("format", "Png");
+        thumbnailUrl.searchParams.set("isCircular", "false");
+        const response = await fetch(thumbnailUrl.toString(), {
+          headers: { "accept": "application/json" },
+          cf: { cacheTtl: 3600, cacheEverything: true }
+        });
+        if (!response.ok) return json({ error: "Roblox thumbnails unavailable" }, 502);
+        const result = await response.json();
+        const imageUrl = result.data?.[0]?.thumbnails?.find(item => item.state === "Completed")?.imageUrl
+          || result.data?.[0]?.thumbnails?.[0]?.imageUrl
+          || null;
+        return new Response(JSON.stringify({ imageUrl }), {
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "public, max-age=3600"
+          }
+        });
+      } catch {
+        return json({ error: "Could not load Roblox thumbnail" }, 502);
+      }
+    }
+
     if (url.pathname === "/telegram/webhook") {
       return handleTelegramWebhook(request, env);
     }
