@@ -15,7 +15,8 @@ const games=[
   {name:"PUBG MOBILE",tag:"BATTLE ROYALE",tone:"pubg"},
   {name:"DOTA 2",tag:"STRATEGY",tone:"dota"},
   {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire"},
-  {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant"}
+  {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant"},
+  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6"}
 ];
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
@@ -59,8 +60,9 @@ function openDirectorySection(section){
     loadListings(supported[section]);
     document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
   }else{
-    const names={fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram"};
-    notify("Раздел "+(names[section]||section)+" скоро появится");
+    const names={gta6:"GTA VI",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram"};
+    if(section==="gta6"){notify("GTA VI: ключи активации · цифровые версии · физические копии · услуги");}
+    else notify("Раздел "+(names[section]||section)+" скоро появится");
   }
   tg?.HapticFeedback?.impactOccurred?.("light");
 }
