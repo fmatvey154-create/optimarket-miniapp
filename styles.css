@@ -332,3 +332,16 @@ body.light-theme .game-category-back,body.light-theme #catalogBack{color:#172019
 @keyframes splashPulse{0%,100%{transform:scale(.96);box-shadow:0 0 12px rgba(156,243,106,.18),inset 0 0 12px rgba(156,243,106,.08)}50%{transform:scale(1.04);box-shadow:0 0 27px rgba(156,243,106,.4),inset 0 0 22px rgba(156,243,106,.16)}}
 @keyframes splashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(235%)}}
 @media(prefers-reduced-motion:reduce){.splash-mark,.splash-loader i{animation:none}}
+
+/* Game storefront tabs and recommendations */
+.game-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.game-category-tabs::-webkit-scrollbar{display:none}
+.game-category-tab{flex:0 0 auto;min-height:38px;padding:0 14px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055);color:#c4cec5;font:700 11px Manrope,sans-serif;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.game-category-tab.active{border-color:rgba(156,243,106,.55);background:rgba(156,243,106,.13);color:#baff91;box-shadow:0 0 18px rgba(156,243,106,.09)}
+.game-recommendations-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.game-recommendations-heading h2{margin:0;color:#f5f8f5;font:800 17px Manrope,sans-serif;letter-spacing:-.4px}
+.game-recommendations-heading span{color:var(--green);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.game-recommendations-grid{margin-bottom:20px}
+body.light-theme .game-category-tab{background:rgba(20,40,22,.045);border-color:rgba(20,40,22,.13);color:#425044}
+body.light-theme .game-category-tab.active{background:rgba(80,160,50,.12);color:#286b20;border-color:rgba(80,160,50,.45)}
+body.light-theme .game-recommendations-heading h2{color:#172019}
