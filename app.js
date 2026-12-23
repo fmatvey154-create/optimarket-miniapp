@@ -144,9 +144,9 @@ const motionToggle=document.querySelector("#motionToggle");
 setPreference("glow",readPreference("glow",true),"no-glow",glowToggle);
 setPreference("glass",readPreference("glass",true),"no-glass",glassToggle);
 setPreference("motion",readPreference("motion",true),"no-motion",motionToggle);
-glowToggle.addEventListener("click",()=>setPreference("glow",!document.body.classList.contains("no-glow"),"no-glow",glowToggle));
-glassToggle.addEventListener("click",()=>setPreference("glass",!document.body.classList.contains("no-glass"),"no-glass",glassToggle));
-motionToggle.addEventListener("click",()=>setPreference("motion",!document.body.classList.contains("no-motion"),"no-motion",motionToggle));
+glowToggle.addEventListener("click",()=>setPreference("glow",!glowToggle.classList.contains("active"),"no-glow",glowToggle));
+glassToggle.addEventListener("click",()=>setPreference("glass",!glassToggle.classList.contains("active"),"no-glass",glassToggle));
+motionToggle.addEventListener("click",()=>setPreference("motion",!motionToggle.classList.contains("active"),"no-motion",motionToggle));
 applyTheme((()=>{try{return localStorage.getItem("opti-theme")||"dark"}catch{return"dark"}})());
 
 document.querySelector("#resetSettings").addEventListener("click",()=>{
