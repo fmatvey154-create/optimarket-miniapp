@@ -113,3 +113,20 @@ body.no-glow .brand-market,body.no-glow .button-icon,body.no-glow .button-arrow,
 body.no-glass .category-button,body.no-glass .bottom-dock,body.no-glass .sheet{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(min-width:560px){.bottom-dock{width:min(460px,calc(100% - 48px));height:82px}.dock-button{height:60px;width:64px}}
+
+/* Autograph-like neon scribbles inside the icon-only bottom dock */
+.bottom-dock{overflow:hidden;isolation:isolate}
+.bottom-dock:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 76' fill='none'%3E%3Cpath d='M-14 53 C28 8 49 12 35 39 S12 68 65 43 S103 9 89 43 S69 68 126 36 S173 13 153 45 S126 66 192 37 S234 14 219 41 S194 63 255 35 S302 9 283 43 S265 66 328 34 S377 11 360 44 S344 65 434 22' stroke='%239cf36a' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M-8 22 C34 56 56 62 77 30 S110 8 101 33 S92 57 143 25 S181 5 171 30 S154 57 212 25 S252 7 241 33 S225 59 281 27 S321 6 311 31 S294 54 351 24 S393 12 426 49' stroke='%23f7fff5' stroke-width='1.5' stroke-linecap='round' opacity='.88'/%3E%3Cpath d='M20 70 Q52 38 78 54 T133 56 M287 64 Q317 38 342 52 T405 50' stroke='%23e9ffe4' stroke-width='1' stroke-linecap='round' opacity='.72'/%3E%3C/svg%3E");background-size:100% 100%;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 0 5px rgba(156,243,106,.55))}
+.bottom-dock:after{content:"";position:absolute;z-index:0;inset:-1px;pointer-events:none;background:linear-gradient(112deg,transparent 12%,rgba(156,243,106,.14) 25%,transparent 38%,rgba(255,255,255,.12) 54%,transparent 67%,rgba(156,243,106,.12) 82%,transparent);background-size:220% 100%;animation:dockIridescence 7s ease-in-out infinite}
+.bottom-dock .dock-button{position:relative;z-index:2;color:#f3fff0}
+.bottom-dock .dock-button svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+.bottom-dock .dock-create{border:0;background:transparent;color:#9cf36a;box-shadow:none}
+.bottom-dock .dock-create span{font-size:44px;text-shadow:0 0 7px rgba(156,243,106,.95),0 0 17px rgba(156,243,106,.65);font-weight:300}
+.bottom-dock .dock-button:last-child svg{filter:drop-shadow(0 0 7px rgba(156,243,106,.7))}
+@keyframes dockIridescence{0%,100%{background-position:100% 0;opacity:.45}50%{background-position:0 0;opacity:.9}}
+body.no-glow .bottom-dock:before{filter:none;opacity:.38}
+body.no-glow .bottom-dock .dock-button svg,body.no-glow .bottom-dock .dock-create span{filter:none;text-shadow:none}
+body.no-motion .bottom-dock:after{animation:none}
+body.light-theme .bottom-dock:before{opacity:.42}
+body.light-theme .bottom-dock .dock-button{color:#273b29}
+body.light-theme .bottom-dock .dock-create{color:#397f2c}
