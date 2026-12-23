@@ -57,8 +57,12 @@ function notify(message){
 
 function openDirectorySection(section){
   if(categories[section]){
+    const listingsSection=document.querySelector("#listingsSection");
+    listingsSection.hidden=false;
+    const label=({roblox:"ROBLOX",fortnite:"FORTNITE",brawl:"BRAWL STARS",genshin:"GENSHIN IMPACT",minecraft:"MINECRAFT",standoff:"STANDOFF 2",cs2:"COUNTER-STRIKE 2",pubg:"PUBG MOBILE",dota:"DOTA 2",freefire:"FREE FIRE",valorant:"VALORANT",telegram:"TELEGRAM",gta6:"GTA VI"})[section]||section.toUpperCase();
+    listingsSection.querySelector(".listings-heading span").textContent="КАТЕГОРИЯ · "+label;
     loadListings("",section);
-    document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
+    listingsSection.scrollIntoView({behavior:"smooth",block:"start"});
   }else{
     notify("Выбери категорию "+section.toUpperCase()+" в форме объявления");
   }
@@ -79,10 +83,23 @@ function openSheet(id){
 function closeSheet(id){
   const sheet=document.getElementById(id);
   if(!sheet)return;
+  if(id==="profileModal"){
+    sheet.classList.remove("is-open");
+    setTimeout(()=>{sheet.hidden=true;document.body.style.overflow="";},320);
+    return;
+  }
   sheet.hidden=true;
   if(!document.querySelector(".modal-backdrop:not([hidden])"))document.body.style.overflow="";
 }
-function openAuth(){if(tg?.initData){openSheet("profileModal");loadMyProfile();}else{openSheet("authModal")}}
+function openProfilePage(){
+  const page=document.querySelector("#profileModal");
+  page.hidden=false;
+  document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>page.classList.add("is-open"));
+  tg?.HapticFeedback?.impactOccurred?.("light");
+  loadMyProfile();
+}
+function openAuth(){if(tg?.initData){openProfilePage();}else{openSheet("authModal")}}
 document.querySelector("#profileButton").addEventListener("click",openAuth);
 document.querySelector("#dockProfileButton").addEventListener("click",openAuth);
 document.querySelector("#settingsButton").addEventListener("click",()=>openSheet("settingsModal"));
@@ -224,8 +241,7 @@ listingForm?.addEventListener("submit",async event=>{
     const result=await response.json();
     if(!response.ok)throw new Error(result.error||"Ошибка публикации");
     listingForm.reset();populateListingCategories();closeSheet("createModal");notify("Объявление опубликовано!");
-    await loadListings();
-    document.querySelector("#listingsSection")?.scrollIntoView({behavior:"smooth",block:"start"});
+    
   }catch(error){notify(error.message||"Не удалось опубликовать объявление");}
   finally{submit.disabled=false;submit.textContent="Опубликовать объявление";}
 });
