@@ -55,23 +55,46 @@ function notify(message){
   notify.timer=setTimeout(()=>toast.classList.remove("show"),1900);
 }
 
+let activeGameSlug="";
+const gameNames={roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"};
 function openDirectorySection(section){
-  if(categories[section]){
-    const listingsSection=document.querySelector("#listingsSection");
-    listingsSection.hidden=false;
-    const label=({roblox:"ROBLOX",fortnite:"FORTNITE",brawl:"BRAWL STARS",genshin:"GENSHIN IMPACT",minecraft:"MINECRAFT",standoff:"STANDOFF 2",cs2:"COUNTER-STRIKE 2",pubg:"PUBG MOBILE",dota:"DOTA 2",freefire:"FREE FIRE",valorant:"VALORANT",telegram:"TELEGRAM",gta6:"GTA VI"})[section]||section.toUpperCase();
-    listingsSection.querySelector(".listings-heading span").textContent="КАТЕГОРИЯ · "+label;
-    loadListings("",section);
-    listingsSection.scrollIntoView({behavior:"smooth",block:"start"});
-  }else{
-    notify("Выбери категорию "+section.toUpperCase()+" в форме объявления");
-  }
+  if(!categories[section]){notify("Раздел скоро появится");return;}
+  activeGameSlug=section;
+  const page=document.querySelector("#gameCategoryPage");
+  page.querySelector("#gameCategoryTitle").textContent=gameNames[section]||section.toUpperCase();
+  const grid=page.querySelector("#gameCategoryGrid");
+  grid.innerHTML=categories[section].map(([value,label],index)=>'<button class="game-category-card" type="button" data-category="'+escapeText(value)+'"><span class="game-category-symbol">'+String(index+1).padStart(2,"0")+'</span><span class="game-category-label">'+escapeText(label)+'</span><span class="game-category-arrow">↗</span></button>').join("");
+  page.hidden=false;
+  requestAnimationFrame(()=>page.classList.add("is-open"));
+  document.body.style.overflow="hidden";
+  document.querySelector("#listingsSection").hidden=true;
+  tg?.HapticFeedback?.impactOccurred?.("light");
+}
+function closeGameCategoryPage(){
+  const page=document.querySelector("#gameCategoryPage");
+  page.classList.remove("is-open");
+  setTimeout(()=>{page.hidden=true;document.body.style.overflow="";},320);
+}
+function openCategoryListings(category){
+  const listingsSection=document.querySelector("#listingsSection");
+  const categoryLabel=(categories[activeGameSlug]||[]).find(([key])=>key===category)?.[1]||category;
+  listingsSection.hidden=false;
+  listingsSection.querySelector(".listings-heading span").textContent=(gameNames[activeGameSlug]||"ИГРА")+" · "+categoryLabel.toUpperCase();
+  closeGameCategoryPage();
+  loadListings(category,activeGameSlug);
+  listingsSection.scrollIntoView({behavior:"smooth",block:"start"});
   tg?.HapticFeedback?.impactOccurred?.("light");
 }
 document.querySelector("#categoryButtons").addEventListener("click",event=>{
   const button=event.target.closest("[data-section]");
   if(button)openDirectorySection(button.dataset.section);
 });
+document.querySelector("#gameCategoryGrid").addEventListener("click",event=>{
+  const button=event.target.closest("[data-category]");
+  if(button)openCategoryListings(button.dataset.category);
+});
+document.querySelector("#gameCategoryBack").addEventListener("click",closeGameCategoryPage);
+document.querySelector("#catalogBack").addEventListener("click",()=>openDirectorySection(activeGameSlug));
 
 function openSheet(id){
   const sheet=document.getElementById(id);
