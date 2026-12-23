@@ -8,8 +8,8 @@ const games=[
   {name:"ADOPT ME!",universeId:"383310974"},
   {name:"MURDER MYSTERY 2",universeId:"66654135"},
   {name:"GROW A GARDEN",universeId:"7436755782"},
-  {name:"STEAL A BRAINROT",universeId:"7709344486"},
-  {name:"STEAL AN EGG",universeId:"10563114921"},
+  {name:"STEAL\u00A0A\u00A0BRAINROT",universeId:"7709344486"},
+  {name:"STEAL\u00A0AN\u00A0EGG",universeId:"10563114921"},
   {name:"BLADE BALL",universeId:"4777817887"},
   {name:"BROOKHAVEN",universeId:"1686885941"}
 ];
