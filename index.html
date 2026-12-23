@@ -34,8 +34,8 @@
       <button class="category-button" data-section="accounts">
         <span class="button-icon">♙</span><span>Роблокс аккаунты</span><span class="button-arrow">↗</span>
       </button>
-      <button class="category-button" data-section="passes">
-        <span class="button-icon">✧</span><span>Пассы</span><span class="button-arrow">↗</span>
+      <button class="category-button" data-section="fastonate">
+        <span class="button-icon">⚡</span><span>Fastonate</span><span class="button-arrow">↗</span>
       </button>
       <button class="category-button" data-section="robux">
         <span class="button-icon">R$</span><span>Донат робуксов</span><span class="button-arrow">↗</span>
@@ -113,9 +113,10 @@
       <form id="listingForm" class="email-form listing-form">
         <label for="listingCategory">Категория</label>
         <select id="listingCategory" required>
-          <option value="pass">Пасс</option>
-          <option value="game_item">Предмет плейса</option>
-          <option value="other">Другое</option>
+          <option value="accounts" disabled>Roblox аккаунты — размещение недоступно</option>
+          <option value="robux">Донат робуксов</option>
+          <option value="game_item">Предметы плейсов</option>
+          <option value="fastonate">Fastonate — быстрый донат робуксов</option>
         </select>
         <label for="listingTitle">Название объявления</label>
         <input id="listingTitle" maxlength="80" minlength="3" placeholder="Например, Game Pass" required>
