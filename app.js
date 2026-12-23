@@ -21,9 +21,9 @@ const iconCache=new Map();
 
 function getGameThumbnail(universeId){
   if(!iconCache.has(universeId)){
-    const request=fetch("https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds="+universeId+"&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false")
+    const request=fetch("/api/game-thumbnail?universeId="+encodeURIComponent(universeId))
       .then(response=>{if(!response.ok)throw new Error("Thumbnail request failed");return response.json()})
-      .then(result=>result.data?.[0]?.thumbnails?.[0]?.imageUrl||null)
+      .then(result=>result.imageUrl||null)
       .catch(()=>null);
     iconCache.set(universeId,request);
   }
