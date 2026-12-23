@@ -166,3 +166,31 @@ body.light-theme .games-section:before{opacity:.42}
 body.no-motion .games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}
 @media(prefers-reduced-motion:reduce){.games-track.animate{animation:optiMarquee 26s linear infinite!important;-webkit-animation:optiMarquee 26s linear infinite!important}}
 .games-window:active .games-track{animation-play-state:paused!important;-webkit-animation-play-state:paused!important}
+
+
+/* Marketplace listings and create form */
+.listings-section{width:min(100%,760px);margin:10px auto 130px;padding:0 20px}
+.listings-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:2px}
+.listings-heading button{border:1px solid rgba(156,243,106,.22);border-radius:10px;padding:7px 10px;background:rgba(156,243,106,.07);color:var(--green);font-size:11px;letter-spacing:0}
+.listings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.listings-empty{grid-column:1/-1;margin:0;padding:24px 15px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035);color:#9eaaa0;font-size:12px;text-align:center}
+.listing-card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:0 8px 25px rgba(0,0,0,.18)}
+.listing-card>img{display:block;width:100%;height:112px;object-fit:cover;background:rgba(255,255,255,.04)}
+.listing-card-body{display:grid;gap:7px;padding:12px}
+.listing-category{color:var(--green);font-size:9px;font-weight:800;letter-spacing:1px}
+.listing-card h3{margin:0;color:#f4f8f4;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.listing-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#9eaaa0;font-size:10px;line-height:1.45}
+.listing-card small{color:#7f8d81;font-size:9px}
+.listing-card strong{color:var(--green);font-size:15px}
+.listing-form{gap:8px}
+.listing-form input,.listing-form textarea,.listing-form select{width:100%;padding:12px 13px;border:1px solid rgba(255,255,255,.15);border-radius:13px;outline:none;background:rgba(0,0,0,.2);color:#f5f8f5;font:inherit;font-size:13px}
+.listing-form textarea{resize:vertical;min-height:75px}
+.listing-form select option{background:#101710;color:#fff}
+.listing-form input:focus,.listing-form textarea:focus,.listing-form select:focus{border-color:rgba(156,243,106,.65);box-shadow:0 0 0 3px rgba(156,243,106,.1)}
+.listing-form button:disabled{opacity:.6}
+body.light-theme .listing-card{background:rgba(255,255,255,.78);border-color:rgba(20,40,22,.13)}
+body.light-theme .listing-card h3{color:#172019}
+body.light-theme .listing-card p{color:#647166}
+body.light-theme .listings-empty{color:#647166;border-color:rgba(20,40,22,.13);background:rgba(255,255,255,.6)}
+body.light-theme .listing-form input,body.light-theme .listing-form textarea,body.light-theme .listing-form select{background:#fff;color:#172019;border-color:rgba(20,40,22,.16)}
+@media(max-width:360px){.listings-grid{grid-template-columns:1fr}}
