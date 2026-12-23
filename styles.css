@@ -194,3 +194,43 @@ body.light-theme .listing-card p{color:#647166}
 body.light-theme .listings-empty{color:#647166;border-color:rgba(20,40,22,.13);background:rgba(255,255,255,.6)}
 body.light-theme .listing-form input,body.light-theme .listing-form textarea,body.light-theme .listing-form select{background:#fff;color:#172019;border-color:rgba(20,40,22,.16)}
 @media(max-width:360px){.listings-grid{grid-template-columns:1fr}}
+
+
+/* OPTIMARKET game banners + app directory */
+.games-section{padding:28px 0 26px}
+.games-window{width:calc(100% + 40px);margin-left:-20px}
+.game-group{gap:13px;padding-right:13px}
+.game-card{position:relative;display:block;text-align:left;width:248px;height:150px;padding:16px;border:1px solid rgba(255,255,255,.17);border-radius:22px;overflow:hidden;color:#fff;cursor:pointer;background:#101611;box-shadow:0 14px 35px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.16);isolation:isolate}
+.game-card:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(circle at 78% 30%,var(--banner-glow),transparent 48%),linear-gradient(125deg,var(--banner-a),var(--banner-b) 72%);opacity:.98}
+.game-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.44),rgba(0,0,0,.04) 85%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 75%)}
+.banner-orbit{position:absolute;right:-24px;top:-46px;width:170px;height:170px;border:1px solid rgba(255,255,255,.24);border-radius:50%;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 36px rgba(255,255,255,.025),0 0 38px var(--banner-glow);transform:rotate(-18deg)}
+.banner-eyebrow{position:absolute;top:15px;left:16px;color:rgba(255,255,255,.76);font-size:8px;font-weight:800;letter-spacing:1.7px}
+.banner-mark{position:absolute;right:16px;top:37px;color:rgba(255,255,255,.13);font:800 70px Manrope,sans-serif;letter-spacing:-6px;transform:rotate(-8deg);text-shadow:0 0 30px var(--banner-glow)}
+.game-card .game-name{left:16px;bottom:16px;font:800 17px Manrope,sans-serif;letter-spacing:-.45px}
+.game-card-roblox{--banner-a:#153b28;--banner-b:#101914;--banner-glow:#82ed9a}
+.game-card-fortnite{--banner-a:#233b70;--banner-b:#171a35;--banner-glow:#83a9ff}
+.game-card-brawl{--banner-a:#6c381d;--banner-b:#241a17;--banner-glow:#ffb34f}
+.game-card-genshin{--banner-a:#28665c;--banner-b:#152a35;--banner-glow:#8ef2d0}
+.game-card-minecraft{--banner-a:#426332;--banner-b:#1c2a1b;--banner-glow:#b2e36d}
+.game-card-standoff{--banner-a:#59452e;--banner-b:#201b18;--banner-glow:#f1c27b}
+.game-card-cs2{--banner-a:#59422a;--banner-b:#211b18;--banner-glow:#ffb45e}
+.game-card-pubg{--banner-a:#66512b;--banner-b:#241d18;--banner-glow:#f5d18a}
+.game-card-dota{--banner-a:#6b2928;--banner-b:#241718;--banner-glow:#ff7770}
+.game-card-freefire{--banner-a:#663b23;--banner-b:#251a17;--banner-glow:#ff9a52}
+.game-card-valorant{--banner-a:#692c38;--banner-b:#24171d;--banner-glow:#ff8499}
+.directory-section{padding:5px 0 28px}
+.directory-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.8px}
+.directory-count{color:#849286;font-size:9px;font-weight:600;letter-spacing:.5px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.directory-card{position:relative;min-width:0;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:9px;padding:12px 11px;border:1px solid rgba(255,255,255,.13);border-radius:17px;color:#f5f8f5;text-align:left;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 9px 22px rgba(0,0,0,.18);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);transition:transform .2s,border-color .2s,background .2s}
+.directory-card:active{transform:scale(.96);border-color:rgba(156,243,106,.55);background:linear-gradient(145deg,rgba(156,243,106,.12),rgba(255,255,255,.035))}
+.directory-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(156,243,106,.24);border-radius:12px;background:rgba(156,243,106,.085);color:#c5ffac;font:800 17px Manrope,sans-serif;text-shadow:0 0 14px rgba(156,243,106,.35)}
+.icon-fortnite,.icon-pubg,.icon-cs{color:#b8ccff;border-color:rgba(139,170,255,.28);background:rgba(139,170,255,.09)}
+.icon-brawl,.icon-freefire{color:#ffd18a;border-color:rgba(255,190,105,.28);background:rgba(255,190,105,.09)}
+.icon-genshin,.icon-minecraft{color:#a8f0d5;border-color:rgba(122,232,190,.28);background:rgba(122,232,190,.09)}
+.icon-dota,.icon-valorant{color:#ffabb1;border-color:rgba(255,130,145,.28);background:rgba(255,130,145,.09)}
+.icon-telegram{color:#9bd7ff;border-color:rgba(100,190,255,.28);background:rgba(100,190,255,.09)}
+.directory-name{max-width:100%;padding-right:10px;font-size:11px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.directory-arrow{position:absolute;right:11px;bottom:11px;color:var(--green);font-size:14px}
+@media(min-width:560px){.game-card{width:285px;height:165px}.directory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.directory-card{min-height:116px;padding:14px}}
+@media(max-width:350px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-card{min-height:94px}}
