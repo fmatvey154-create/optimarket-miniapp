@@ -173,7 +173,7 @@ document.querySelector("#profileButton").addEventListener("click",openAuth);
 const dock=document.querySelector("#bottomDock");
 const dockItems=["profile","create","settings"];
 let dockSwipeStart=null;
-let dockDidSwipe=false;
+let dockSuppressClickUntil=0;
 function closeDockViews(){
   ["authModal","settingsModal","createModal"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
   const profile=document.querySelector("#profileModal");
@@ -196,10 +196,11 @@ function activateDock(section,openView=true){
   if(section==="settings")openSheet("settingsModal");
 }
 dock.querySelectorAll("[data-dock]").forEach(button=>{
-  button.addEventListener("click",()=>{if(dockDidSwipe){dockDidSwipe=false;return;}activateDock(button.dataset.dock);});
+  button.addEventListener("click",()=>{if(Date.now()<dockSuppressClickUntil)return;activateDock(button.dataset.dock);});
 });
 dock.addEventListener("pointerdown",event=>{
   if(event.pointerType==="mouse")return;
+  try{dock.setPointerCapture(event.pointerId);}catch{}
   dockSwipeStart={x:event.clientX,y:event.clientY};
 });
 dock.addEventListener("pointerup",event=>{
@@ -211,7 +212,7 @@ dock.addEventListener("pointerup",event=>{
   const current=Number(dock.style.getPropertyValue("--dock-index")||0);
   const steps=Math.max(1,Math.round(Math.abs(dx)/90));
   const next=Math.max(0,Math.min(2,current+(dx<0?steps:-steps)));
-  if(next!==current){dockDidSwipe=true;activateDock(dockItems[next]);}
+  if(next!==current){dockSuppressClickUntil=Date.now()+420;activateDock(dockItems[next]);}
 });
 dock.addEventListener("pointercancel",()=>{dockSwipeStart=null;});
 
