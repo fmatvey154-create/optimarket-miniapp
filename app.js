@@ -23,6 +23,18 @@ const games=[
   {name:"BLACK RUSSIA",tag:"РОЛЕВАЯ ИГРА",tone:"blackrussia",icon:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",banner:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",logoArt:false},
   {name:"TELEGRAM",tag:"СООБЩЕСТВА И СЕРВИСЫ",tone:"telegram",icon:"https://telegram.org/img/t_logo.png",banner:"https://telegram.org/img/t_logo.png",logoArt:true}
 ];
+const winterBannerPositions={chatgpt:[0,0],pubg:[1,0],claude:[0,1],cs2:[1,1],telegram:[0,2],blackrussia:[1,2]};
+const winterSpritePromise=fetch("/winter-sprite.b64").then(response=>{if(!response.ok)throw new Error("Winter banners unavailable");return response.text();}).then(encoded=>"data:image/jpeg;base64,"+encoded.trim());
+function applyWinterCardArt(image,section){
+  const pos=winterBannerPositions[section];
+  if(!pos)return;
+  winterSpritePromise.then(sprite=>{
+    image.classList.add("winter-sprite-art","loaded");
+    image.style.width="200%";image.style.height="300%";image.style.maxWidth="none";
+    image.style.left=pos[0]?"-100%":"0";image.style.top=(-100*pos[1])+"%";
+    image.style.right="auto";image.style.bottom="auto";image.src=sprite;
+  }).catch(()=>{});
+}
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
 const track=document.querySelector("#gamesTrack");
@@ -32,7 +44,7 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
-  const artwork=document.createElement("img");artwork.src=game.banner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(!artwork.dataset.fallbackUsed&&game.icon&&game.icon!==game.banner){artwork.dataset.fallbackUsed="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});card.appendChild(artwork);
+  const artwork=document.createElement("img");artwork.src=game.banner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(!artwork.dataset.fallbackUsed&&game.icon&&game.icon!==game.banner){artwork.dataset.fallbackUsed="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});if(winterBannerPositions[game.tone])applyWinterCardArt(artwork,game.tone);card.appendChild(artwork);
   card.setAttribute("aria-label","Открыть раздел "+game.name);
   const glow=document.createElement("span");
   glow.className="banner-orbit";
@@ -86,7 +98,7 @@ function openDirectorySection(section){
     bannerWrap.style.backgroundPosition=winterPosition;
     categoryBanner.hidden=true;
     categoryBanner.removeAttribute("src");
-    fetch("/winter-sprite.b64").then(response=>{if(!response.ok)throw new Error("Banner sprite unavailable");return response.text();}).then(encoded=>{if(activeGameSlug===section)bannerWrap.style.backgroundImage='url("data:image/jpeg;base64,'+encoded.trim()+'")';}).catch(()=>{});
+    winterSpritePromise.then(sprite=>{if(activeGameSlug===section)bannerWrap.style.backgroundImage='url("'+sprite+'")';}).catch(()=>{});
   }else{
     delete bannerWrap.dataset.winterBanner;
     categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
