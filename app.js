@@ -23,18 +23,7 @@ const games=[
   {name:"BLACK RUSSIA",tag:"РОЛЕВАЯ ИГРА",tone:"blackrussia",icon:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",banner:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",logoArt:false},
   {name:"TELEGRAM",tag:"СООБЩЕСТВА И СЕРВИСЫ",tone:"telegram",icon:"https://telegram.org/img/t_logo.png",banner:"https://telegram.org/img/t_logo.png",logoArt:true}
 ];
-const winterBannerPositions={chatgpt:[0,0],pubg:[1,0],claude:[0,1],cs2:[1,1],telegram:[0,2],blackrussia:[1,2]};
-const winterSpritePromise=fetch("/winter-sprite.b64").then(response=>{if(!response.ok)throw new Error("Winter banners unavailable");return response.text();}).then(encoded=>"data:image/jpeg;base64,"+encoded.trim());
-function applyWinterCardArt(image,section){
-  const pos=winterBannerPositions[section];
-  if(!pos)return;
-  winterSpritePromise.then(sprite=>{
-    image.classList.add("winter-sprite-art","loaded");
-    image.style.width="200%";image.style.height="300%";image.style.maxWidth="none";
-    image.style.left=pos[0]?"-100%":"0";image.style.top=(-100*pos[1])+"%";
-    image.style.right="auto";image.style.bottom="auto";image.src=sprite;
-  }).catch(()=>{});
-}
+// Use the original high-resolution artwork per game. The old 2×3 JPEG sprite was too small and cropped unpredictably.
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
 const track=document.querySelector("#gamesTrack");
@@ -44,7 +33,15 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
-  const artwork=document.createElement("img");artwork.src=game.banner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(!artwork.dataset.fallbackUsed&&game.icon&&game.icon!==game.banner){artwork.dataset.fallbackUsed="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});if(winterBannerPositions[game.tone])applyWinterCardArt(artwork,game.tone);card.appendChild(artwork);
+  const artwork=document.createElement("img");artwork.src=game.banner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(!artwork.dataset.fallbackUsed&&game.icon&&game.icon!==game.banner){artwork.dataset.fallbackUsed="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});card.appendChild(artwork);
+  if(game.tone==="chatgpt"){
+    const logo=document.createElement("img");
+    logo.className="game-brand-logo game-brand-logo-chatgpt";
+    logo.src=game.icon;
+    logo.alt="ChatGPT";
+    logo.setAttribute("aria-hidden","true");
+    card.appendChild(logo);
+  }
   card.setAttribute("aria-label","Открыть раздел "+game.name);
   const glow=document.createElement("span");
   glow.className="banner-orbit";
@@ -89,20 +86,17 @@ function openDirectorySection(section){
   const artwork=games.find(game=>game.tone===section);
   const categoryBanner=page.querySelector("#gameCategoryBanner");
   const bannerWrap=page.querySelector(".game-category-banner-wrap");
-  const winterBannerPositions={chatgpt:"0% 0%",pubg:"100% 0%",claude:"0% 50%",cs2:"100% 50%",telegram:"0% 100%",blackrussia:"100% 100%"};
-  const winterPosition=winterBannerPositions[section];
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
   bannerWrap.style.backgroundImage="";
-  if(winterPosition){
-    bannerWrap.dataset.winterBanner=section;
-    bannerWrap.style.backgroundPosition=winterPosition;
-    categoryBanner.hidden=true;
-    categoryBanner.removeAttribute("src");
-    winterSpritePromise.then(sprite=>{if(activeGameSlug===section)bannerWrap.style.backgroundImage='url("'+sprite+'")';}).catch(()=>{});
+  delete bannerWrap.dataset.winterBanner;
+  categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
+  if(artwork?.banner){
+    categoryBanner.hidden=false;
+    categoryBanner.src=artwork.banner;
+    categoryBanner.alt=(gameNames[section]||section)+" — баннер";
   }else{
-    delete bannerWrap.dataset.winterBanner;
-    categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
-    if(artwork?.banner){categoryBanner.hidden=false;categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
+    categoryBanner.removeAttribute("src");
+    categoryBanner.hidden=true;
   }
   const tabs=page.querySelector("#gameCategoryTabs");
   tabs.innerHTML='<button class="game-category-tab active" type="button" data-category="recommendations">Рекомендации</button>'+categories[section].map(([value,label])=>'<button class="game-category-tab" type="button" data-category="'+escapeText(value)+'">'+escapeText(label)+'</button>').join("");
@@ -175,9 +169,50 @@ function openProfilePage(){
 }
 function openAuth(){if(tg?.initData){openProfilePage();}else{openSheet("authModal")}}
 document.querySelector("#profileButton").addEventListener("click",openAuth);
-document.querySelector("#dockProfileButton").addEventListener("click",openAuth);
-document.querySelector("#settingsButton").addEventListener("click",()=>openSheet("settingsModal"));
-document.querySelector("#createButton").addEventListener("click",()=>openSheet("createModal"));
+
+const dock=document.querySelector("#bottomDock");
+const dockItems=["profile","create","settings"];
+let dockSwipeStart=null;
+function closeDockViews(){
+  ["authModal","settingsModal","createModal"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
+  const profile=document.querySelector("#profileModal");
+  profile.classList.remove("is-open");
+  profile.hidden=true;
+  document.body.style.overflow="";
+}
+function activateDock(section,openView=true){
+  const index=Math.max(0,dockItems.indexOf(section));
+  dock.style.setProperty("--dock-index",String(index));
+  dock.querySelectorAll("[data-dock]").forEach(button=>{
+    const active=button.dataset.dock===section;
+    button.classList.toggle("is-active",active);
+    if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+  });
+  if(!openView)return;
+  closeDockViews();
+  if(section==="profile")openAuth();
+  if(section==="create")openSheet("createModal");
+  if(section==="settings")openSheet("settingsModal");
+}
+dock.querySelectorAll("[data-dock]").forEach(button=>{
+  button.addEventListener("click",()=>activateDock(button.dataset.dock));
+});
+dock.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse")return;
+  dockSwipeStart={x:event.clientX,y:event.clientY};
+});
+dock.addEventListener("pointerup",event=>{
+  if(!dockSwipeStart)return;
+  const dx=event.clientX-dockSwipeStart.x;
+  const dy=event.clientY-dockSwipeStart.y;
+  dockSwipeStart=null;
+  if(Math.abs(dx)<38||Math.abs(dx)<Math.abs(dy)*1.2)return;
+  const current=Number(dock.style.getPropertyValue("--dock-index")||0);
+  const steps=Math.max(1,Math.round(Math.abs(dx)/90));
+  const next=Math.max(0,Math.min(2,current+(dx<0?steps:-steps)));
+  if(next!==current)activateDock(dockItems[next]);
+});
+dock.addEventListener("pointercancel",()=>{dockSwipeStart=null;});
 
 document.querySelectorAll("[data-close]").forEach(button=>{
   button.addEventListener("click",()=>closeSheet(button.dataset.close));
