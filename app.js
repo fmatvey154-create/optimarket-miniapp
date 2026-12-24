@@ -89,7 +89,7 @@ function openDirectorySection(section){
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
   bannerWrap.style.backgroundImage="";
   delete bannerWrap.dataset.winterBanner;
-  categoryBanner.onload=()=>{categoryBanner.hidden=false;};categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.hidden=true;};
+  categoryBanner.onload=()=>{categoryBanner.hidden=false;};categoryBanner.onerror=()=>{if(!categoryBanner.dataset.iconFallback&&artwork?.icon){categoryBanner.dataset.iconFallback="1";categoryBanner.classList.add("is-icon-fallback");categoryBanner.src=artwork.icon;return;}categoryBanner.hidden=true;};categoryBanner.removeAttribute("data-icon-fallback");categoryBanner.classList.remove("is-icon-fallback");
   if(artwork?.banner){
     categoryBanner.hidden=false;
     categoryBanner.src=artwork.banner;
