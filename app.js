@@ -63,6 +63,11 @@ function notify(message){
 let activeGameSlug="";
 const gameNames={chatgpt:"ChatGPT",claude:"Claude",matreshka:"Матрешка РП",blackrussia:"Black Russia",roblox:"Roblox",fortnite:"Fortnite",brawl:"Brawl Stars",genshin:"Genshin Impact",minecraft:"Minecraft",standoff:"Standoff 2",cs2:"Counter-Strike 2",pubg:"PUBG Mobile",dota:"Dota 2",freefire:"Free Fire",valorant:"VALORANT",telegram:"Telegram",gta6:"GTA VI"};
 let activeGameCategory="recommendations";
+function makeFallbackBanner(title){
+  const safe=String(title).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#263b2d"/><stop offset=".52" stop-color="#101914"/><stop offset="1" stop-color="#050706"/></linearGradient><radialGradient id="r"><stop stop-color="#9cf36a" stop-opacity=".28"/><stop offset="1" stop-color="#9cf36a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="700" fill="url(#g)"/><circle cx="1120" cy="250" r="520" fill="url(#r)"/><path d="M0 520 Q360 390 720 520 T1600 470 V700 H0Z" fill="#17251b"/><path d="M0 610 Q420 500 800 610 T1600 560 V700 H0Z" fill="#080d0a"/><g fill="none" stroke="#d7e5c4" stroke-opacity=".12"><path d="M0 150H1600M0 550H1600M240 0V700M1360 0V700"/></g><text x="800" y="370" text-anchor="middle" fill="#f3f5ef" font-family="Arial,sans-serif" font-size="94" font-weight="900" letter-spacing="5">'+safe+'</text><text x="800" y="435" text-anchor="middle" fill="#a8bdab" font-family="Arial,sans-serif" font-size="25" letter-spacing="12">OPTIMARKET</text></svg>';
+  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
 function openDirectorySection(section){
   if(!categories[section]){notify("Раздел скоро появится");return;}
   activeGameSlug=section;
@@ -73,7 +78,7 @@ function openDirectorySection(section){
   const categoryBanner=page.querySelector("#gameCategoryBanner");
   const bannerWrap=page.querySelector(".game-category-banner-wrap");
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
-  categoryBanner.onerror=()=>{categoryBanner.hidden=true;};
+  categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
   if(artwork?.banner){categoryBanner.hidden=false;categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
   const tabs=page.querySelector("#gameCategoryTabs");
   tabs.innerHTML='<button class="game-category-tab active" type="button" data-category="recommendations">Рекомендации</button>'+categories[section].map(([value,label])=>'<button class="game-category-tab" type="button" data-category="'+escapeText(value)+'">'+escapeText(label)+'</button>').join("");
