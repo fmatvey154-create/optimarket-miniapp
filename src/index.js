@@ -168,6 +168,7 @@ export default {
       return json({staff:staff.results||[],applications:applications.results||[],securityEvents:events.results||[],audit:audit.results||[],controls:auth.state});
     }
     if (url.pathname === "/api/admin/controls" && request.method === "POST") {
+      return json({error:"Критические действия будут открыты после внедрения и проверки 2FA"},503);
       const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
       let body; try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
       const key=body?.key, value=body?.enabled===true?"on":"off";
@@ -201,6 +202,7 @@ export default {
       return json({ok:true,id},201);
     }
     if (url.pathname.startsWith("/api/admin/applications/") && url.pathname.endsWith("/review") && request.method === "POST") {
+      return json({error:"Рассмотрение заявок будет открыто после внедрения и проверки 2FA"},503);
       const auth=await requireAdmin(request,env);if(auth.error)return auth.error;
       if(!["OWNER","DEPUTY_OWNER"].includes(auth.staff.rank))return json({error:"Решения по заявкам принимают только OWNER и DEPUTY OWNER"},403);
       let body;try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
@@ -219,6 +221,7 @@ export default {
       return json({ok:true,status,assignedRank:rank});
     }
     if (url.pathname.startsWith("/api/admin/users/") && url.pathname.endsWith("/rank") && request.method === "POST") {
+      return json({error:"Изменение рангов будет открыто после внедрения и проверки 2FA"},503);
       const auth=await requireAdmin(request,env);if(auth.error)return auth.error;
       if(!["OWNER","DEPUTY_OWNER"].includes(auth.staff.rank))return json({error:"Недостаточно прав"},403);
       let body;try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
