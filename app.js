@@ -17,7 +17,7 @@ const games=[
   {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",banner:"https://i.pinimg.com/736x/30/91/2d/30912d321db2ef4e237e3d9417aec1ed.jpg",logoArt:false},
   {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant",icon:"https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png",banner:"https://ss.sport-express.ru/userfiles/materials/218/2187795/1180x665.jpg",logoArt:false},
   {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://ru2-files.vgtimes.ru/gallery/main/153185/7936254216_jason_lucia_03_with_logos_landscape.webp",logoArt:false},
-  {name:"CHATGPT",tag:"AI И ИНСТРУМЕНТЫ",tone:"chatgpt",icon:"https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v15/icons/openai.svg",banner:"https://us1.discourse-cdn.com/openai1/optimized/4X/8/1/9/819712bb3944e47db57015afabbf8d8816fcd9b7_2_1024x576.jpeg",logoArt:false},
+  {name:"CHATGPT",tag:"AI И ИНСТРУМЕНТЫ",tone:"chatgpt",icon:"https://cdn.simpleicons.org/openai/FFFFFF",banner:"https://us1.discourse-cdn.com/openai1/optimized/4X/8/1/9/819712bb3944e47db57015afabbf8d8816fcd9b7_2_1024x576.jpeg",logoArt:false},
   {name:"CLAUDE",tag:"AI И ИНСТРУМЕНТЫ",tone:"claude",icon:"https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v15/icons/claude.svg",banner:"https://habrastorage.org/getpro/habr/upload_files/086/2f3/55b/0862f355bd54c0d115c5c220b5bd4cae.png",logoArt:false},
   {name:"МАТРЕШКА РП",tag:"РОЛЕВАЯ ИГРА",tone:"matreshka",icon:"https://fastly.mwm-storage.mwmcdn.com/raw_files/aabbc87b-a983-45b6-a6c5-7d5e19e6b429?format=webp&height=640",banner:"https://i.ytimg.com/vi/KLrRksqotSs/maxresdefault.jpg",logoArt:false},
   {name:"BLACK RUSSIA",tag:"РОЛЕВАЯ ИГРА",tone:"blackrussia",icon:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",banner:"https://ru.blackhub.games/assets/home/product-image.png",logoArt:false},
@@ -89,7 +89,7 @@ function openDirectorySection(section){
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
   bannerWrap.style.backgroundImage="";
   delete bannerWrap.dataset.winterBanner;
-  categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
+  categoryBanner.onload=()=>{categoryBanner.hidden=false;};categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.hidden=true;};
   if(artwork?.banner){
     categoryBanner.hidden=false;
     categoryBanner.src=artwork.banner;
