@@ -43,6 +43,31 @@ async function telegramUser(request, env) {
   } catch { return null; }
 }
 
+function makeOptiId() {
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const digits = "0123456789";
+  const chars = [letters[Math.floor(Math.random()*26)], letters[Math.floor(Math.random()*26)],
+    digits[Math.floor(Math.random()*10)], digits[Math.floor(Math.random()*10)],
+    digits[Math.floor(Math.random()*10)], digits[Math.floor(Math.random()*10)]];
+  for (let i=chars.length-1;i>0;i--) {
+    const n = crypto.getRandomValues(new Uint32Array(1))[0] % (i+1);
+    [chars[i],chars[n]]=[chars[n],chars[i]];
+  }
+  return chars.join("");
+}
+async function ensureOptiId(env, userId) {
+  for (let attempt=0;attempt<12;attempt++) {
+    const current=await env.DB.prepare("SELECT optimarket_id FROM users WHERE id=?").bind(userId).first();
+    if (current?.optimarket_id) return current.optimarket_id;
+    const candidate=makeOptiId();
+    try {
+      await env.DB.prepare("UPDATE users SET optimarket_id=? WHERE id=? AND optimarket_id IS NULL").bind(candidate,userId).run();
+      const saved=await env.DB.prepare("SELECT optimarket_id FROM users WHERE id=?").bind(userId).first();
+      if (saved?.optimarket_id) return saved.optimarket_id;
+    } catch {}
+  }
+  throw new Error("Could not allocate OPTIMARKET ID");
+}
 async function requireUser(request, env) {
   const tg = await telegramUser(request, env);
   if (!tg) return { error: json({ error: "Telegram authorization required" }, 401) };
@@ -50,7 +75,39 @@ async function requireUser(request, env) {
   await env.DB.prepare(
     "INSERT INTO users (id, telegram_id, username, display_name) VALUES (?, ?, ?, ?) ON CONFLICT(telegram_id) DO UPDATE SET username=excluded.username, display_name=excluded.display_name"
   ).bind(id, String(tg.id), tg.username || null, [tg.first_name, tg.last_name].filter(Boolean).join(" ") || null).run();
-  return { user: { ...tg, id } };
+  const optimarketId=await ensureOptiId(env,id);
+  await env.DB.prepare("INSERT OR IGNORE INTO auth_identities (id,user_id,provider,provider_subject,verified_at) VALUES (?,?,?,?,datetime('now'))")
+    .bind(crypto.randomUUID(),id,"telegram",String(tg.id)).run();
+  if (env.OWNER_TELEGRAM_ID && String(tg.id) === String(env.OWNER_TELEGRAM_ID)) {
+    await env.DB.prepare("INSERT OR IGNORE INTO admin_staff (user_id,rank,status) VALUES (?,'OWNER','active')").bind(id).run();
+  }
+  return { user: { ...tg, id, optimarketId } };
+}
+
+async function requireAdmin(request, env) {
+  const auth=await requireUser(request,env);
+  if (auth.error) return auth;
+  const staff=await env.DB.prepare("SELECT user_id,rank,status,permissions_json,appointed_at FROM admin_staff WHERE user_id=?").bind(auth.user.id).first();
+  if (!staff) return { error: json({error:"Administrative access required"},403) };
+  if (staff.status!=="active") return { error: json({error:"Administrative access is suspended or frozen"},423) };
+  const controls=await env.DB.prepare("SELECT key,value FROM platform_controls WHERE key IN ('freeze_all','maintenance_mode')").all();
+  const state=Object.fromEntries((controls.results||[]).map(row=>[row.key,row.value]));
+  if (state.freeze_all==="on" && staff.rank!=="OWNER") return { error: json({error:"FREEZE ALL is active"},423) };
+  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+  const ipHash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  await env.DB.prepare("INSERT INTO admin_ip_events (id,user_id,ip_hash) VALUES (?,?,?)").bind(crypto.randomUUID(),auth.user.id,ipHash).run();
+  const recent=await env.DB.prepare("SELECT COUNT(DISTINCT ip_hash) AS count FROM admin_ip_events WHERE user_id=? AND observed_at>=datetime('now','-5 minutes')").bind(auth.user.id).first();
+  if ((recent?.count||0)>=10) {
+    await env.DB.prepare("UPDATE admin_staff SET status='frozen',suspension_reason='10 or more distinct IP addresses within 5 minutes',updated_at=datetime('now') WHERE user_id=? AND rank<>'OWNER'").bind(auth.user.id).run();
+    await env.DB.prepare("UPDATE admin_sessions SET revoked_at=datetime('now'),revoke_reason='ANTI-HACK IP threshold' WHERE user_id=? AND revoked_at IS NULL").bind(auth.user.id).run();
+    await env.DB.prepare("INSERT INTO admin_security_events (id,user_id,event_type,severity,details_json) VALUES (?,?,?,'CRITICAL',?)")
+      .bind(crypto.randomUUID(),auth.user.id,"ADMIN_IP_THRESHOLD",JSON.stringify({distinctIps:recent.count,windowMinutes:5})).run();
+    await env.DB.prepare("INSERT INTO admin_audit_log (id,actor_user_id,action,target_type,target_id,severity,details_json) VALUES (?,?,'ADMIN_AUTO_FROZEN','admin',?,'CRITICAL',?)")
+      .bind(crypto.randomUUID(),auth.user.id,auth.user.id,JSON.stringify({reason:"10 distinct IP addresses in 5 minutes"})).run();
+    return { error: json({error:"Аккаунт администратора временно заморожен системой безопасности"},423) };
+  }
+  return {user:auth.user,staff,state};
 }
 
 async function handleTelegramWebhook(request, env) {
@@ -96,6 +153,95 @@ async function handleTelegramWebhook(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/admin/me" && request.method === "GET") {
+      const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
+      return json({admin:{rank:auth.staff.rank,status:auth.staff.status,appointedAt:auth.staff.appointed_at,optimarketId:auth.user.optimarketId},controls:auth.state});
+    }
+    if (url.pathname === "/api/admin/overview" && request.method === "GET") {
+      const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
+      const [staff,applications,events,audit]=await Promise.all([
+        env.DB.prepare("SELECT s.user_id,s.rank,s.status,s.appointed_at,u.username,u.display_name,u.optimarket_id FROM admin_staff s JOIN users u ON u.id=s.user_id ORDER BY CASE s.rank WHEN 'OWNER' THEN 0 WHEN 'DEPUTY_OWNER' THEN 1 WHEN 'HEAD_ADMIN' THEN 2 WHEN 'ADMIN' THEN 3 WHEN 'MODERATOR' THEN 4 WHEN 'SUPPORT' THEN 5 WHEN 'TECH_ADMIN' THEN 6 ELSE 7 END").all(),
+        env.DB.prepare("SELECT a.id,a.user_id,a.motivation,a.experience,a.availability,a.created_at,u.username,u.display_name,u.optimarket_id FROM staff_applications a JOIN users u ON u.id=a.user_id WHERE a.status='pending' ORDER BY a.created_at ASC LIMIT 50").all(),
+        env.DB.prepare("SELECT id,event_type,severity,details_json,created_at FROM admin_security_events WHERE resolved_at IS NULL ORDER BY created_at DESC LIMIT 30").all(),
+        env.DB.prepare("SELECT id,actor_user_id,action,target_type,target_id,severity,created_at FROM admin_audit_log ORDER BY created_at DESC LIMIT 50").all()
+      ]);
+      return json({staff:staff.results||[],applications:applications.results||[],securityEvents:events.results||[],audit:audit.results||[],controls:auth.state});
+    }
+    if (url.pathname === "/api/admin/controls" && request.method === "POST") {
+      const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
+      let body; try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
+      const key=body?.key, value=body?.enabled===true?"on":"off";
+      if (!["maintenance_mode","freeze_all"].includes(key)) return json({error:"Unknown control"},400);
+      if (key==="freeze_all" && auth.staff.rank!=="OWNER") return json({error:"Только OWNER может включать FREEZE ALL"},403);
+      if (key==="maintenance_mode" && !["OWNER","DEPUTY_OWNER"].includes(auth.staff.rank)) return json({error:"Недостаточно прав"},403);
+      await env.DB.prepare("INSERT INTO platform_controls(key,value,updated_by,updated_at) VALUES (?,?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_by=excluded.updated_by,updated_at=datetime('now')").bind(key,value,auth.user.id).run();
+      await env.DB.prepare("INSERT INTO admin_audit_log(id,actor_user_id,action,target_type,target_id,severity,details_json) VALUES (?,?,?,?,?,'HIGH',?)")
+        .bind(crypto.randomUUID(),auth.user.id,key.toUpperCase(), "platform",key,JSON.stringify({value})).run();
+      if(key==="freeze_all" && value==="on") {
+        await env.DB.prepare("UPDATE admin_sessions SET revoked_at=datetime('now'),revoke_reason='FREEZE ALL' WHERE revoked_at IS NULL").run();
+      }
+      return json({ok:true,key,value});
+    }
+    if (url.pathname === "/api/admin/staff" && request.method === "GET") {
+      const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
+      const rows=await env.DB.prepare("SELECT s.user_id,s.rank,s.status,s.appointed_at,u.username,u.display_name,u.optimarket_id FROM admin_staff s JOIN users u ON u.id=s.user_id ORDER BY s.appointed_at DESC").all();
+      return json({staff:rows.results||[]});
+    }
+    if (url.pathname === "/api/admin/applications" && request.method === "POST") {
+      const auth=await requireUser(request,env); if(auth.error)return auth.error;
+      let body;try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
+      const motivation=typeof body?.motivation==="string"?body.motivation.trim().slice(0,1200):"";
+      const experience=typeof body?.experience==="string"?body.experience.trim().slice(0,800):"";
+      const availability=typeof body?.availability==="string"?body.availability.trim().slice(0,300):"";
+      if(motivation.length<30)return json({error:"Расскажи о мотивации подробнее (минимум 30 символов)"},400);
+      const exists=await env.DB.prepare("SELECT id FROM staff_applications WHERE user_id=? AND status='pending'").bind(auth.user.id).first();
+      if(exists)return json({error:"У тебя уже есть заявка на рассмотрении"},409);
+      const id=crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO staff_applications(id,user_id,motivation,experience,availability) VALUES (?,?,?,?,?)").bind(id,auth.user.id,motivation,experience,availability).run();
+      return json({ok:true,id},201);
+    }
+    if (url.pathname.startsWith("/api/admin/applications/") && url.pathname.endsWith("/review") && request.method === "POST") {
+      const auth=await requireAdmin(request,env);if(auth.error)return auth.error;
+      if(!["OWNER","DEPUTY_OWNER"].includes(auth.staff.rank))return json({error:"Решения по заявкам принимают только OWNER и DEPUTY OWNER"},403);
+      let body;try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
+      const id=decodeURIComponent(url.pathname.split("/")[4]||"");
+      const status=body?.status;
+      if(!["approved","rejected"].includes(status))return json({error:"Invalid application decision"},400);
+      const app=await env.DB.prepare("SELECT user_id,status FROM staff_applications WHERE id=?").bind(id).first();
+      if(!app||app.status!=="pending")return json({error:"Заявка не найдена или уже обработана"},404);
+      const rank=status==="approved"?"JUNIOR_MODERATOR":null;
+      await env.DB.prepare("UPDATE staff_applications SET status=?,reviewed_by=?,review_note=?,reviewed_at=datetime('now') WHERE id=? AND status='pending'").bind(status,auth.user.id,String(body.note||"").slice(0,500),id).run();
+      if(rank) {
+        await env.DB.prepare("INSERT OR IGNORE INTO admin_staff(user_id,rank,status,appointed_by) VALUES (?,?,'active',?)").bind(app.user_id,rank,auth.user.id).run();
+        await env.DB.prepare("INSERT INTO admin_rank_history(id,target_user_id,actor_user_id,old_rank,new_rank,reason) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),app.user_id,auth.user.id,null,rank,"Заявка в администрацию одобрена").run();
+      }
+      await env.DB.prepare("INSERT INTO admin_audit_log(id,actor_user_id,action,target_type,target_id,severity,details_json) VALUES (?,?,?,?,?,'HIGH',?)").bind(crypto.randomUUID(),auth.user.id,"STAFF_APPLICATION_"+status.toUpperCase(),"application",id,JSON.stringify({userId:app.user_id})).run();
+      return json({ok:true,status,assignedRank:rank});
+    }
+    if (url.pathname.startsWith("/api/admin/users/") && url.pathname.endsWith("/rank") && request.method === "POST") {
+      const auth=await requireAdmin(request,env);if(auth.error)return auth.error;
+      if(!["OWNER","DEPUTY_OWNER"].includes(auth.staff.rank))return json({error:"Недостаточно прав"},403);
+      let body;try{body=await request.json();}catch{return json({error:"Invalid JSON"},400);}
+      const targetId=decodeURIComponent(url.pathname.split("/")[4]||"");
+      const next=body?.rank;
+      const allowed=["DEPUTY_OWNER","HEAD_ADMIN","ADMIN","MODERATOR","SUPPORT","TECH_ADMIN","JUNIOR_MODERATOR"];
+      if(!allowed.includes(next))return json({error:"Недопустимый ранг"},400);
+      if(targetId===auth.user.id)return json({error:"Нельзя менять собственный ранг"},403);
+      const target=await env.DB.prepare("SELECT rank,status FROM admin_staff WHERE user_id=?").bind(targetId).first();
+      if(target?.rank==="OWNER")return json({error:"Ранг OWNER защищён"},403);
+      if(next==="DEPUTY_OWNER"&&auth.staff.rank!=="OWNER")return json({error:"Назначить DEPUTY OWNER может только OWNER"},403);
+      if(target?.rank==="DEPUTY_OWNER"&&auth.staff.rank!=="OWNER")return json({error:"Изменять ранг DEPUTY OWNER может только OWNER"},403);
+      const levels={OWNER:0,DEPUTY_OWNER:1,HEAD_ADMIN:2,ADMIN:3,MODERATOR:4,SUPPORT:5,TECH_ADMIN:6,JUNIOR_MODERATOR:7};
+      if(auth.staff.rank==="DEPUTY_OWNER" && levels[next]<=levels.DEPUTY_OWNER)return json({error:"Нельзя назначить ранг выше своих полномочий"},403);
+      if(target && levels[target.rank]<=levels[auth.staff.rank])return json({error:"Нельзя менять ранг сотрудника равного или более высокого уровня"},403);
+      const user=await env.DB.prepare("SELECT id FROM users WHERE id=?").bind(targetId).first();
+      if(!user)return json({error:"Пользователь не найден"},404);
+      const previous=target?.rank||null;
+      await env.DB.prepare("INSERT INTO admin_staff(user_id,rank,status,appointed_by) VALUES (?,?,'active',?) ON CONFLICT(user_id) DO UPDATE SET rank=excluded.rank,status='active',appointed_by=excluded.appointed_by,updated_at=datetime('now')").bind(targetId,next,auth.user.id).run();
+      await env.DB.prepare("INSERT INTO admin_rank_history(id,target_user_id,actor_user_id,old_rank,new_rank,reason) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),targetId,auth.user.id,previous,next,String(body.reason||"").slice(0,300)).run();
+      await env.DB.prepare("INSERT INTO admin_audit_log(id,actor_user_id,action,target_type,target_id,severity,details_json) VALUES (?,?,?,?,?,'HIGH',?)").bind(crypto.randomUUID(),auth.user.id,"ADMIN_RANK_CHANGED","user",targetId,JSON.stringify({oldRank:previous,newRank:next})).run();
+      return json({ok:true,oldRank:previous,newRank:next});
+    }
     if (url.pathname === "/api/game-thumbnail" && request.method === "GET") {
       const universeId = url.searchParams.get("universeId") || "";
       if (!/^\\d{1,20}$/.test(universeId)) return json({ error: "Invalid universeId" }, 400);
