@@ -298,7 +298,9 @@ async function loadMyProfile(){
     const profile=await profileResponse.json();
     const orderData=await ordersResponse.json();
     if(!profileResponse.ok)throw new Error(profile.error||"Не удалось загрузить профиль");
-    summary.innerHTML='<div class="profile-stats"><strong>'+(profile.user?.displayName||profile.user?.username||"Пользователь")+'</strong><span>★ '+(profile.rating??"—")+' · '+(profile.reviewCount||0)+' отзывов</span><span>Завершённых сделок: '+(profile.completedTrades||0)+'</span></div>';
+    summary.innerHTML='<div class="profile-stats"><strong>'+(profile.user?.displayName||profile.user?.username||"Пользователь")+'</strong><span>★ '+(profile.rating??"—")+' · '+(profile.reviewCount||0)+' отзывов</span><span>Завершённых сделок: '+(profile.completedTrades||0)+'</span></div><div class="profile-tools"><button class="secondary-action" id="staffApplicationOpen" type="button">Подать заявку в администрацию</button><button class="primary-action" id="adminPanelOpen" type="button" hidden>Открыть админ-панель ↗</button></div>';
+    const adminCheck=await fetch("/api/admin/me",{headers});
+    if(adminCheck.ok){const adminData=await adminCheck.json();const adminButton=document.querySelector("#adminPanelOpen");if(adminButton){adminButton.hidden=false;adminButton.textContent="Открыть панель · "+adminData.admin.rank.replaceAll("_"," ")+" ↗";}}
     const items=orderData.orders||[];
     if(!items.length){ordersBox.innerHTML='<p class="listings-empty">Пока нет сделок.</p>';return;}
     const labels={awaiting_payment:"Ожидает оплаты",paid:"Оплачено · ожидает передачи",transferred:"Товар передан · идёт проверка",disputed:"Открыт спор",awaiting_payout:"72 часа истекли · ожидает подключения выплат",completed:"Завершена",refunded:"Возврат выполнен",cancelled:"Отменена"};
@@ -376,3 +378,56 @@ loadListings();
   window.addEventListener("load",finishOptiSplash,{once:true});
   setTimeout(finishOptiSplash,3200);
 })();
+
+
+const adminPage=document.querySelector("#adminPage");
+let adminSnapshot=null;
+let activeAdminTab="overview";
+const rankNames={OWNER:"OWNER",DEPUTY_OWNER:"DEPUTY OWNER",HEAD_ADMIN:"HEAD ADMIN",ADMIN:"ADMIN",MODERATOR:"MODERATOR",SUPPORT:"SUPPORT",TECH_ADMIN:"TECH ADMIN",JUNIOR_MODERATOR:"JUNIOR MODERATOR"};
+function adminDate(value){if(!value)return"—";const date=new Date(value);return Number.isNaN(date.getTime())?"—":date.toLocaleString("ru-RU",{dateStyle:"medium",timeStyle:"short"});}
+function openAdminPage(){if(!tg?.initData){notify("Открой OPTIMARKET через Telegram");return;}adminPage.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>adminPage.classList.add("is-open"));loadAdminOverview();}
+function closeAdminPage(){adminPage.classList.remove("is-open");setTimeout(()=>{adminPage.hidden=true;document.body.style.overflow="";},320);}
+document.querySelector("#adminBack")?.addEventListener("click",closeAdminPage);
+document.querySelector("#profileSummary")?.addEventListener("click",event=>{
+ if(event.target.closest("#adminPanelOpen"))openAdminPage();
+ if(event.target.closest("#staffApplicationOpen"))openStaffApplication();
+});
+function openStaffApplication(){
+ const content=document.querySelector("#adminContent");
+ adminPage.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>adminPage.classList.add("is-open"));
+ document.querySelector("#adminIdentity").innerHTML='<span class="admin-rank-badge">CANDIDATE</span><span>Заявка в команду OPTIMARKET</span>';
+ document.querySelectorAll(".admin-tab").forEach(tab=>tab.classList.remove("active"));
+ content.innerHTML='<section class="admin-card"><span class="admin-card-kicker">JOIN THE TEAM</span><h2>Заявка в администрацию</h2><p class="admin-muted">Расскажи, почему хочешь помогать OPTIMARKET и чем можешь быть полезен.</p><form id="staffApplicationForm" class="admin-form"><label>Почему хочешь вступить? <textarea name="motivation" minlength="30" maxlength="1200" required placeholder="Расскажи о своей мотивации (от 30 символов)"></textarea></label><label>Опыт и навыки <textarea name="experience" maxlength="800" placeholder="Модерация, поддержка, технические навыки…"></textarea></label><label>Доступность <input name="availability" maxlength="300" placeholder="Например: по вечерам, 1–2 часа"></label><button class="admin-action" type="submit">Отправить заявку</button></form></section>';
+ document.querySelector("#staffApplicationForm")?.addEventListener("submit",submitStaffApplication);
+}
+async function submitStaffApplication(event){
+ event.preventDefault();const form=event.currentTarget;const button=form.querySelector("button");button.disabled=true;button.textContent="Отправляем…";
+ const payload=Object.fromEntries(new FormData(form).entries());
+ try{const response=await fetch("/api/admin/applications",{method:"POST",headers:{"content-type":"application/json","X-Telegram-Init-Data":tg.initData},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw new Error(result.error||"Не удалось отправить заявку");notify("Заявка отправлена!");closeAdminPage();}
+ catch(error){notify(error.message||"Ошибка отправки");button.disabled=false;button.textContent="Отправить заявку";}
+}
+async function loadAdminOverview(){
+ const content=document.querySelector("#adminContent");content.innerHTML='<p class="listings-empty">Загружаем защищённые данные…</p>';
+ try{const response=await fetch("/api/admin/overview",{headers:{"X-Telegram-Init-Data":tg.initData}});const data=await response.json();if(!response.ok)throw new Error(data.error||"Нет доступа");adminSnapshot=data;
+ const me=await fetch("/api/admin/me",{headers:{"X-Telegram-Init-Data":tg.initData}});const who=await me.json();if(!me.ok)throw new Error(who.error||"Нет доступа");
+ document.querySelector("#adminIdentity").innerHTML='<span class="admin-rank-badge rank-'+who.admin.rank.toLowerCase()+'">'+escapeText(rankNames[who.admin.rank]||who.admin.rank)+'</span><span>OPTIMARKET ID: <b>'+escapeText(who.admin.optimarketId||"—")+'</b></span><span class="admin-status">● '+escapeText(who.admin.status)+'</span>';
+ renderAdminTab(activeAdminTab);
+ }catch(error){content.innerHTML='<section class="admin-card"><h2>Доступ не подтверждён</h2><p class="admin-muted">'+escapeText(error.message||"Проверь Telegram-сессию и права доступа.")+'</p></section>';}
+}
+function renderAdminTab(tab){
+ activeAdminTab=tab;document.querySelectorAll(".admin-tab").forEach(button=>button.classList.toggle("active",button.dataset.adminTab===tab));
+ const content=document.querySelector("#adminContent");if(!adminSnapshot){content.innerHTML='<p class="listings-empty">Нет данных.</p>';return;}
+ const data=adminSnapshot;
+ if(tab==="overview"){
+ const active=data.staff.filter(x=>x.status==="active").length;
+ content.innerHTML='<div class="admin-stat-grid"><article class="admin-stat"><span>СОТРУДНИКИ</span><strong>'+data.staff.length+'</strong><small>'+active+' активных</small></article><article class="admin-stat"><span>ЗАЯВКИ</span><strong>'+data.applications.length+'</strong><small>ожидают решения</small></article><article class="admin-stat"><span>СОБЫТИЯ</span><strong>'+data.securityEvents.length+'</strong><small>требуют проверки</small></article></div><section class="admin-card"><div class="admin-card-head"><div><span class="admin-card-kicker">PLATFORM STATUS</span><h2>Состояние платформы</h2></div><span class="admin-status">● ONLINE</span></div><div class="admin-control-row"><span>Технические работы</span><b>'+((data.controls.maintenance_mode||"off")==="on"?"ВКЛЮЧЕНЫ":"ВЫКЛЮЧЕНЫ")+'</b></div><div class="admin-control-row"><span>FREEZE ALL</span><b>'+((data.controls.freeze_all||"off")==="on"?"АКТИВЕН":"НЕ АКТИВЕН")+'</b></div><p class="admin-muted">Управление режимами появится после настройки 2FA.</p></section><section class="admin-card"><span class="admin-card-kicker">RECENT ACTIVITY</span><h2>Последние действия</h2>'+renderAudit(data.audit.slice(0,5))+'</section>';
+ }else if(tab==="staff"){
+ content.innerHTML='<section class="admin-card"><span class="admin-card-kicker">ADMIN TEAM</span><h2>Команда OPTIMARKET</h2>'+ (data.staff.length?data.staff.map(person=>'<div class="admin-person"><div class="admin-person-main"><strong>'+escapeText(person.display_name||person.username||person.user_id)+'</strong><small>'+escapeText(person.optimarket_id||"ID не назначен")+' · '+adminDate(person.appointed_at)+'</small></div><span class="admin-rank-badge rank-'+person.rank.toLowerCase()+'">'+escapeText(rankNames[person.rank]||person.rank)+'</span><i class="admin-person-state '+escapeText(person.status)+'">'+escapeText(person.status)+'</i></div>').join(""):'<p class="admin-muted">Состав команды пока пуст.</p>')+'</section>';
+ }else if(tab==="applications"){
+ content.innerHTML='<section class="admin-card"><span class="admin-card-kicker">RECRUITMENT</span><h2>Заявки на вступление</h2>'+ (data.applications.length?data.applications.map(app=>'<article class="admin-application"><div class="admin-person-main"><strong>'+escapeText(app.display_name||app.username||app.user_id)+'</strong><small>'+escapeText(app.optimarket_id||"ID не назначен")+' · '+adminDate(app.created_at)+'</small></div><p>'+escapeText(app.motivation)+'</p><small class="admin-muted">Опыт: '+escapeText(app.experience||"не указан")+'</small><small class="admin-muted">Доступность: '+escapeText(app.availability||"не указана")+'</small><span class="admin-lock-label">Рассмотрение будет доступно после настройки 2FA</span></article>').join(""):'<p class="admin-muted">Новых заявок нет.</p>')+'</section>';
+ }else{
+ content.innerHTML='<section class="admin-card"><span class="admin-card-kicker">ANTI-HACK</span><h2>Центр безопасности</h2>'+ (data.securityEvents.length?data.securityEvents.map(item=>'<article class="admin-event"><span class="admin-severity severity-'+item.severity.toLowerCase()+'">'+escapeText(item.severity)+'</span><strong>'+escapeText(item.event_type)+'</strong><small>'+adminDate(item.created_at)+'</small><p>'+escapeText(item.details_json||"")+'</p></article>').join(""):'<p class="admin-muted">Открытых событий безопасности нет.</p>')+'</section><section class="admin-card"><span class="admin-card-kicker">AUDIT TRAIL</span><h2>Журнал действий</h2>'+renderAudit(data.audit)+'</section>';
+ }
+}
+function renderAudit(items){return items.length?items.map(item=>'<div class="admin-audit-row"><div><strong>'+escapeText(item.action)+'</strong><small>'+escapeText(item.actor_user_id||"system")+' · '+adminDate(item.created_at)+'</small></div><span class="admin-severity severity-'+String(item.severity||"INFO").toLowerCase()+'">'+escapeText(item.severity||"INFO")+'</span></div>').join(""):'<p class="admin-muted">Записей пока нет.</p>';}
+document.querySelector(".admin-tabs")?.addEventListener("click",event=>{const button=event.target.closest("[data-admin-tab]");if(button)renderAdminTab(button.dataset.adminTab);});
