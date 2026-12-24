@@ -397,3 +397,87 @@ body.light-theme .admin-page{background:linear-gradient(155deg,#eff6ed,#fff 68%)
 .shortcut-monogram{background:radial-gradient(circle at 35% 20%,#8b4b35,#26130f 72%);color:#ffe6c2;font:900 27px Unbounded,sans-serif;text-shadow:0 2px 8px #000}
 .shortcut-br{background:linear-gradient(145deg,#1c2424,#080b0b);color:#e9f5ef;font-size:15px;letter-spacing:-1px}
 @media(min-width:560px){.app-shortcuts{margin:0 -28px}.app-shortcuts-track{padding-left:28px;padding-right:28px}.app-shortcut{width:62px;height:62px;border-radius:19px}}
+
+
+/* OPTIMARKET Liquid Glass dock — swipeable Profile / Add / Settings */
+.bottom-dock{
+  --dock-index:0;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  justify-content:stretch;
+  gap:4px;
+  height:78px;
+  padding:7px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:27px;
+  background:linear-gradient(145deg,rgba(25,31,27,.72),rgba(8,12,9,.62));
+  box-shadow:0 18px 54px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.035),0 0 28px rgba(156,243,106,.07);
+  -webkit-backdrop-filter:blur(34px) saturate(175%);
+  backdrop-filter:blur(34px) saturate(175%);
+  touch-action:pan-y;
+  isolation:isolate;
+}
+.bottom-dock:before,.bottom-dock:after{content:none!important;display:none!important}
+.dock-glass-indicator{
+  position:absolute;
+  z-index:1;
+  top:6px;bottom:6px;left:6px;
+  width:calc((100% - 12px - 8px)/3);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.075) 48%,rgba(156,243,106,.075));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),0 5px 22px rgba(0,0,0,.22),0 0 20px rgba(156,243,106,.09);
+  transform:translateX(calc(var(--dock-index)*100%));
+  transition:transform .48s cubic-bezier(.2,.85,.25,1),background .25s,border-color .25s;
+  pointer-events:none;
+  overflow:hidden;
+}
+.dock-glass-indicator:before{
+  content:"";position:absolute;inset:0;opacity:.75;
+  background:linear-gradient(115deg,transparent 12%,rgba(255,255,255,.23) 34%,transparent 53%,rgba(156,243,106,.11) 75%,transparent 91%);
+  transform:translateX(-35%);
+  animation:dockGlassSheen 5.8s ease-in-out infinite;
+}
+.dock-button{
+  position:relative;z-index:2;
+  width:100%;height:100%;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:5px 2px;
+  border:0;border-radius:20px;background:transparent;
+  color:rgba(235,244,236,.68);
+  transition:color .22s,transform .22s,filter .22s;
+}
+.dock-button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:none}
+.dock-button.is-active{color:#f7fff4;filter:drop-shadow(0 0 7px rgba(255,255,255,.24))}
+.dock-label{font:700 9px "DM Sans",sans-serif;letter-spacing:.1px;line-height:1.1}
+.dock-create{border:0;background:transparent!important;color:#aaf47e!important;box-shadow:none!important}
+.dock-create .dock-plus{font-size:29px;font-weight:300;line-height:22px;text-shadow:0 0 10px rgba(156,243,106,.55)}
+.dock-create.is-active{color:#c7ffad!important}
+.dock-button:active{transform:scale(.94)}
+.game-brand-logo{
+  position:absolute;z-index:2;top:12px;right:13px;
+  width:35px;height:35px;object-fit:contain;
+  padding:6px;border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;background:rgba(5,7,6,.48);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  filter:brightness(0) invert(1);
+  opacity:.96;
+  pointer-events:none;
+}
+.game-card-chatgpt .game-brand-logo{width:39px;height:39px;padding:7px}
+.game-card img.winter-sprite-art{width:100%!important;height:100%!important;max-width:100%!important;left:0!important;top:0!important;right:0!important;bottom:0!important;object-fit:cover!important;transform:none!important}
+.game-category-banner-wrap[data-winter-banner]{background-image:none!important;background-size:cover!important}
+.game-category-banner{object-fit:cover;object-position:center 35%;mask-image:none;-webkit-mask-image:none}
+.game-category-banner-wrap:after{background:linear-gradient(180deg,rgba(5,7,6,.02) 15%,rgba(5,7,6,.18) 48%,rgba(5,7,6,.7) 88%,#050706 100%)}
+body.no-glass .bottom-dock{background:rgba(13,18,14,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.no-glass .dock-glass-indicator{background:rgba(255,255,255,.09);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.no-motion .dock-glass-indicator,body.no-motion .dock-glass-indicator:before{animation:none!important;transition:none!important}
+body.light-theme .bottom-dock{background:linear-gradient(145deg,rgba(248,252,248,.84),rgba(229,239,229,.72));border-color:rgba(20,40,22,.16);box-shadow:0 16px 42px rgba(26,48,28,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+body.light-theme .dock-glass-indicator{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.4));border-color:rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff,0 5px 20px rgba(30,60,30,.12)}
+body.light-theme .dock-button{color:#58665b}
+body.light-theme .dock-button.is-active{color:#172019}
+body.light-theme .dock-create,body.light-theme .dock-create.is-active{color:#397f2c!important}
+@keyframes dockGlassSheen{0%,100%{transform:translateX(-38%);opacity:.35}50%{transform:translateX(38%);opacity:.85}}
+@media(max-width:370px){.bottom-dock{width:calc(100% - 24px);height:73px}.dock-label{font-size:8px}.dock-button svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.dock-glass-indicator:before{animation:none}}
