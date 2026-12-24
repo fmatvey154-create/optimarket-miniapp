@@ -16,7 +16,12 @@ const games=[
   {name:"DOTA 2",tag:"STRATEGY",tone:"dota",icon:"https://cdn.patchbot.io/images/games/dota_2_sm.png",banner:"https://gfn.ru/media/images/wide_art_image-dota-2-419c8f8b.original.jpg",logoArt:false},
   {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",banner:"https://i.pinimg.com/736x/30/91/2d/30912d321db2ef4e237e3d9417aec1ed.jpg",logoArt:false},
   {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant",icon:"https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png",banner:"https://ss.sport-express.ru/userfiles/materials/218/2187795/1180x665.jpg",logoArt:false},
-  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://ru2-files.vgtimes.ru/gallery/main/153185/7936254216_jason_lucia_03_with_logos_landscape.webp",logoArt:false}
+  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://ru2-files.vgtimes.ru/gallery/main/153185/7936254216_jason_lucia_03_with_logos_landscape.webp",logoArt:false},
+  {name:"CHATGPT",tag:"AI И ИНСТРУМЕНТЫ",tone:"chatgpt",icon:"https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v15/icons/openai.svg",banner:"https://us1.discourse-cdn.com/openai1/optimized/4X/8/1/9/819712bb3944e47db57015afabbf8d8816fcd9b7_2_1024x576.jpeg",logoArt:false},
+  {name:"CLAUDE",tag:"AI И ИНСТРУМЕНТЫ",tone:"claude",icon:"https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v15/icons/claude.svg",banner:"https://gnnhd.tv/_next/image?q=75&url=https%3A%2F%2Fgnnhd.tv%3A8000%2Fmedia%2F161000%2FSTKB364_CLAUDE_D.jpg&w=1920",logoArt:false},
+  {name:"МАТРЕШКА РП",tag:"РОЛЕВАЯ ИГРА",tone:"matreshka",icon:"https://fastly.mwm-storage.mwmcdn.com/raw_files/aabbc87b-a983-45b6-a6c5-7d5e19e6b429?format=webp&height=640",banner:"https://i.ytimg.com/vi/KLrRksqotSs/maxresdefault.jpg",logoArt:false},
+  {name:"BLACK RUSSIA",tag:"РОЛЕВАЯ ИГРА",tone:"blackrussia",icon:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",banner:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",logoArt:false},
+  {name:"TELEGRAM",tag:"СООБЩЕСТВА И СЕРВИСЫ",tone:"telegram",icon:"https://telegram.org/img/t_logo.png",banner:"https://telegram.org/img/t_logo.png",logoArt:true}
 ];
 const groupA=document.querySelector("#gameGroupA");
 const groupB=document.querySelector("#gameGroupB");
@@ -66,7 +71,10 @@ function openDirectorySection(section){
   page.querySelector("#gameCategoryTitle").textContent=gameNames[section]||section.toUpperCase();
   const artwork=games.find(game=>game.tone===section);
   const categoryBanner=page.querySelector("#gameCategoryBanner");
-  if(artwork?.banner){categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";categoryBanner.hidden=false;}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
+  const bannerWrap=page.querySelector(".game-category-banner-wrap");
+  bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
+  categoryBanner.onerror=()=>{categoryBanner.hidden=true;};
+  if(artwork?.banner){categoryBanner.hidden=false;categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
   const tabs=page.querySelector("#gameCategoryTabs");
   tabs.innerHTML='<button class="game-category-tab active" type="button" data-category="recommendations">Рекомендации</button>'+categories[section].map(([value,label])=>'<button class="game-category-tab" type="button" data-category="'+escapeText(value)+'">'+escapeText(label)+'</button>').join("");
   page.hidden=false;
