@@ -308,6 +308,7 @@ body.light-theme .profile-page-content h2{color:#172019}
 .game-category-banner-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,6,0) 38%,rgba(5,7,6,.18) 58%,rgba(5,7,6,.72) 82%,#050706 100%),linear-gradient(90deg,rgba(5,7,6,.16),transparent 25%,transparent 75%,rgba(5,7,6,.16));pointer-events:none}
 .game-category-banner{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:transparent;image-rendering:auto;mask-image:none;-webkit-mask-image:none;filter:none}.game-category-banner-wrap{background:radial-gradient(ellipse at 50% 42%,rgba(156,243,106,.09),transparent 58%),linear-gradient(135deg,#111a14,#050706 72%)}.game-category-banner-wrap:after{background:linear-gradient(180deg,rgba(5,7,6,.02) 0%,rgba(5,7,6,.06) 58%,rgba(5,7,6,.38) 86%,rgba(5,7,6,.72) 100%)}
 .game-category-banner[hidden]{display:none}
+.game-category-banner.is-icon-fallback{object-fit:contain;object-position:center;padding:clamp(38px,11vw,76px);background:radial-gradient(ellipse at center,rgba(156,243,106,.13),rgba(5,7,6,.88) 72%)}
 .game-category-content h1{position:relative;margin:0 0 7px;color:#f5f8f5;font:800 clamp(27px,7vw,36px) Manrope,sans-serif;letter-spacing:-1px}
 .game-category-description{margin:0 0 22px;color:#9aa79d;font-size:13px}
 .game-category-description{margin:0 0 22px;color:#9aa79d;font-size:13px}
