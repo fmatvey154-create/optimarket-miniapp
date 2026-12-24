@@ -174,6 +174,7 @@ const dock=document.querySelector("#bottomDock");
 const dockItems=["profile","create","settings"];
 let dockSwipeStart=null;
 let dockSuppressClickUntil=0;
+const dockIndicator=dock.querySelector(".dock-glass-indicator");
 function closeDockViews(){
   ["authModal","settingsModal","createModal"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
   const profile=document.querySelector("#profileModal");
@@ -184,6 +185,7 @@ function closeDockViews(){
 function activateDock(section,openView=true){
   const index=Math.max(0,dockItems.indexOf(section));
   dock.style.setProperty("--dock-index",String(index));
+  dockIndicator.style.transform="translateX("+(index*100)+"%)";
   dock.querySelectorAll("[data-dock]").forEach(button=>{
     const active=button.dataset.dock===section;
     button.classList.toggle("is-active",active);
