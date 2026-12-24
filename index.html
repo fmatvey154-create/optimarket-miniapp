@@ -170,6 +170,18 @@
     </section>
   </div>
 
+  <section class="admin-page" id="adminPage" hidden aria-label="Административная панель">
+    <div class="admin-page-content">
+      <header class="admin-top"><button id="adminBack" type="button" aria-label="Назад">←</button><div><span class="admin-kicker">OPTIMARKET CONTROL</span><h1>Администрирование</h1></div><span class="admin-live-dot"></span></header>
+      <div id="adminIdentity" class="admin-identity"><span class="admin-rank-badge">ADMIN</span><span>Проверяем доступ…</span></div>
+      <nav class="admin-tabs" aria-label="Разделы панели">
+        <button class="admin-tab active" data-admin-tab="overview">Обзор</button><button class="admin-tab" data-admin-tab="staff">Команда</button><button class="admin-tab" data-admin-tab="applications">Заявки</button><button class="admin-tab" data-admin-tab="security">Безопасность</button>
+      </nav>
+      <div class="admin-notice"><strong>Защищённый режим</strong><span>Изменение рангов, FREEZE ALL и технические работы пока заблокированы до подключения и проверки двухфакторной аутентификации.</span></div>
+      <div id="adminContent" class="admin-content"><p class="listings-empty">Загружаем данные панели…</p></div>
+      <div class="admin-footer">OPTIMARKET · ADMIN CONSOLE</div>
+    </div>
+  </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
