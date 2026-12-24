@@ -77,9 +77,21 @@ function openDirectorySection(section){
   const artwork=games.find(game=>game.tone===section);
   const categoryBanner=page.querySelector("#gameCategoryBanner");
   const bannerWrap=page.querySelector(".game-category-banner-wrap");
+  const winterBannerPositions={chatgpt:"0% 0%",pubg:"100% 0%",claude:"0% 50%",cs2:"100% 50%",telegram:"0% 100%",blackrussia:"100% 100%"};
+  const winterPosition=winterBannerPositions[section];
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
-  categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
-  if(artwork?.banner){categoryBanner.hidden=false;categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
+  bannerWrap.style.backgroundImage="";
+  if(winterPosition){
+    bannerWrap.dataset.winterBanner=section;
+    bannerWrap.style.backgroundPosition=winterPosition;
+    categoryBanner.hidden=true;
+    categoryBanner.removeAttribute("src");
+    fetch("/winter-sprite.b64").then(response=>{if(!response.ok)throw new Error("Banner sprite unavailable");return response.text();}).then(encoded=>{if(activeGameSlug===section)bannerWrap.style.backgroundImage='url("data:image/jpeg;base64,'+encoded.trim()+'")';}).catch(()=>{});
+  }else{
+    delete bannerWrap.dataset.winterBanner;
+    categoryBanner.onerror=()=>{categoryBanner.onerror=null;categoryBanner.src=makeFallbackBanner(gameNames[section]||section.toUpperCase());};
+    if(artwork?.banner){categoryBanner.hidden=false;categoryBanner.src=artwork.banner;categoryBanner.alt=(gameNames[section]||section)+" — баннер";}else{categoryBanner.removeAttribute("src");categoryBanner.hidden=true;}
+  }
   const tabs=page.querySelector("#gameCategoryTabs");
   tabs.innerHTML='<button class="game-category-tab active" type="button" data-category="recommendations">Рекомендации</button>'+categories[section].map(([value,label])=>'<button class="game-category-tab" type="button" data-category="'+escapeText(value)+'">'+escapeText(label)+'</button>').join("");
   page.hidden=false;
