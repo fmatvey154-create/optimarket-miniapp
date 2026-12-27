@@ -270,7 +270,7 @@ function applyTheme(theme){
   if(optiPlatform==="ios")theme="light";
   document.body.classList.toggle("light-theme",theme==="light");
   document.querySelectorAll("[data-theme]").forEach(button=>button.classList.toggle("active",button.dataset.theme===theme));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="light"?"#ffffff":"#ffffff");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",optiPlatform==="ios"?"#ffffff":"#050706");
   const chromeColor=optiPlatform==="ios"?"#ffffff":"#050706";
   tg?.setHeaderColor?.(chromeColor);
   tg?.setBackgroundColor?.(chromeColor);
