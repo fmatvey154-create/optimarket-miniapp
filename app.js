@@ -15,23 +15,23 @@ tg?.setHeaderColor?.(optiChromeColor);
 tg?.setBackgroundColor?.(optiChromeColor);
 
 const games=[
-  {name:"ROBLOX",tag:"ИГРОВОЙ МАРКЕТ",tone:"roblox",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",banner:"https://hypeabis.id/assets/content/Roblox_Copr_202508261628451756200525_crop.jpg",logoArt:false},
+  {name:"ROBLOX",tag:"ИГРОВОЙ МАРКЕТ",tone:"roblox",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",banner:"https://hypeabis.id/assets/content/Roblox_Copr_202508261628451756200525_crop.jpg",bannerIOS:"assets/winter/roblox.webp",logoArt:false},
   {name:"FORTNITE",tag:"BATTLE ROYALE",tone:"fortnite",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/f5/8f/9bf58f21-c585-e524-03cb-097571b8bbdb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",banner:"https://assets.nintendo.com/image/upload/c_fill%2Cw_1200/q_auto%3Abest/f_auto/dpr_2.0/ncom/fr_CA/games/switch/f/fortnite-switch/hero",logoArt:false},
   {name:"BRAWL STARS",tag:"АРЕНА И БОЙ",tone:"brawl",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/06/9c/ab/069cab4d-bf33-454f-8af6-bc53558924d7/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-85-220.png/512x512bb.jpg",banner:"https://prod.assets.earlygamecdn.com/images/Brawl-Stars-Codes_2025-12-05-084900_ttsw.jpg?transform=Banner+Webp",logoArt:false},
   {name:"GENSHIN IMPACT",tag:"ОТКРЫТЫЙ МИР",tone:"genshin",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",banner:"https://fastcdn.hoyoverse.com/content-v2/hk4e/160135/955c15d941c59a310054b5b362cc8657_3903070371413693894.jpg",logoArt:false},
   {name:"MINECRAFT",tag:"ТВОРЧЕСТВО И ВЫЖИВАНИЕ",tone:"minecraft",icon:"https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/10/29/2f/10292fd0-d87a-6856-7523-f67fa8051df7/AppIcon-0-1x_U007emarketing-0-85-220-9.png/512x512bb.jpg",banner:"https://m9ucxvccuvc8ygly.public.blob.vercel-storage.com/games/minecraft-bedrock-server-hosting-1770734002030.webp",logoArt:false},
   {name:"STANDOFF 2",tag:"TACTICAL ACTION",tone:"standoff",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9e/37/a29e3709-5546-bb08-4790-26f11cf37ecc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",banner:"https://i.ytimg.com/vi/qa7M9wm5ZfA/maxresdefault.jpg",logoArt:false},
   {name:"COUNTER-STRIKE 2",tag:"COMPETITIVE",tone:"cs2",icon:"https://www.crshr.fun/images/games/cs2.png",banner:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Counter_Strike_2_Logo.png/960px-Counter_Strike_2_Logo.png",logoArt:false},
-  {name:"PUBG MOBILE",tag:"BATTLE ROYALE",tone:"pubg",icon:"https://i.pinimg.com/originals/8c/68/ae/8c68aeeb39d99f0219e6868e42a0b008.png",banner:"https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg",logoArt:false},
+  {name:"PUBG MOBILE",tag:"BATTLE ROYALE",tone:"pubg",icon:"https://i.pinimg.com/originals/8c/68/ae/8c68aeeb39d99f0219e6868e42a0b008.png",banner:"https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg",bannerIOS:"assets/winter/pubg-mobile.webp",logoArt:false},
   {name:"DOTA 2",tag:"STRATEGY",tone:"dota",icon:"https://cdn.patchbot.io/images/games/dota_2_sm.png",banner:"https://gfn.ru/media/images/wide_art_image-dota-2-419c8f8b.original.jpg",logoArt:false},
   {name:"FREE FIRE",tag:"BATTLE IN STYLE",tone:"freefire",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",banner:"https://i.pinimg.com/736x/30/91/2d/30912d321db2ef4e237e3d9417aec1ed.jpg",logoArt:false},
   {name:"VALORANT",tag:"TACTICAL SHOOTER",tone:"valorant",icon:"https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png",banner:"https://ss.sport-express.ru/userfiles/materials/218/2187795/1180x665.jpg",logoArt:false},
-  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://ru2-files.vgtimes.ru/gallery/main/153185/7936254216_jason_lucia_03_with_logos_landscape.webp",logoArt:false},
-  {name:"CHATGPT",tag:"AI И ИНСТРУМЕНТЫ",tone:"chatgpt",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/2d/27/722d272a-9d6f-d186-8a92-6a884107df8f/AppIcon-0-0-1x_U007epad-0-0-0-1-0-85-220.png/512x512bb.jpg",banner:"",bannerAndroid:"https://us1.discourse-cdn.com/openai1/optimized/4X/8/1/9/819712bb3944e47db57015afabbf8d8816fcd9b7_2_1024x576.jpeg",logoArt:false},
-  {name:"CLAUDE",tag:"AI И ИНСТРУМЕНТЫ",tone:"claude",icon:"https://cdn.simpleicons.org/claude/D97757",banner:"",bannerAndroid:"https://habrastorage.org/getpro/habr/upload_files/086/2f3/55b/0862f355bd54c0d115c5c220b5bd4cae.png",logoArt:false},
+  {name:"GRAND THEFT AUTO VI",tag:"COMING TO CONSOLE",tone:"gta6",icon:"https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024",banner:"https://ru2-files.vgtimes.ru/gallery/main/153185/7936254216_jason_lucia_03_with_logos_landscape.webp",bannerIOS:"assets/winter/gta-vi.webp",logoArt:false},
+  {name:"CHATGPT",tag:"AI И ИНСТРУМЕНТЫ",tone:"chatgpt",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/2d/27/722d272a-9d6f-d186-8a92-6a884107df8f/AppIcon-0-0-1x_U007epad-0-0-0-1-0-85-220.png/512x512bb.jpg",banner:"",bannerAndroid:"https://us1.discourse-cdn.com/openai1/optimized/4X/8/1/9/819712bb3944e47db57015afabbf8d8816fcd9b7_2_1024x576.jpeg",bannerIOS:"assets/winter/chatgpt.webp",logoArt:false},
+  {name:"CLAUDE",tag:"AI И ИНСТРУМЕНТЫ",tone:"claude",icon:"https://cdn.simpleicons.org/claude/D97757",banner:"",bannerAndroid:"https://habrastorage.org/getpro/habr/upload_files/086/2f3/55b/0862f355bd54c0d115c5c220b5bd4cae.png",bannerIOS:"assets/winter/claude.webp",logoArt:false},
   {name:"МАТРЕШКА РП",tag:"РОЛЕВАЯ ИГРА",tone:"matreshka",icon:"https://fastly.mwm-storage.mwmcdn.com/raw_files/aabbc87b-a983-45b6-a6c5-7d5e19e6b429?format=webp&height=640",banner:"https://i.ytimg.com/vi/KLrRksqotSs/maxresdefault.jpg",logoArt:false},
   {name:"BLACK RUSSIA",tag:"РОЛЕВАЯ ИГРА",tone:"blackrussia",icon:"https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg",banner:"https://ru.blackhub.games/assets/home/product-image.png",logoArt:false},
-  {name:"TELEGRAM",tag:"СООБЩЕСТВА И СЕРВИСЫ",tone:"telegram",icon:"https://telegram.org/img/t_logo.png",banner:"https://wallpapers.com/images/featured/telegram-xh3106kz7obew1vv.jpg",logoArt:true}
+  {name:"TELEGRAM",tag:"СООБЩЕСТВА И СЕРВИСЫ",tone:"telegram",icon:"https://telegram.org/img/t_logo.png",banner:"https://wallpapers.com/images/featured/telegram-xh3106kz7obew1vv.jpg",bannerIOS:"assets/winter/telegram.webp",logoArt:true}
 ];
 // Use the original high-resolution artwork per game. The old 2×3 JPEG sprite was too small and cropped unpredictably.
 const groupA=document.querySelector("#gameGroupA");
@@ -43,9 +43,9 @@ function makeCard(game){
   const card=document.createElement("button");
   card.type="button";
   card.className="game-card game-card-"+game.tone;
-  const customAI=optiPlatform==="ios"&&(game.tone==="chatgpt"||game.tone==="claude");
+  const customAI=optiPlatform==="ios"&&(game.tone==="chatgpt"||game.tone==="claude")&&!game.bannerIOS;
   if(!customAI){
-    const artwork=document.createElement("img");artwork.src=(optiPlatform==="android"&&game.bannerAndroid)?game.bannerAndroid:(game.banner||game.icon);artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(!artwork.dataset.fallbackUsed&&game.icon&&game.icon!==game.banner){artwork.dataset.fallbackUsed="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});card.appendChild(artwork);
+    const artwork=document.createElement("img");const winterBanner=optiPlatform==="ios"&&game.bannerIOS;const legacyBanner=(optiPlatform==="android"&&game.bannerAndroid)?game.bannerAndroid:(game.banner||game.icon);artwork.src=winterBanner?game.bannerIOS:legacyBanner;artwork.alt="";artwork.loading="lazy";if(game.logoArt)artwork.classList.add("logo-art");artwork.addEventListener("load",()=>artwork.classList.add("loaded"));artwork.addEventListener("error",()=>{if(winterBanner&&!artwork.dataset.fallbackUsed&&legacyBanner){artwork.dataset.fallbackUsed="1";artwork.src=legacyBanner;}else if(!artwork.dataset.iconFallback&&game.icon){artwork.dataset.iconFallback="1";artwork.src=game.icon;}else{artwork.style.display="none";card.classList.add("banner-failed");}});card.appendChild(artwork);
   }else{
     card.classList.add("game-card-custom-ai");
     const logo=document.createElement("img");
@@ -102,10 +102,11 @@ function openDirectorySection(section){
   bannerWrap.dataset.fallbackTitle=gameNames[section]||section.toUpperCase();
   bannerWrap.style.backgroundImage="";
   delete bannerWrap.dataset.winterBanner;
-  categoryBanner.onload=()=>{categoryBanner.hidden=false;};categoryBanner.onerror=()=>{if(!categoryBanner.dataset.iconFallback&&artwork?.icon){categoryBanner.dataset.iconFallback="1";categoryBanner.classList.add("is-icon-fallback");categoryBanner.src=artwork.icon;return;}categoryBanner.hidden=true;};categoryBanner.removeAttribute("data-icon-fallback");categoryBanner.classList.remove("is-icon-fallback");
-  if(artwork?.banner){
+  const winterBanner=optiPlatform==="ios"&&artwork?.bannerIOS;const legacyBanner=(optiPlatform==="android"&&artwork?.bannerAndroid)?artwork.bannerAndroid:artwork?.banner;
+  categoryBanner.onload=()=>{categoryBanner.hidden=false;};categoryBanner.onerror=()=>{if(winterBanner&&!categoryBanner.dataset.winterFallback&&legacyBanner){categoryBanner.dataset.winterFallback="1";categoryBanner.src=legacyBanner;return;}if(!categoryBanner.dataset.iconFallback&&artwork?.icon){categoryBanner.dataset.iconFallback="1";categoryBanner.classList.add("is-icon-fallback");categoryBanner.src=artwork.icon;return;}categoryBanner.hidden=true;};categoryBanner.removeAttribute("data-icon-fallback");categoryBanner.removeAttribute("data-winter-fallback");categoryBanner.classList.remove("is-icon-fallback");
+  if(winterBanner||legacyBanner){
     categoryBanner.hidden=false;
-    categoryBanner.src=artwork.banner;
+    categoryBanner.src=winterBanner?artwork.bannerIOS:legacyBanner;
     categoryBanner.alt=(gameNames[section]||section)+" — баннер";
   }else{
     categoryBanner.removeAttribute("src");
