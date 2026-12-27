@@ -749,3 +749,32 @@ body.platform-ios .splash-caption{
 body.platform-ios .splash-opti{color:#1d1d1f!important}
 body.platform-ios .splash-market{color:#BDFF03!important}
 body.platform-ios .splash-mark{display:none!important}
+
+
+/* iOS wordmark: extra-wide, heavy display lettering matching the supplied reference */
+body.platform-ios .brand{
+  display:inline-flex!important;align-items:center!important;gap:0!important;
+  width:max-content!important;max-width:none!important;
+  min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-family:"Unbounded",sans-serif!important;
+  font-size:clamp(18px,5.15vw,25px)!important;
+  font-weight:900!important;letter-spacing:-1.55px!important;
+  line-height:1!important;white-space:nowrap!important;
+  transform:scaleX(1.19)!important;transform-origin:left center!important;
+}
+body.platform-ios .brand-opti{color:#1d1d1f!important;text-shadow:none!important}
+body.platform-ios .brand-market{color:#BDFF03!important;text-shadow:none!important}
+body.platform-ios .splash-caption{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;
+  width:max-content!important;max-width:none!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-family:"Unbounded",sans-serif!important;
+  font-size:clamp(26px,7.6vw,43px)!important;
+  font-weight:900!important;letter-spacing:-2.2px!important;
+  line-height:1!important;white-space:nowrap!important;
+  transform:scaleX(1.18)!important;transform-origin:center center!important;
+}
+body.platform-ios .splash-opti{color:#1d1d1f!important}
+body.platform-ios .splash-market{color:#BDFF03!important}
