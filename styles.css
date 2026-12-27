@@ -609,3 +609,26 @@ body.no-glass .category-button,body.no-glass .bottom-dock,body.no-glass .sheet{b
 /* The refreshed product uses one consistent light appearance. */
 .theme-choice[data-theme="dark"]{display:none!important}
 .theme-choice[data-theme="light"]{display:inline-flex!important;align-items:center;justify-content:center}
+
+
+/* OPTIMARKET wordmark — bold white/lime lettering on a black label */
+.brand{
+  min-height:46px;padding:8px 13px!important;border-radius:13px;
+  background:#080808!important;gap:0!important;
+  font-family:"Unbounded","Arial Black",Impact,sans-serif!important;
+  font-size:clamp(17px,4.7vw,22px)!important;font-weight:900!important;
+  letter-spacing:-1.35px!important;line-height:1!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.brand-opti{color:#fff!important;text-shadow:none!important}
+.brand-market{color:#BDFF03!important;text-shadow:none!important}
+.splash-mark{display:none!important}
+.splash-caption{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  padding:15px 19px;border-radius:15px;background:#080808;
+  font-family:"Unbounded","Arial Black",Impact,sans-serif!important;
+  font-size:clamp(28px,8vw,42px)!important;font-weight:900!important;
+  letter-spacing:-2px!important;line-height:1!important;color:#fff!important;
+}
+.splash-opti{color:#fff!important}
+.splash-market{color:#BDFF03!important}
