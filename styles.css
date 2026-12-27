@@ -791,3 +791,55 @@ body.platform-ios .splash-o{
 }
 body.platform-ios .brand-o{margin-right:.36em!important}
 body.platform-ios .splash-o{margin-right:.34em!important}
+
+
+/* iOS: use recognizable app artwork and purpose-built AI carousel cards */
+body.platform-ios .app-shortcut:nth-child(2) img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  padding:0!important;filter:none!important;border-radius:16px!important;
+}
+body.platform-ios .app-shortcut:nth-child(4) img{
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  padding:0!important;filter:none!important;border-radius:16px!important;
+}
+body.platform-ios .app-shortcut:nth-child(4){
+  background:#fff!important;border-color:rgba(60,60,67,.12)!important;
+}
+body.platform-ios .game-card-custom-ai{
+  overflow:hidden!important;border:1px solid rgba(60,60,67,.12)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  color:#1d1d1f!important;
+}
+body.platform-ios .game-card-custom-ai:before{
+  opacity:1!important;inset:0!important;
+}
+body.platform-ios .game-card-custom-ai:after{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.035))!important;
+}
+body.platform-ios .game-card-chatgpt:before{
+  background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.72),transparent 42%),linear-gradient(128deg,#d9edf1 0%,#9dcbd2 52%,#d7c6b8 100%)!important;
+}
+body.platform-ios .game-card-claude:before{
+  background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.75),transparent 42%),linear-gradient(128deg,#f3e8dc 0%,#d8c8b8 56%,#a9a39a 100%)!important;
+}
+body.platform-ios .game-card-custom-ai .banner-eyebrow{
+  top:18px!important;left:19px!important;color:rgba(29,29,31,.56)!important;
+  font-size:9px!important;letter-spacing:2px!important;
+}
+body.platform-ios .game-card-custom-ai .game-name{
+  left:19px!important;bottom:18px!important;color:#1d1d1f!important;
+  font-size:20px!important;font-weight:850!important;letter-spacing:-.7px!important;
+}
+body.platform-ios .game-card-custom-ai .game-brand-logo{
+  top:48px!important;left:19px!important;right:auto!important;
+  width:54px!important;height:54px!important;padding:0!important;
+  border:1px solid rgba(60,60,67,.10)!important;border-radius:17px!important;
+  background:#fff!important;box-shadow:0 7px 20px rgba(0,0,0,.12)!important;
+  object-fit:contain!important;filter:none!important;opacity:1!important;
+}
+body.platform-ios .game-card-custom-ai .game-brand-logo-chatgpt{
+  padding:0!important;object-fit:cover!important;
+}
+body.platform-ios .game-card-custom-ai .game-brand-logo-claude{
+  padding:13px!important;object-fit:contain!important;
+}
