@@ -1,8 +1,18 @@
 const tg=window.Telegram?.WebApp;
+const optiPlatform=(()=>{
+  const telegramPlatform=String(tg?.platform||"").toLowerCase();
+  const ua=navigator.userAgent||"";
+  if(telegramPlatform==="android"||/android/i.test(ua))return "android";
+  if(telegramPlatform==="ios"||/iphone|ipad|ipod/i.test(ua))return "ios";
+  return "ios";
+})();
+document.documentElement.classList.add("platform-"+optiPlatform);
+document.body.classList.add("platform-"+optiPlatform);
 tg?.ready();
 tg?.expand();
-tg?.setHeaderColor?.("#050706");
-tg?.setBackgroundColor?.("#050706");
+const optiChromeColor=optiPlatform==="ios"?"#ffffff":"#050706";
+tg?.setHeaderColor?.(optiChromeColor);
+tg?.setBackgroundColor?.(optiChromeColor);
 
 const games=[
   {name:"ROBLOX",tag:"ИГРОВОЙ МАРКЕТ",tone:"roblox",icon:"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",banner:"https://hypeabis.id/assets/content/Roblox_Copr_202508261628451756200525_crop.jpg",logoArt:false},
@@ -256,11 +266,14 @@ function readPreference(key,fallback){
   }catch{return fallback}
 }
 function applyTheme(theme){
+  if(optiPlatform==="android")theme="dark";
+  if(optiPlatform==="ios")theme="light";
   document.body.classList.toggle("light-theme",theme==="light");
   document.querySelectorAll("[data-theme]").forEach(button=>button.classList.toggle("active",button.dataset.theme===theme));
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="light"?"#ffffff":"#ffffff");
-  tg?.setHeaderColor?.(theme==="light"?"#edf3ed":"#050706");
-  tg?.setBackgroundColor?.(theme==="light"?"#edf3ed":"#050706");
+  const chromeColor=optiPlatform==="ios"?"#ffffff":"#050706";
+  tg?.setHeaderColor?.(chromeColor);
+  tg?.setBackgroundColor?.(chromeColor);
   try{localStorage.setItem("opti-theme",theme)}catch{}
 }
 document.querySelectorAll("[data-theme]").forEach(button=>{
@@ -275,14 +288,14 @@ setPreference("motion",readPreference("motion",true),"no-motion",motionToggle);
 glowToggle.addEventListener("click",()=>setPreference("glow",!glowToggle.classList.contains("active"),"no-glow",glowToggle));
 glassToggle.addEventListener("click",()=>setPreference("glass",!glassToggle.classList.contains("active"),"no-glass",glassToggle));
 motionToggle.addEventListener("click",()=>setPreference("motion",!motionToggle.classList.contains("active"),"no-motion",motionToggle));
-applyTheme((()=>{try{return localStorage.getItem("opti-theme")||"light"}catch{return"light"}})());
+applyTheme(optiPlatform==="ios"?"light":"dark");
 
 document.querySelector("#resetSettings").addEventListener("click",()=>{
   try{["opti-theme","opti-glow","opti-glass","opti-motion"].forEach(key=>localStorage.removeItem(key))}catch{}
   setPreference("glow",true,"no-glow",glowToggle);
   setPreference("glass",true,"no-glass",glassToggle);
   setPreference("motion",true,"no-motion",motionToggle);
-  applyTheme("light");
+  applyTheme(optiPlatform==="ios"?"light":"dark");
   notify("Настройки сброшены");
 });
 
