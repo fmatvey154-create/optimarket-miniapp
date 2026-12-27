@@ -464,7 +464,7 @@ loadListings();
   function finishOptiSplash(){
     if(finished)return;
     finished=true;
-    const remaining=Math.max(0,5000-(Date.now()-started));
+    const remaining=0;
     setTimeout(()=>{splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),460);},remaining);
   }
   window.addEventListener("load",finishOptiSplash,{once:true});
