@@ -725,3 +725,27 @@ body.platform-android .brand{min-height:0;padding:0!important;border-radius:0;ba
 body.platform-android .splash-mark{display:grid!important;border:2px solid rgba(156,243,106,.76)!important;color:#d9ffd0!important;text-shadow:0 0 9px rgba(156,243,106,.9),0 0 25px rgba(116,240,83,.7)!important;box-shadow:0 0 14px rgba(156,243,106,.2),inset 0 0 18px rgba(156,243,106,.12)!important}
 body.platform-android .splash-caption{display:block!important;padding:0!important;border-radius:0!important;background:transparent!important;font-family:"Unbounded",sans-serif!important;font-size:10px!important;letter-spacing:2.4px!important;color:rgba(247,250,247,.76)!important}
 body.platform-android .splash-opti,body.platform-android .splash-market{color:rgba(247,250,247,.76)!important}
+
+
+/* iOS wordmark refinement: transparent background, black OPTI, lime MARKET */
+body.platform-ios .brand{
+  min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-family:"Days One","Unbounded",sans-serif!important;
+  font-size:clamp(20px,5.6vw,27px)!important;font-weight:400!important;
+  letter-spacing:-1.35px!important;line-height:1!important;
+  transform:scaleX(1.035);transform-origin:left center;
+}
+body.platform-ios .brand-opti{color:#1d1d1f!important;text-shadow:none!important}
+body.platform-ios .brand-market{color:#BDFF03!important;text-shadow:none!important}
+body.platform-ios .splash-caption{
+  display:flex!important;align-items:center;justify-content:center;gap:0;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-family:"Days One","Unbounded",sans-serif!important;
+  font-size:clamp(29px,8.2vw,44px)!important;font-weight:400!important;
+  letter-spacing:-2px!important;line-height:1!important;
+}
+body.platform-ios .splash-opti{color:#1d1d1f!important}
+body.platform-ios .splash-market{color:#BDFF03!important}
+body.platform-ios .splash-mark{display:none!important}
