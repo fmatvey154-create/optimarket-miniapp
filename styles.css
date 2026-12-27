@@ -943,7 +943,7 @@ body.platform-ios .brand-o{
 body.platform-ios .splash-o{
   position:relative!important;display:inline-block!important;
   transform-origin:50% 50%!important;
-  animation:optiOElastic 1.25s cubic-bezier(.42,0,.22,1) infinite!important;
+  animation:optiOElastic 1.15s linear infinite!important;
   margin-right:.04em!important;
 }
 body.platform-ios .splash-droplets{
@@ -961,23 +961,24 @@ body.platform-ios .splash-droplets i:nth-child(1){left:5%;top:10%;--dx:-19px;--d
 body.platform-ios .splash-droplets i:nth-child(2){right:3%;top:18%;--dx:24px;--dy:-13px;--rot:52deg;width:6px;height:8px}
 body.platform-ios .splash-droplets i:nth-child(3){left:16%;bottom:8%;--dx:-14px;--dy:20px;--rot:35deg;width:5px;height:7px}
 body.platform-ios .splash-droplets i:nth-child(4){right:15%;bottom:5%;--dx:18px;--dy:19px;--rot:-35deg;width:4px;height:6px}
-body.platform-ios .splash-droplets i{animation:optiSlimeDrop 1.25s ease-out infinite}
+body.platform-ios .splash-droplets i{animation:optiSlimeDrop 1.15s ease-out infinite}
 body.platform-ios .splash-droplets i:nth-child(2){animation-delay:.06s}
 body.platform-ios .splash-droplets i:nth-child(3){animation-delay:.11s}
 body.platform-ios .splash-droplets i:nth-child(4){animation-delay:.16s}
 @keyframes optiOElastic{
-  0%,100%{transform:scaleX(1) scaleY(1)}
-  25%{transform:scaleX(1.72) scaleY(.88)}
-  42%{transform:scaleX(1.48) scaleY(.94)}
-  58%{transform:scaleX(1.04) scaleY(1.04)}
-  72%{transform:scaleX(.96) scaleY(.98)}
-  84%{transform:scaleX(1.02) scaleY(1)}
+  0%,34%,100%{transform:scaleX(1) scaleY(1)}
+  39%{transform:scaleX(1.12) scaleY(.97)}
+  44%{transform:scaleX(1.82) scaleY(.84)}
+  48%{transform:scaleX(1.78) scaleY(.86)}
+  51%{transform:scaleX(.88) scaleY(1.08)}
+  55%{transform:scaleX(1.06) scaleY(.98)}
+  59%{transform:scaleX(1) scaleY(1)}
 }
 @keyframes optiSlimeDrop{
-  0%,18%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}
-  28%{opacity:.95}
-  72%{opacity:.8;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot))}
-  100%{opacity:0;transform:translate(calc(var(--dx) * 1.25),calc(var(--dy) * 1.25)) scale(.35) rotate(var(--rot))}
+  0%,38%{opacity:0;transform:translate(0,0) scale(.2) rotate(0deg)}
+  44%{opacity:.98}
+  72%{opacity:.78;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot))}
+  100%{opacity:0;transform:translate(calc(var(--dx) * 1.25),calc(var(--dy) * 1.25)) scale(.25) rotate(var(--rot))}
 }
 @media(prefers-reduced-motion:reduce){
   body.platform-ios .splash-o,body.platform-ios .splash-droplets i{animation:none!important}
