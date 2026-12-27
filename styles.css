@@ -778,3 +778,16 @@ body.platform-ios .splash-caption{
 }
 body.platform-ios .splash-opti{color:#1d1d1f!important}
 body.platform-ios .splash-market{color:#BDFF03!important}
+
+
+/* The O is individually widened to echo the custom stretched O in the reference */
+body.platform-ios .brand-o,
+body.platform-ios .splash-o{
+  display:inline-block!important;
+  transform:scaleX(1.78)!important;
+  transform-origin:center center!important;
+  font-weight:900!important;
+  letter-spacing:inherit!important;
+}
+body.platform-ios .brand-o{margin-right:.36em!important}
+body.platform-ios .splash-o{margin-right:.34em!important}
