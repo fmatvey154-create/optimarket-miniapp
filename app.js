@@ -258,7 +258,7 @@ function readPreference(key,fallback){
 function applyTheme(theme){
   document.body.classList.toggle("light-theme",theme==="light");
   document.querySelectorAll("[data-theme]").forEach(button=>button.classList.toggle("active",button.dataset.theme===theme));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="light"?"#edf3ed":"#050706");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="light"?"#ffffff":"#ffffff");
   tg?.setHeaderColor?.(theme==="light"?"#edf3ed":"#050706");
   tg?.setBackgroundColor?.(theme==="light"?"#edf3ed":"#050706");
   try{localStorage.setItem("opti-theme",theme)}catch{}
@@ -275,14 +275,14 @@ setPreference("motion",readPreference("motion",true),"no-motion",motionToggle);
 glowToggle.addEventListener("click",()=>setPreference("glow",!glowToggle.classList.contains("active"),"no-glow",glowToggle));
 glassToggle.addEventListener("click",()=>setPreference("glass",!glassToggle.classList.contains("active"),"no-glass",glassToggle));
 motionToggle.addEventListener("click",()=>setPreference("motion",!motionToggle.classList.contains("active"),"no-motion",motionToggle));
-applyTheme((()=>{try{return localStorage.getItem("opti-theme")||"dark"}catch{return"dark"}})());
+applyTheme((()=>{try{return localStorage.getItem("opti-theme")||"light"}catch{return"light"}})());
 
 document.querySelector("#resetSettings").addEventListener("click",()=>{
   try{["opti-theme","opti-glow","opti-glass","opti-motion"].forEach(key=>localStorage.removeItem(key))}catch{}
   setPreference("glow",true,"no-glow",glowToggle);
   setPreference("glass",true,"no-glass",glassToggle);
   setPreference("motion",true,"no-motion",motionToggle);
-  applyTheme("dark");
+  applyTheme("light");
   notify("Настройки сброшены");
 });
 
