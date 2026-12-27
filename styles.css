@@ -843,3 +843,93 @@ body.platform-ios .game-card-custom-ai .game-brand-logo-chatgpt{
 body.platform-ios .game-card-custom-ai .game-brand-logo-claude{
   padding:13px!important;object-fit:contain!important;
 }
+
+
+/* iOS 26 game category pages — align every game menu with the light OPTIMARKET system */
+body.platform-ios .game-category-page{
+  background:#fff!important;color:#1d1d1f!important;
+  padding:calc(12px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom))!important;
+}
+body.platform-ios .game-category-content{padding:4px 0 34px!important}
+body.platform-ios .game-category-top{
+  gap:13px!important;margin:0 0 18px!important;
+  color:#6e6e73!important;font-size:10px!important;
+  font-weight:850!important;letter-spacing:3px!important;
+}
+body.platform-ios .game-category-back{
+  width:44px!important;height:44px!important;border-radius:16px!important;
+  color:#1d1d1f!important;background:rgba(245,245,247,.86)!important;
+  border:1px solid rgba(60,60,67,.12)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.045)!important;
+  -webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
+}
+body.platform-ios .game-category-banner-wrap{
+  width:100%!important;height:clamp(150px,43vw,220px)!important;
+  margin:0 0 20px!important;border-radius:23px!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#f5f5f7,#e9e9ed)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(0,0,0,.055)!important;
+}
+body.platform-ios .game-category-banner-wrap:before{
+  color:#1d1d1f!important;
+  font:900 clamp(24px,7vw,42px) "Unbounded",sans-serif!important;
+  letter-spacing:-1.5px!important;text-shadow:none!important;
+  background:
+    radial-gradient(ellipse at 78% 24%,rgba(189,255,3,.32),transparent 36%),
+    linear-gradient(125deg,#f5f5f7 0%,#e6e6e9 58%,#d9d9de 100%)!important;
+}
+body.platform-ios .game-category-banner-wrap:after{
+  background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 55%)!important;
+}
+body.platform-ios .game-category-banner{
+  object-fit:cover!important;object-position:center 42%!important;
+}
+body.platform-ios .game-category-banner.is-icon-fallback{
+  object-fit:contain!important;padding:38px!important;background:transparent!important;
+}
+body.platform-ios .game-category-content h1{
+  margin:0 0 7px!important;color:#1d1d1f!important;
+  font:850 clamp(27px,7.4vw,36px) "Manrope",sans-serif!important;
+  letter-spacing:-1.15px!important;
+}
+body.platform-ios .game-category-description{
+  margin:0 0 22px!important;color:#86868b!important;font-size:14px!important;
+}
+body.platform-ios .game-category-tabs{
+  gap:8px!important;margin:0 -1px 22px!important;padding:1px 1px 10px!important;
+}
+body.platform-ios .game-category-tab{
+  min-height:40px!important;padding:0 15px!important;border-radius:999px!important;
+  color:#424245!important;background:#f5f5f7!important;
+  border:1px solid rgba(60,60,67,.10)!important;
+  font:650 12px "Manrope",sans-serif!important;letter-spacing:-.1px!important;
+  box-shadow:none!important;
+}
+body.platform-ios .game-category-tab.active{
+  color:#1d1d1f!important;background:#BDFF03!important;
+  border-color:#BDFF03!important;box-shadow:0 3px 10px rgba(115,155,0,.13)!important;
+}
+body.platform-ios .game-recommendations-heading{
+  margin:0 0 13px!important;align-items:baseline!important;
+}
+body.platform-ios .game-recommendations-heading h2{
+  color:#1d1d1f!important;font:800 19px "Manrope",sans-serif!important;
+  letter-spacing:-.65px!important;
+}
+body.platform-ios .game-recommendations-heading span{
+  color:#86868b!important;font-size:8px!important;letter-spacing:2px!important;
+}
+body.platform-ios .game-recommendations-grid{gap:12px!important}
+body.platform-ios .game-recommendations-grid .listings-empty{
+  min-height:104px!important;display:grid!important;place-items:center!important;
+  padding:20px!important;border-radius:20px!important;
+  color:#86868b!important;background:#f5f5f7!important;
+  border:1px solid rgba(60,60,67,.10)!important;
+}
+body.platform-ios .game-recommendations-grid .listing-card{
+  background:#fff!important;border:1px solid rgba(60,60,67,.11)!important;
+  border-radius:19px!important;box-shadow:0 5px 18px rgba(0,0,0,.055)!important;
+}
+body.platform-ios .game-recommendations-grid .listing-card h3{color:#1d1d1f!important}
+body.platform-ios .game-recommendations-grid .listing-card p{color:#6e6e73!important}
+body.platform-ios .game-recommendations-grid .listing-card small{color:#86868b!important}
+body.platform-ios .game-recommendations-grid .listing-card strong{color:#1d1d1f!important}
