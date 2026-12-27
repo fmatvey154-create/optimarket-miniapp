@@ -605,3 +605,7 @@ body{
 body.light-theme{--bg:#fff;--white:#1d1d1f;background:#fff!important;color:#1d1d1f!important}
 body.no-glass .category-button,body.no-glass .bottom-dock,body.no-glass .sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 @media(prefers-reduced-motion:reduce){.game-card,.games-track{animation:none!important}}
+
+/* The refreshed product uses one consistent light appearance. */
+.theme-choice[data-theme="dark"]{display:none!important}
+.theme-choice[data-theme="light"]{display:inline-flex!important;align-items:center;justify-content:center}
