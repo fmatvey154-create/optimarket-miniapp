@@ -632,3 +632,89 @@ body.no-glass .category-button,body.no-glass .bottom-dock,body.no-glass .sheet{b
 }
 .splash-opti{color:#fff!important}
 .splash-market{color:#BDFF03!important}
+
+
+/* Platform split: Android keeps the original dark/glass identity */
+body.platform-android,html.platform-android{
+  color-scheme:dark!important;--bg:#050706!important;--white:#f7faf7!important;
+  --green:#9cf36a!important;--muted:#a3afa5!important;
+  background:#050706!important;color:#f7faf7!important
+}
+body.platform-android{background:radial-gradient(ellipse at 50% 22%,rgba(54,111,55,.12),transparent 42%),#050706!important}
+body.platform-android .ambient{display:block!important}
+body.platform-android .topbar{border-bottom-color:rgba(255,255,255,.12)!important}
+body.platform-android .brand{background:#080808!important}
+body.platform-android .brand-opti{color:#fff!important}
+body.platform-android .brand-market{color:#9cf36a!important;text-shadow:0 0 7px rgba(156,243,106,.9),0 0 18px rgba(116,240,83,.58)!important}
+body.platform-android .profile-button{
+  color:#eaf1eb!important;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025))!important;
+  border-color:rgba(255,255,255,.14)!important
+}
+body.platform-android .game-card{
+  border-color:rgba(255,255,255,.19)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.13)!important
+}
+body.platform-android .game-accent{background:#9cf36a!important;box-shadow:0 0 13px #9cf36a!important}
+body.platform-android .category-button{
+  color:#f7faf7!important;background:linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;
+  border-color:rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 28px rgba(0,0,0,.2)!important
+}
+body.platform-android .category-button:active{
+  border-color:rgba(156,243,106,.55)!important;background:linear-gradient(112deg,rgba(156,243,106,.15),rgba(255,255,255,.045))!important
+}
+body.platform-android .button-icon{
+  color:#9cf36a!important;background:rgba(156,243,106,.09)!important;
+  border-color:rgba(156,243,106,.24)!important;text-shadow:0 0 12px rgba(156,243,106,.45)!important
+}
+body.platform-android .button-arrow{color:#9cf36a!important;text-shadow:0 0 12px rgba(156,243,106,.4)!important}
+body.platform-android .bottom-dock{
+  background:rgba(13,18,14,.78)!important;border-color:rgba(255,255,255,.17)!important;
+  box-shadow:0 12px 45px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13),0 0 25px rgba(117,235,91,.055)!important
+}
+body.platform-android .bottom-dock:before,body.platform-android .bottom-dock:after{display:block!important}
+body.platform-android .bottom-dock .dock-button{color:#f3fff0!important}
+body.platform-android .bottom-dock .dock-button.is-active{color:#9cf36a!important}
+body.platform-android .bottom-dock .dock-create{background:transparent!important;color:#9cf36a!important;box-shadow:none!important}
+body.platform-android .bottom-dock .dock-create .dock-plus{color:#9cf36a!important;text-shadow:0 0 7px rgba(156,243,106,.95),0 0 17px rgba(156,243,106,.65)!important}
+body.platform-android .modal-backdrop{background:rgba(0,0,0,.58)!important}
+body.platform-android .sheet{
+  color:#f7faf7!important;background:linear-gradient(150deg,rgba(28,37,29,.97),rgba(8,12,9,.97))!important;
+  border-color:rgba(255,255,255,.16)!important
+}
+body.platform-android .sheet h2{color:#f7faf7!important}
+body.platform-android .sheet-kicker{color:#9cf36a!important}
+body.platform-android .sheet-description{color:#a9b5aa!important}
+body.platform-android .sheet-close{color:#eaf1eb!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important}
+body.platform-android .provider-button,body.platform-android .secondary-action,body.platform-android .create-options button{
+  color:#f5f8f5!important;background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.14)!important
+}
+body.platform-android .provider-button:active{background:rgba(156,243,106,.1)!important;border-color:rgba(156,243,106,.4)!important}
+body.platform-android .email-form label{color:#c3cec4!important}
+body.platform-android .email-form input,body.platform-android .email-form select,body.platform-android .email-form textarea{
+  color:#fff!important;background:rgba(0,0,0,.2)!important;border-color:rgba(255,255,255,.15)!important
+}
+body.platform-android .primary-action{background:linear-gradient(110deg,#a8f77a,#75df61)!important;color:#071007!important}
+body.platform-android .setting-row{border-color:rgba(255,255,255,.09)!important}
+body.platform-android .setting-row strong{color:#f3f7f3!important}
+body.platform-android .setting-row small{color:#93a095!important}
+body.platform-android .theme-switch{background:rgba(0,0,0,.2)!important;border-color:rgba(255,255,255,.12)!important}
+body.platform-android .theme-choice{color:#9eaaa0!important}
+body.platform-android .theme-choice.active{background:rgba(156,243,106,.17)!important;color:#9cf36a!important}
+body.platform-android .toast{
+  color:#f1f8f0!important;background:rgba(17,24,18,.88)!important;border-color:rgba(156,243,106,.28)!important
+}
+body.platform-android .listings-section,body.platform-android .game-category-page,body.platform-android .profile-page,body.platform-android .admin-page{
+  background:#050706!important;color:#f7faf7!important
+}
+body.platform-android .listings-heading h2,body.platform-android .game-category-content h1,body.platform-android .profile-page-content h2,body.platform-android .admin-page h1{color:#f7faf7!important}
+body.platform-android .catalog-tools input,body.platform-android .catalog-tools select{
+  color:#f7faf7!important;background:#101611!important;border-color:rgba(255,255,255,.13)!important
+}
+body.platform-android .listings-empty,body.platform-android .game-category-description{color:#a3afa5!important}
+body.platform-android .admin-notice{background:#101611!important;border-color:rgba(255,255,255,.12)!important;color:#a3afa5!important}
+body.platform-android .admin-tab{color:#a3afa5!important}
+body.platform-android .admin-tab.active{color:#9cf36a!important;border-color:#9cf36a!important}
+body.platform-android.light-theme{background:#050706!important;color:#f7faf7!important}
+body.platform-android .theme-choice[data-theme="dark"]{display:inline-flex!important}
+body.platform-android .theme-choice[data-theme="light"]{display:none!important}
+body.platform-android .splash-caption{background:#080808!important}
