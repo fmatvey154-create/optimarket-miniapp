@@ -781,8 +781,7 @@ body.platform-ios .splash-market{color:#BDFF03!important}
 
 
 /* The O is individually widened to echo the custom stretched O in the reference */
-body.platform-ios .brand-o,
-body.platform-ios .splash-o{
+body.platform-ios .brand-o{
   display:inline-block!important;
   transform:scaleX(1.78)!important;
   transform-origin:center center!important;
