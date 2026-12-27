@@ -464,11 +464,11 @@ loadListings();
   function finishOptiSplash(){
     if(finished)return;
     finished=true;
-    const remaining=Math.max(0,650-(Date.now()-started));
+    const remaining=Math.max(0,5000-(Date.now()-started));
     setTimeout(()=>{splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),460);},remaining);
   }
   window.addEventListener("load",finishOptiSplash,{once:true});
-  setTimeout(finishOptiSplash,3200);
+  setTimeout(finishOptiSplash,15000);
 })();
 
 
