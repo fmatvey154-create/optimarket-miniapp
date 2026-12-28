@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Days+One&family=Manrope:wght@600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=191-splash-fast-o-fix">
+  <link rel="stylesheet" href="styles.css?v=192-opti-custom-picker">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -133,9 +133,9 @@
       <p class="sheet-description">Выбери, что хочешь выставить на продажу.</p>
       <form id="listingForm" class="email-form listing-form">
         <label for="listingGameSelect">Игра или приложение</label>
-        <select id="listingGameSelect" required><option value="">Выбери игру</option><option value="roblox">Roblox</option><option value="fortnite">Fortnite</option><option value="brawl">Brawl Stars</option><option value="genshin">Genshin Impact</option><option value="minecraft">Minecraft</option><option value="standoff">Standoff 2</option><option value="cs2">Counter-Strike 2</option><option value="pubg">PUBG Mobile</option><option value="dota">Dota 2</option><option value="freefire">Free Fire</option><option value="valorant">VALORANT</option><option value="telegram">Telegram</option><option value="gta6">GTA VI</option></select>
+        <button class="opti-select-trigger" id="listingGameTrigger" type="button" data-picker="listingGameSelect" aria-haspopup="dialog" aria-expanded="false"><span class="opti-select-value is-placeholder">Выбери игру</span><span class="opti-select-chevron">⌄</span></button><select id="listingGameSelect" class="opti-native-select" tabindex="-1" aria-hidden="true"><option value="">Выбери игру</option><option value="roblox">Roblox</option><option value="fortnite">Fortnite</option><option value="brawl">Brawl Stars</option><option value="genshin">Genshin Impact</option><option value="minecraft">Minecraft</option><option value="standoff">Standoff 2</option><option value="cs2">Counter-Strike 2</option><option value="pubg">PUBG Mobile</option><option value="dota">Dota 2</option><option value="freefire">Free Fire</option><option value="valorant">VALORANT</option><option value="telegram">Telegram</option><option value="gta6">GTA VI</option></select>
         <label for="listingCategory">Категория</label>
-        <select id="listingCategory" required disabled><option value="">Сначала выбери игру</option></select>
+        <button class="opti-select-trigger is-disabled" id="listingCategoryTrigger" type="button" data-picker="listingCategory" aria-haspopup="dialog" aria-expanded="false" disabled><span class="opti-select-value is-placeholder">Сначала выбери игру</span><span class="opti-select-chevron">⌄</span></button><select id="listingCategory" class="opti-native-select" tabindex="-1" aria-hidden="true" disabled><option value="">Сначала выбери игру</option></select>
         <label for="listingTitle">Название объявления</label>
         <input id="listingTitle" maxlength="80" minlength="3" placeholder="Например, Game Pass" required>
         <label for="listingDescription">Описание</label>
@@ -185,7 +185,16 @@
       <div class="admin-footer">OPTIMARKET · ADMIN CONSOLE</div>
     </div>
   </section>
+  <div class="opti-picker-backdrop" id="optiPicker" hidden>
+    <section class="opti-picker" role="dialog" aria-modal="true" aria-labelledby="optiPickerTitle">
+      <div class="opti-picker-handle"></div>
+      <div class="opti-picker-head"><div><span class="opti-picker-kicker">OPTIMARKET SELECT</span><h3 id="optiPickerTitle">Выбери игру</h3></div><button class="opti-picker-close" id="optiPickerClose" type="button" aria-label="Закрыть">×</button></div>
+      <label class="opti-picker-search"><span aria-hidden="true">⌕</span><input id="optiPickerSearch" type="search" placeholder="Поиск..." autocomplete="off"></label>
+      <div class="opti-picker-list" id="optiPickerList" role="listbox"></div>
+      <div class="opti-picker-footer"><span class="opti-picker-dot"></span>ТВОЙ ВЫБОР · OPTIMARKET</div>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=192-winter-ios-banners"></script>
+  <script src="app.js?v=193-opti-custom-picker"></script>
 </body>
 </html>
