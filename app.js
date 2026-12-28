@@ -312,6 +312,71 @@ const categories={"chatgpt":[["account","Аккаунты и доступ"],["su
 function syncGameField(){const needsGame=listingGameSelect?.value==='minecraft' && ['server_items','server_resources','server_armor','server_tools','server_pets'].includes(listingCategory?.value);if(listingGameField)listingGameField.hidden=!needsGame;const gameInput=document.querySelector('#listingGame');if(gameInput){gameInput.required=needsGame;if(!needsGame)gameInput.value='';}}
 function populateListingCategories(){const items=categories[listingGameSelect?.value||'']||[];listingCategory.innerHTML=items.length?'<option value="">Выбери категорию</option>'+items.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join(''):'<option value="">Сначала выбери игру</option>';listingCategory.disabled=!items.length;syncGameField();}
 listingGameSelect?.addEventListener('change',populateListingCategories);listingCategory?.addEventListener('change',syncGameField);populateListingCategories();
+const pickerRoot=document.querySelector("#optiPicker");
+const pickerTitle=document.querySelector("#optiPickerTitle");
+const pickerSearch=document.querySelector("#optiPickerSearch");
+const pickerList=document.querySelector("#optiPickerList");
+const pickerClose=document.querySelector("#optiPickerClose");
+let activePicker=null;
+const pickerLabels={listingGameSelect:"Выбери игру",listingCategory:"Выбери категорию"};
+function refreshPickerTrigger(select){
+  const trigger=document.querySelector('[data-picker="'+select.id+'"]');
+  if(!trigger)return;
+  const option=select.options[select.selectedIndex];
+  const value=trigger.querySelector(".opti-select-value");
+  value.textContent=option?.value?option.textContent:(select.id==="listingGameSelect"?"Выбери игру":(select.disabled?"Сначала выбери игру":"Выбери категорию"));
+  value.classList.toggle("is-placeholder",!option?.value);
+  trigger.disabled=select.disabled;
+  trigger.classList.toggle("is-disabled",select.disabled);
+}
+function renderPickerOptions(){
+  if(!activePicker)return;
+  const query=pickerSearch.value.trim().toLocaleLowerCase("ru");
+  const options=[...activePicker.options].filter(option=>option.value&&option.textContent.toLocaleLowerCase("ru").includes(query));
+  pickerList.innerHTML=options.length?options.map(option=>{
+    const selected=option.value===activePicker.value;
+    const mark=activePicker.id==="listingGameSelect"?option.textContent.trim().slice(0,1).toUpperCase():"";
+    return '<button class="opti-picker-option'+(selected?' is-selected':'')+'" type="button" role="option" aria-selected="'+selected+'" data-value="'+escapeText(option.value)+'"><span class="opti-picker-mark">'+escapeText(mark||"✦")+'</span><span class="opti-picker-option-name">'+escapeText(option.textContent)+'</span><span class="opti-picker-check">'+(selected?"✓":"")+'</span></button>';
+  }).join(""):'<div class="opti-picker-empty">Ничего не найдено</div>';
+}
+function openPicker(selectId){
+  const select=document.getElementById(selectId);
+  if(!select||select.disabled)return;
+  activePicker=select;
+  pickerTitle.textContent=pickerLabels[selectId]||"Выбери вариант";
+  pickerSearch.value="";
+  pickerSearch.placeholder=selectId==="listingGameSelect"?"Найти игру...":"Найти категорию...";
+  renderPickerOptions();
+  pickerRoot.hidden=false;
+  document.body.classList.add("opti-picker-open");
+  document.querySelector('[data-picker="'+selectId+'"]')?.setAttribute("aria-expanded","true");
+  requestAnimationFrame(()=>pickerSearch.focus({preventScroll:true}));
+}
+function closePicker(){
+  if(activePicker)document.querySelector('[data-picker="'+activePicker.id+'"]')?.setAttribute("aria-expanded","false");
+  pickerRoot.hidden=true;
+  document.body.classList.remove("opti-picker-open");
+  activePicker=null;
+}
+document.querySelectorAll("[data-picker]").forEach(button=>button.addEventListener("click",()=>openPicker(button.dataset.picker)));
+pickerClose?.addEventListener("click",closePicker);
+pickerRoot?.addEventListener("click",event=>{if(event.target===pickerRoot)closePicker();});
+pickerSearch?.addEventListener("input",renderPickerOptions);
+pickerList?.addEventListener("click",event=>{
+  const option=event.target.closest("[data-value]");
+  if(!option||!activePicker)return;
+  activePicker.value=option.dataset.value;
+  activePicker.dispatchEvent(new Event("change",{bubbles:true}));
+  refreshPickerTrigger(activePicker);
+  if(activePicker===listingGameSelect)refreshPickerTrigger(listingCategory);
+  closePicker();
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!pickerRoot.hidden)closePicker();});
+listingGameSelect?.addEventListener("change",()=>refreshPickerTrigger(listingGameSelect));
+listingCategory?.addEventListener("change",()=>refreshPickerTrigger(listingCategory));
+refreshPickerTrigger(listingGameSelect);
+refreshPickerTrigger(listingCategory);
+
 function escapeText(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 async function loadListings(category="",game=""){
   if(!listingsGrid)return;
@@ -354,6 +419,8 @@ document.querySelector("#listingSort")?.addEventListener("change",applyCatalogTo
 document.querySelector("#refreshListings")?.addEventListener("click",()=>loadListings());
 listingForm?.addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!listingGameSelect.value){notify("Сначала выбери игру");openPicker("listingGameSelect");return;}
+  if(!listingCategory.value){notify("Выбери категорию объявления");openPicker("listingCategory");return;}
   if(!tg?.initData){notify("Открой приложение через Telegram-бота для публикации");return;}
   const submit=listingForm.querySelector('button[type="submit"]');
   submit.disabled=true;submit.textContent="Публикуем…";
