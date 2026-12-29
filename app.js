@@ -46,7 +46,7 @@ function setSection(tab){
  document.querySelectorAll(".bottom-tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  const old=document.querySelector(".section-view");if(old)old.remove();
  const section=document.createElement("section");section.className="section-view";section.id="sectionView";
- if(tab==="chats"){view="chats";emptyState.hidden=false;return;}
+ if(tab==="chats"){view="chats";return;}
  if(tab==="contacts"){
   section.innerHTML='<div class="section-title">Контакты</div>'+chats.filter(c=>c.type==="private"&&!archivedIds.has(c.id)).map(c=>'<button class="section-person" data-contact="'+c.id+'">'+avatarMarkup(c)+'<span class="person-details"><strong>'+escapeHtml(c.name)+'</strong><small>'+escapeHtml(c.username)+'</small></span></button>').join("")+'<div class="section-empty">Контакты из демо-списка MADON</div>';
   section.addEventListener("click",e=>{const b=e.target.closest("[data-contact]");if(b){section.remove();openChat(b.dataset.contact);}});
@@ -84,4 +84,5 @@ $("#chatInfoButton").addEventListener("click",()=>{const chat=chats.find(c=>c.id
 $("#attachButton").addEventListener("click",()=>$("#fileInput").click());
 $("#fileInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;const input=$("#messageInput");input.value=(input.value?input.value+" ":"")+"📎 "+file.name;input.focus();showToast("Файл добавлен к тексту сообщения (локальное демо)");e.target.value="";});
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#searchInput").focus();}if(e.key==="Escape"&&messenger.classList.contains("chat-open")&&innerWidth<=760&&!document.querySelector("dialog[open]"))backToList();});
+emptyState.hidden=true;
 renderChats();
