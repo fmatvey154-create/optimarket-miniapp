@@ -18,6 +18,7 @@ const chats = [
 let activeChatId = null;
 let activeFilter = "all";
 let searchQuery = "";
+let editMode = false;
 
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2100);}
@@ -25,7 +26,7 @@ function avatarMarkup(chat){return `<span class="avatar ${chat.type==="group"||c
 function renderChats(){
   const filtered=chats.filter(chat=>{
     const matchesText=(chat.name+" "+chat.username+" "+chat.preview).toLowerCase().includes(searchQuery);
-    const matchesFilter=activeFilter==="all"||(activeFilter==="unread"&&chat.unread>0)||(activeFilter==="groups"&&(chat.type==="group"||chat.type==="channel"));
+    const matchesFilter=!chat.archived;
     return matchesText&&matchesFilter;
   });
   chatList.innerHTML=filtered.length?filtered.map(chat=>`
@@ -57,7 +58,7 @@ function openChat(id){
 function updatePreview(chat,text){
   chat.preview=text;chat.time="Сейчас";const index=chats.indexOf(chat);if(index>0){chats.splice(index,1);chats.unshift(chat);}
 }
-chatList.addEventListener("click",event=>{const button=event.target.closest("[data-chat-id]");if(button)openChat(button.dataset.chatId);});
+chatList.addEventListener("click",event=>{const button=event.target.closest("[data-chat-id]");if(!button)return;if(editMode){button.classList.toggle("selected");return;}openChat(button.dataset.chatId);});
 $("#searchInput").addEventListener("input",event=>{searchQuery=event.target.value.trim().toLowerCase();renderChats();});
 document.querySelectorAll(".filter-chip").forEach(button=>button.addEventListener("click",()=>{
   activeFilter=button.dataset.filter;document.querySelectorAll(".filter-chip").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));});renderChats();
@@ -76,6 +77,9 @@ function renderSuggestions(query){
 }
 $("#newChatSuggestions").addEventListener("click",event=>{const button=event.target.closest("[data-suggestion]");if(!button)return;$("#newChatModal").close();openChat(button.dataset.suggestion);});
 $("#profileButton").addEventListener("click",()=>$("#profileModal").showModal());
+$("#editChatsButton").addEventListener("click",()=>{editMode=!editMode;$("#editChatsButton").textContent=editMode?"Готово":"Изменить";chatList.classList.toggle("editing",editMode);chatList.querySelectorAll(".chat-item").forEach(item=>item.classList.remove("selected"));});
+$("#archiveButton").addEventListener("click",()=>showToast("В архиве пока нет чатов"));
+document.querySelectorAll(".bottom-tab").forEach(button=>button.addEventListener("click",()=>{const tab=button.dataset.tab;document.querySelectorAll(".bottom-tab").forEach(item=>item.classList.toggle("active",item===button));if(tab==="chats"){messenger.classList.remove("chat-open");return;}if(tab==="settings"){$("#profileModal").showModal();return;}showToast(tab==="calls"?"Звонки подключим следующим этапом":"Контакты появятся здесь");}));
 $("#menuButton").addEventListener("click",()=>showToast("Дополнительные разделы появятся позже"));
 $("#attachButton").addEventListener("click",()=>$("#fileInput").click());
 $("#fileInput").addEventListener("change",event=>{if(event.target.files?.length)showToast("Прикрепление файлов подключим следующим этапом");event.target.value="";});
