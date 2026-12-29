@@ -17,8 +17,8 @@
       <header class="sidebar-header">
         <h1 class="sidebar-title">Чаты</h1>
         <div class="header-actions">
-          <button class="icon-button" id="newChatButton" aria-label="Новое сообщение" title="Новое сообщение"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="icon-button" id="menuButton" aria-label="Меню" title="Меню"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          <button class="edit-chats-button" id="editChatsButton" type="button">Изменить</button>
+          <button class="icon-button compose-button" id="newChatButton" aria-label="Новое сообщение" title="Новое сообщение"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
       </header>
 
@@ -28,20 +28,17 @@
         <kbd>⌘ K</kbd>
       </div>
 
-      <div class="filter-row" role="tablist" aria-label="Фильтр чатов">
-        <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">Все</button>
-        <button class="filter-chip" data-filter="unread" role="tab" aria-selected="false">Непрочитанные</button>
-        <button class="filter-chip" data-filter="groups" role="tab" aria-selected="false">Группы</button>
-      </div>
-
+      <button class="archive-row" id="archiveButton" type="button">
+        <span class="archive-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6"/></svg></span>
+        <span>Архив</span><span class="archive-count" id="archiveCount"></span>
+      </button>
       <div class="chat-list" id="chatList" aria-label="Список чатов"></div>
-      <footer class="sidebar-footer">
-        <button class="profile-card" id="profileButton">
-          <span class="avatar avatar-self">R</span>
-          <span class="profile-copy"><strong>Randy</strong><small>Мой профиль</small></span>
-          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-      </footer>
+      <nav class="bottom-tabs" aria-label="Основная навигация">
+        <button class="bottom-tab" data-tab="contacts" type="button"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3 2.4-4.5 5.5-4.5s5 1.5 5.5 4.5M17 7.5a3 3 0 0 1 0 5.8M17 15c2.1.3 3.3 1.6 3.7 4"/></svg><span>Контакты</span></button>
+        <button class="bottom-tab" data-tab="calls" type="button"><svg viewBox="0 0 24 24"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C10 19 5 14 5 5c0-1.1.9-2 2-2Z"/></svg><span>Звонки</span></button>
+        <button class="bottom-tab active" data-tab="chats" type="button"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 14z"/></svg><span>Чаты</span></button>
+        <button class="bottom-tab" data-tab="settings" id="profileButton" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.5 3-5.2 7-5.2s6.3 1.7 7 5.2"/></svg><span>Настройки</span></button>
+      </nav>
     </aside>
 
     <section class="conversation" id="conversation" aria-label="Переписка">
