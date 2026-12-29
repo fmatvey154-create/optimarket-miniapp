@@ -370,3 +370,6 @@ body{
     background:rgba(255,255,255,.96);
   }
 }
+
+/* Keep the initial welcome state hidden; author display rules must not override [hidden]. */
+.empty-state[hidden]{display:none!important;}
