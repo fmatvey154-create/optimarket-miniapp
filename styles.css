@@ -148,3 +148,104 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .chat-list.editing .chat-item:before{content:"";position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);border:1.5px solid #cbd5c5;border-radius:50%;background:#fff}
 .chat-list.editing .chat-item.selected:before{content:"✓";display:grid;place-items:center;border-color:#86d650;background:#86d650;color:#fff;font-size:12px;font-weight:800}
 .chat-list.editing .chat-item:after{left:76px}
+
+
+/* MADON — Telegram-inspired iOS interface */
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--panel-soft:#f4f4f5;--text:#111827;--muted:#8e8e93;--line:#e7e7eb;--green:#3390ec;--green-deep:#2481d8;--green-pale:#eaf4fd;--shadow:none}
+html,body{background:#fff;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif}
+button:focus-visible,input:focus-visible{outline:2px solid rgba(51,144,236,.35);outline-offset:2px}
+.messenger{max-width:none;grid-template-columns: minmax(320px,390px) minmax(0,1fr);gap:0;padding:0;background:#fff}
+.sidebar,.conversation{border:0;border-radius:0;box-shadow:none}
+.sidebar{border-right:1px solid #e6e6e9}
+.sidebar-header{height:58px;padding:0 16px;border:0}
+.sidebar-title{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.edit-chats-button{color:#3390ec;font-size:16px;font-weight:400}
+.compose-button{background:transparent;color:#3390ec}
+.icon-button{color:#3390ec;border-radius:50%}
+.icon-button:hover{background:#f1f7fc;color:#2481d8}
+.search-wrap{height:36px;margin:4px 12px 10px;padding:0 10px;background:#f1f1f3;border:0;border-radius:10px;color:#8e8e93}
+.search-wrap:focus-within{background:#f1f1f3;border:0}
+.search-wrap input{font-size:16px}
+.archive-row{height:58px;padding:0 15px;font-size:16px;font-weight:500;border-bottom:1px solid #ededf0}
+.archive-icon{width:42px;height:42px;background:#eaf4fd;color:#3390ec}
+.chat-list{padding:0}
+.chat-item{min-height:74px;padding:10px 13px;gap:12px;border-radius:0}
+.chat-item:after{left:76px;right:0;background:#ededf0}
+.chat-item:hover,.chat-item.active{background:#f4f8fc;box-shadow:none}
+.chat-item.active{box-shadow:inset 3px 0 #3390ec}
+.chat-item .avatar{width:50px;height:50px;border-radius:50%;font-size:18px}
+.chat-copy{gap:4px}
+.chat-name{font-size:16px;font-weight:600;color:#111}
+.chat-time{font-size:12px;color:#8e8e93}
+.chat-preview{font-size:14px;color:#8e8e93}
+.unread-count{background:#3390ec;color:#fff;min-width:20px;height:20px;font-size:12px}
+.online-dot{background:#34c759;box-shadow:none}
+.bottom-tabs{height:62px;padding:4px 8px calc(4px + env(safe-area-inset-bottom));border-top:1px solid #e7e7eb;background:#fff}
+.bottom-tab{color:#8e8e93;font-size:10px;font-weight:500}
+.bottom-tab svg{width:22px;height:22px}
+.bottom-tab.active{color:#3390ec}
+.conversation{background:#fff}
+.empty-state{background:#fff}
+.empty-mark{width:66px;height:66px;border-radius:18px;background:#f0f7ff;border:0;color:#3390ec;box-shadow:none}
+.empty-state h1{font-size:20px;font-weight:650}
+.empty-state p{font-size:14px;color:#8e8e93}
+.secure-note{color:#8e8e93}
+.conversation-header{height:58px;padding:0 16px;background:#fff;border-bottom:1px solid #e7e7eb}
+.conversation-person .avatar{width:40px;height:40px}
+.person-copy strong{font-size:16px}
+.person-copy small{font-size:12px;color:#3390ec}
+.messages-area{background-color:#dceaf4;background-image:radial-gradient(rgba(255,255,255,.55) .8px,transparent .8px),linear-gradient(135deg,#e4eff7,#d8e8f2);background-size:18px 18px,auto}
+.day-divider{border:0;border-radius:12px;background:rgba(80,100,115,.45);color:#fff;font-size:12px;box-shadow:none}
+.message-bubble{border:0;border-radius:16px 16px 16px 4px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.06);font-size:15px;padding:8px 11px 6px}
+.message-row.outgoing .message-bubble{border:0;border-radius:16px 16px 4px 16px;background:#e1ffc7}
+.message-meta{font-size:11px;color:#8e9b91}
+.message-check{color:#3390ec}
+.composer{width:calc(100% - 24px);min-height:48px;margin:0 auto 10px;padding:4px 6px;border:0;border-radius:22px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16)}
+.composer input{font-size:16px}
+.send-button{width:38px;height:38px;border-radius:50%;background:#3390ec;color:#fff;box-shadow:none}
+.send-button:hover{background:#2481d8}
+.attach-button{color:#3390ec}
+.toast{border:0;border-radius:18px;background:rgba(35,35,35,.88);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.modal{border:0;border-radius:16px;box-shadow:0 12px 45px rgba(0,0,0,.2)}
+.modal::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+.modal-card{padding:24px}
+.eyebrow{color:#3390ec}
+.modal-card>input{border:0;background:#f1f1f3;border-radius:10px;font-size:16px}
+.modal-card>input:focus{border:0;background:#f1f1f3}
+.modal-cancel{background:#eaf4fd;color:#2481d8}
+.prototype-note{background:#f3f5f7}
+.archive-row .archive-count{color:#8e8e93}
+.no-results{font-size:14px}
+.section-view{height:100%;overflow:auto;background:#fff}
+.section-title{height:58px;display:flex;align-items:center;padding:0 18px;border-bottom:1px solid #e7e7eb;font-size:21px;font-weight:700}
+.section-empty{padding:60px 24px;text-align:center;color:#8e8e93;font-size:14px}
+.section-person,.call-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border:0;border-bottom:1px solid #ededf0;background:#fff;text-align:left;color:#111}
+.section-person .person-details,.call-details{display:flex;flex-direction:column;gap:4px;flex:1}
+.section-person strong,.call-details strong{font-size:16px;font-weight:550}
+.section-person small,.call-details small{font-size:13px;color:#8e8e93}
+.call-action{color:#3390ec;font-size:14px}
+.selection-toolbar{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #e7e7eb;background:#f8f8f9}
+.selection-toolbar button{flex:1;border:0;border-radius:9px;padding:9px;background:#eaf4fd;color:#2481d8;font-size:13px}
+.selection-toolbar button.danger{background:#fff0f0;color:#e34b4b}
+.chat-item.selected{background:#eaf4fd}
+.chat-list.editing .chat-item:before{border-color:#b8bec5}
+.chat-list.editing .chat-item.selected:before{background:#3390ec;border-color:#3390ec}
+@media(max-width:760px){
+ .messenger{display:block;min-height:0;height:100dvh;padding:0}
+ .sidebar,.conversation{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+ .sidebar{z-index:2}
+ .conversation{z-index:1}
+ .messenger.chat-open .sidebar{display:none}
+ .messenger.chat-open .conversation{z-index:3}
+ .sidebar-header{height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0}
+ .search-wrap{margin:8px 12px 8px}
+ .archive-row{height:56px}
+ .chat-item{min-height:72px;padding:9px 13px}
+ .bottom-tabs{height:calc(57px + env(safe-area-inset-bottom));padding:3px 5px calc(3px + env(safe-area-inset-bottom))}
+ .conversation-header{height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0}
+ .messages-area{padding:16px 10px}
+ .message-bubble{max-width:84%;font-size:15px}
+ .composer{width:calc(100% - 16px);margin-bottom:calc(7px + env(safe-area-inset-bottom))}
+ .back-button{display:grid}
+ .empty-state h1{font-size:19px}
+}
