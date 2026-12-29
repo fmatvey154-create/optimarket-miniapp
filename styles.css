@@ -100,3 +100,46 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 @media(max-width:760px){.messenger{display:block;min-height:0;height:100dvh;padding:0;max-width:none}.sidebar,.conversation{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}.sidebar{z-index:2}.conversation{z-index:1}.messenger.chat-open .sidebar{display:none}.messenger.chat-open .conversation{z-index:3}.sidebar-header{height:66px;padding:0 17px}.sidebar-title{font-size:21px}.search-wrap{margin:13px 15px 10px}.filter-row{padding-left:15px}.chat-list{padding-left:7px;padding-right:7px}.sidebar-footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.conversation-header{height:66px;padding:0 12px;gap:7px}.back-button{display:grid}.conversation-actions{gap:0}.messages-area{padding:19px 13px}.message-bubble{max-width:84%;font-size:12px}.composer{width:calc(100% - 22px);margin-bottom:calc(9px + env(safe-area-inset-bottom));min-height:54px}.empty-state h1{font-size:19px}.empty-state p{font-size:12px}}
 @media(min-width:761px){.back-button{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact Telegram-inspired navigation, using MADON's own palette */
+.sidebar-header{height:64px;padding:0 18px}
+.sidebar-title{font-size:22px;font-weight:750;letter-spacing:-.7px}
+.edit-chats-button{border:0;background:transparent;color:#76c747;font-size:14px;font-weight:600;padding:8px 5px}
+.edit-chats-button:active{opacity:.65}
+.compose-button{width:36px;height:36px;border-radius:50%;background:#eff9e9;color:#65b93c}
+.search-wrap{height:38px;margin:12px 14px 10px;border-radius:11px;background:#f1f3f0}
+.search-wrap kbd{display:none}
+.archive-row{height:54px;flex:none;width:100%;display:flex;align-items:center;gap:12px;padding:0 17px;border:0;background:#fff;color:var(--text);font-size:14px;font-weight:600;text-align:left}
+.archive-row:hover{background:#f8faf6}
+.archive-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f0f7eb;color:#79bd50}
+.archive-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.archive-count{margin-left:auto;color:#98a196;font-size:12px;font-weight:500}
+.chat-list{padding:0 0 4px}
+.chat-item{position:relative;min-height:72px;padding:10px 15px;border-radius:0;gap:12px}
+.chat-item:after{content:"";position:absolute;left:74px;right:0;bottom:0;height:1px;background:#edf0eb}
+.chat-item:hover,.chat-item.active{background:#f7fbf4}
+.chat-item.active{box-shadow:inset 3px 0 #91dc5d}
+.chat-item .avatar{width:50px;height:50px;border-radius:50%;font-size:17px}
+.chat-item .avatar.group{border-radius:50%}
+.chat-copy{gap:5px}
+.chat-name{font-size:14px;font-weight:650}
+.chat-time{font-size:11px}
+.chat-preview{font-size:12px;color:#8b958a}
+.unread-count{min-width:19px;height:19px;border-radius:11px;background:#8ddc58;color:#25471b;font-size:11px}
+.bottom-tabs{height:62px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px 5px calc(5px + env(safe-area-inset-bottom));border-top:1px solid #edf0eb;background:rgba(255,255,255,.97)}
+.bottom-tab{height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:#929b90;font-size:10px;font-weight:550}
+.bottom-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bottom-tab.active{color:#65b83b}
+.bottom-tab.active svg{stroke-width:2}
+.sidebar-footer{display:none}
+.no-results{padding:28px 16px;text-align:center;color:#98a196;font-size:13px}
+@media(max-width:760px){
+ .sidebar-header{height:calc(58px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0}
+ .sidebar-title{font-size:22px}
+ .search-wrap{margin:10px 14px 8px}
+ .archive-row{height:52px;padding:0 15px}
+ .chat-item{min-height:70px;padding:9px 14px}
+ .chat-item:after{left:76px}
+ .bottom-tabs{height:calc(58px + env(safe-area-inset-bottom));padding:4px 5px calc(4px + env(safe-area-inset-bottom))}
+ .bottom-tab{height:48px;font-size:10px}
+}
