@@ -16,7 +16,6 @@ const chats = [
   {id:"ideas",name:"Идеи и заметки",username:"Личный чат",avatar:"✎",color:"#e5f4f0",ink:"#549d89",preview:"Не забыть: экран настроек",time:"Сб",unread:0,type:"private",messages:[{text:"Не забыть: экран настроек",time:"11:06",out:true}]}
 ];
 let activeChatId = null;
-let activeFilter = "all";
 let searchQuery = "";
 let editMode = false;
 
@@ -60,9 +59,6 @@ function updatePreview(chat,text){
 }
 chatList.addEventListener("click",event=>{const button=event.target.closest("[data-chat-id]");if(!button)return;if(editMode){button.classList.toggle("selected");return;}openChat(button.dataset.chatId);});
 $("#searchInput").addEventListener("input",event=>{searchQuery=event.target.value.trim().toLowerCase();renderChats();});
-document.querySelectorAll(".filter-chip").forEach(button=>button.addEventListener("click",()=>{
-  activeFilter=button.dataset.filter;document.querySelectorAll(".filter-chip").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));});renderChats();
-}));
 $("#backButton").addEventListener("click",()=>messenger.classList.remove("chat-open"));
 $("#composer").addEventListener("submit",event=>{
   event.preventDefault();const input=$("#messageInput");const text=input.value.trim();if(!text||!activeChatId)return;
