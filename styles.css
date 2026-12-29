@@ -249,3 +249,124 @@ button:focus-visible,input:focus-visible{outline:2px solid rgba(51,144,236,.35);
  .back-button{display:grid}
  .empty-state h1{font-size:19px}
 }
+
+
+/* MADON Liquid Glass */
+:root{
+  --glass-bg:rgba(255,255,255,.62);
+  --glass-border:rgba(255,255,255,.78);
+  --glass-shadow:0 12px 34px rgba(39,58,31,.10),inset 0 1px 0 rgba(255,255,255,.9);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(190,242,164,.48),transparent 34%),
+    radial-gradient(ellipse at 88% 92%,rgba(207,229,255,.45),transparent 38%),
+    linear-gradient(135deg,#f3f8ef,#eef3ed 52%,#f4f7f5);
+}
+.sidebar,.conversation{
+  background:rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 18px 55px rgba(38,57,32,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(28px) saturate(175%);
+  -webkit-backdrop-filter:blur(28px) saturate(175%);
+}
+.sidebar-header,.conversation-header{
+  background:rgba(255,255,255,.48);
+  border-bottom:1px solid rgba(255,255,255,.72);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+}
+.search-wrap{
+  background:rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 4px 16px rgba(40,60,35,.035);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+}
+.chat-item.active,.chat-item:hover{
+  background:rgba(181,235,151,.25);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.archive-row,.profile-card{
+  background:rgba(255,255,255,.38);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+}
+.messages-area{
+  background-color:rgba(242,248,239,.48);
+  background-image:
+    radial-gradient(rgba(138,180,118,.13) .7px,transparent .7px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.65),transparent 65%);
+}
+.day-divider,.message-bubble{
+  background:rgba(255,255,255,.68);
+  border-color:rgba(255,255,255,.88);
+  box-shadow:0 5px 18px rgba(35,52,30,.055),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(18px) saturate(170%);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);
+}
+.message-row.outgoing .message-bubble{
+  background:rgba(220,247,205,.72);
+  border-color:rgba(255,255,255,.9);
+}
+.composer{
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 12px 32px rgba(35,52,30,.10),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(30px) saturate(190%);
+  -webkit-backdrop-filter:blur(30px) saturate(190%);
+}
+.icon-button,.compose-button,.send-button,.bottom-tab,.edit-chats-button{
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.icon-button:active,.compose-button:active,.send-button:active{
+  transform:scale(.94);
+}
+.compose-button{
+  border:1px solid rgba(255,255,255,.85);
+  background:rgba(225,247,213,.62);
+  box-shadow:0 5px 16px rgba(108,183,70,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.send-button{
+  border:1px solid rgba(255,255,255,.72);
+  background:rgba(166,243,109,.88);
+  box-shadow:0 6px 18px rgba(115,201,67,.22),inset 0 1px 0 rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.modal{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 28px 90px rgba(25,42,21,.18),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(32px) saturate(180%);
+  -webkit-backdrop-filter:blur(32px) saturate(180%);
+}
+.modal-card>input,.profile-preview,.prototype-note{
+  background:rgba(246,250,243,.66);
+  border-color:rgba(255,255,255,.9);
+}
+.toast{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:0 12px 35px rgba(35,52,30,.12),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+}
+@media(max-width:760px){
+  .sidebar,.conversation{
+    background:rgba(248,251,246,.72);
+    backdrop-filter:blur(30px) saturate(185%);
+    -webkit-backdrop-filter:blur(30px) saturate(185%);
+  }
+  .sidebar-header,.conversation-header{
+    background:rgba(255,255,255,.58);
+  }
+  .chat-item.active{background:rgba(177,235,145,.27)}
+  .composer{margin-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .sidebar,.conversation,.sidebar-header,.conversation-header,.search-wrap,.composer,.modal,.toast{
+    background:rgba(255,255,255,.96);
+  }
+}
