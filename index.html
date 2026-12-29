@@ -3,198 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <title>OPTIMARKET</title>
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="description" content="MADON — мессенджер">
+  <title>MADON</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Days+One&family=Manrope:wght@600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=192-opti-custom-picker">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=madon-1">
 </head>
 <body>
-  <div class="opti-splash" id="optiSplash" role="status" aria-label="Загрузка OPTIMARKET"><div class="splash-mark" aria-hidden="true">O</div><span class="splash-caption"><span class="splash-opti"><span class="splash-o">O<span class="splash-droplets" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>PTI</span><span class="splash-market">MARKET</span></span><span class="splash-loader" aria-hidden="true"><i></i></span></div>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="OPTIMARKET">
-        <span class="brand-opti"><span class="brand-o">O</span>PTI</span><span class="brand-market">MARKET</span>
-      </a>
-      <button class="profile-button" id="profileButton" aria-label="Профиль">♙</button>
-    </header>
-
-    <section class="games-section" aria-label="Игровые баннеры OPTIMARKET">
-      <div class="games-window">
-        <div class="games-track" id="gamesTrack">
-          <div class="game-group" id="gameGroupA"></div>
-          <div class="game-group" id="gameGroupB" aria-hidden="true"></div>
+  <main class="messenger" id="messenger">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <a class="brand" href="#" aria-label="MADON">
+          <span class="brand-mark">M</span><span class="brand-name">MADON</span>
+        </a>
+        <div class="header-actions">
+          <button class="icon-button" id="newChatButton" aria-label="Новое сообщение" title="Новое сообщение"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="icon-button" id="menuButton" aria-label="Меню" title="Меню"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <section class="app-shortcuts" aria-label="Игры и приложения">
-      <div class="app-shortcuts-track" id="categoryButtons">
-        <button class="app-shortcut" data-section="roblox" aria-label="Roblox" title="Roblox"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/30/a7/1f/30a71f9b-3ef2-0eee-77b0-fa164a1f4f5f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="chatgpt" aria-label="ChatGPT" title="ChatGPT"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/72/2d/27/722d272a-9d6f-d186-8a92-6a884107df8f/AppIcon-0-0-1x_U007epad-0-0-0-1-0-85-220.png/512x512bb.jpg" alt="ChatGPT"></button>
-        <button class="app-shortcut" data-section="claude" aria-label="Claude" title="Claude"><img src="https://cdn.simpleicons.org/claude/D97757" alt=""></button>
-        <button class="app-shortcut" data-section="pubg" aria-label="PUBG Mobile" title="PUBG Mobile"><img src="https://cdn.framebin.co/api/public/icons/img/iv-25589d61-2d6" alt=""></button>
-        <button class="app-shortcut" data-section="brawl" aria-label="Brawl Stars" title="Brawl Stars"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/06/9c/ab/069cab4d-bf33-454f-8af6-bc53558924d7/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-85-220.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="cs2" aria-label="CS2" title="CS2"><img src="https://www.crshr.fun/images/games/cs2.png" alt=""></button>
-        <button class="app-shortcut" data-section="fortnite" aria-label="Fortnite" title="Fortnite"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/f5/8f/9bf58f21-c585-e524-03cb-097571b8bbdb/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="telegram" aria-label="Telegram" title="Telegram"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt=""></button>
-        <button class="app-shortcut" data-section="gta6" aria-label="GTA 6" title="GTA 6"><img src="https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltb5d92757ac1ee045%2Fblt85290f48382b5b53%2F690dd15c566f85bbe1318079%2Fgta_6_delay_reason_.png%3Fcrop%3D675%2C675%2Cx246%2Cy0&width=1024" alt=""></button>
-        <button class="app-shortcut" data-section="standoff" aria-label="Standoff 2" title="Standoff 2"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/9e/37/a29e3709-5546-bb08-4790-26f11cf37ecc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="matreshka" aria-label="Матрешка РП" title="Матрешка РП"><img src="https://fastly.mwm-storage.mwmcdn.com/raw_files/aabbc87b-a983-45b6-a6c5-7d5e19e6b429?format=webp&amp;height=640" alt=""></button>
-        <button class="app-shortcut" data-section="blackrussia" aria-label="Black Russia" title="Black Russia"><img src="https://images.igdb.com/igdb/image/upload/t_720p/co8w58.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="genshin" aria-label="Genshin Impact" title="Genshin Impact"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="minecraft" aria-label="Minecraft" title="Minecraft"><img src="https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/10/29/2f/10292fd0-d87a-6856-7523-f67fa8051df7/AppIcon-0-1x_U007emarketing-0-85-220-9.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="dota" aria-label="Dota 2" title="Dota 2"><img src="https://cdn.patchbot.io/images/games/dota_2_sm.png" alt=""></button>
-        <button class="app-shortcut" data-section="freefire" aria-label="Free Fire" title="Free Fire"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg" alt=""></button>
-        <button class="app-shortcut" data-section="valorant" aria-label="VALORANT" title="VALORANT"><img src="https://overpowered-prod.s3.us-east-2.amazonaws.com/logos/logovalorant.png" alt=""></button>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск чатов">
+        <kbd>⌘ K</kbd>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Фильтр чатов">
+        <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">Все</button>
+        <button class="filter-chip" data-filter="unread" role="tab" aria-selected="false">Непрочитанные</button>
+        <button class="filter-chip" data-filter="groups" role="tab" aria-selected="false">Группы</button>
+      </div>
+
+      <div class="chat-list" id="chatList" aria-label="Список чатов"></div>
+      <footer class="sidebar-footer">
+        <button class="profile-card" id="profileButton">
+          <span class="avatar avatar-self">R</span>
+          <span class="profile-copy"><strong>Randy</strong><small>Мой профиль</small></span>
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </footer>
+    </aside>
+
+    <section class="conversation" id="conversation" aria-label="Переписка">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-mark">M</div>
+        <h1>Добро пожаловать в MADON</h1>
+        <p>Выберите чат, чтобы начать общение</p>
+        <span class="secure-note"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Ваши разговоры — в одном месте</span>
+      </div>
+
+      <div class="chat-view" id="chatView" hidden>
+        <header class="conversation-header">
+          <button class="icon-button back-button" id="backButton" aria-label="Назад к чатам"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="conversation-person" id="conversationPerson"></div>
+          <div class="conversation-actions">
+            <button class="icon-button" aria-label="Поиск в переписке" title="Поиск в переписке"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+            <button class="icon-button" aria-label="Информация о чате" title="Информация о чате"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg></button>
+          </div>
+        </header>
+        <div class="messages-area" id="messagesArea">
+          <div class="messages-inner" id="messagesInner"></div>
+        </div>
+        <form class="composer" id="composer">
+          <button class="icon-button attach-button" type="button" id="attachButton" aria-label="Прикрепить файл"><svg viewBox="0 0 24 24"><path d="m20.5 11.5-8.8 8.8a5 5 0 0 1-7.1-7.1l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+          <input id="messageInput" type="text" placeholder="Написать сообщение…" autocomplete="off" aria-label="Текст сообщения">
+          <button class="send-button" type="submit" aria-label="Отправить сообщение"><svg viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z"/><path d="M10.2 13.8 21 3"/></svg></button>
+        </form>
       </div>
     </section>
   </main>
 
-  <section class="game-category-page" id="gameCategoryPage" hidden aria-label="Категории игры">
-    <div class="game-category-content">
-      <div class="game-category-top"><button class="game-category-back" id="gameCategoryBack" aria-label="Назад">←</button><span>OPTIMARKET</span></div>
-      <div class="game-category-banner-wrap"><img class="game-category-banner" id="gameCategoryBanner" alt="" loading="eager"></div>
-      <h1 id="gameCategoryTitle">Roblox</h1>
-      <p class="game-category-description">Выбери категорию или посмотри рекомендации</p>
-      <div class="game-category-tabs" id="gameCategoryTabs" role="tablist" aria-label="Категории объявлений"></div>
-      <div class="game-recommendations-heading"><h2 id="gameRecommendationsTitle">Рекомендации</h2><span>ПРЕДЛОЖЕНИЯ</span></div>
-      <div class="listings-grid game-recommendations-grid" id="gameRecommendationsGrid"><p class="listings-empty">Загружаем объявления…</p></div>
-    </div>
-  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <nav class="bottom-dock" id="bottomDock" aria-label="Главное меню" style="--dock-index:0">
-    <span class="dock-glass-indicator" aria-hidden="true"></span>
-    <button class="dock-button is-active" id="dockProfileButton" data-dock="profile" aria-label="Профиль" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"/></svg><span class="dock-label">Профиль</span></button>
-    <button class="dock-button dock-create" id="createButton" data-dock="create" aria-label="Создать объявление"><span class="dock-plus">＋</span><span class="dock-label">Добавить</span></button>
-    <button class="dock-button" id="settingsButton" data-dock="settings" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.3.8l-.2 1.5h-2.2l-.4-1.4a7.5 7.5 0 0 1-1.7 0l-.8 1.2-2-.9.2-1.5a7.6 7.6 0 0 1-1.2-1.2l-1.5.2-.8-2 1.2-.8a7.5 7.5 0 0 1 0-1.7l-1.2-.8.9-2 1.5.2a7.6 7.6 0 0 1 1.2-1.2l-.2-1.5 2-.8.8 1.2a7.5 7.5 0 0 1 1.7 0l.8-1.2 2 .9-.2 1.5a7.6 7.6 0 0 1 1.2 1.2l1.5-.2.8 2-1.2.8a7.5 7.5 0 0 1 0 1.7Z"/></svg><span class="dock-label">Настройки</span></button>
-  </nav>
+  <dialog class="modal" id="newChatModal">
+    <form method="dialog" class="modal-card" id="newChatForm">
+      <button class="modal-close" value="cancel" aria-label="Закрыть">×</button>
+      <span class="eyebrow">MADON / СООБЩЕНИЯ</span>
+      <h2>Новое сообщение</h2>
+      <p>Найдите пользователя по имени или никнейму.</p>
+      <input id="newChatSearch" type="text" placeholder="Имя или @username" autocomplete="off">
+      <div class="suggestions" id="newChatSuggestions"></div>
+      <button class="modal-cancel" value="cancel">Отмена</button>
+    </form>
+  </dialog>
 
-  <div class="modal-backdrop" id="authModal" hidden>
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-      <div class="sheet-handle"></div>
-      <button class="sheet-close" data-close="authModal" aria-label="Закрыть">×</button>
-      <div class="sheet-kicker">АККАУНТ OPTIMARKET</div>
-      <h2 id="authTitle">Войди в свой аккаунт</h2>
-      <p class="sheet-description">Сохраняй избранное, публикуй объявления и управляй покупками.</p>
-      <div class="auth-providers">
-        <button class="provider-button" data-provider="Google"><span class="provider-mark google-mark">G</span>Продолжить с Google</button>
-        <button class="provider-button" data-provider="Яндекс"><span class="provider-mark yandex-mark">Я</span>Продолжить с Яндексом</button>
-        <button class="provider-button" data-provider="Telegram"><span class="provider-mark telegram-mark">➤</span>Продолжить с Telegram</button>
-      </div>
-      <div class="or-divider"><span>или по электронной почте</span></div>
-      <form id="emailAuthForm" class="email-form">
-        <label for="authEmail">Электронная почта</label>
-        <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required>
-        <button class="primary-action" type="submit">Продолжить по почте</button>
-      </form>
-      <p class="fine-print">Безопасная авторизация появится после подключения провайдеров.</p>
-    </section>
-  </div>
+  <dialog class="modal" id="profileModal">
+    <form method="dialog" class="modal-card">
+      <button class="modal-close" value="cancel" aria-label="Закрыть">×</button>
+      <span class="eyebrow">ВАШ АККАУНТ</span>
+      <h2>Профиль</h2>
+      <div class="profile-preview"><span class="avatar avatar-self large">R</span><div><strong>Randy</strong><small>@randy</small></div></div>
+      <p class="prototype-note">Это демонстрационный профиль. Регистрация и настройки аккаунта подключим на следующем этапе.</p>
+      <button class="modal-cancel" value="cancel">Закрыть</button>
+    </form>
+  </dialog>
 
-  <div class="modal-backdrop" id="settingsModal" hidden>
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <div class="sheet-handle"></div>
-      <button class="sheet-close" data-close="settingsModal" aria-label="Закрыть">×</button>
-      <div class="sheet-kicker">ПЕРСОНАЛИЗАЦИЯ</div>
-      <h2 id="settingsTitle">Настройки</h2>
-      <div class="setting-row">
-        <div><strong>Тема оформления</strong><small>Выбери настроение интерфейса</small></div>
-        <div class="theme-switch">
-          <button class="theme-choice active" data-theme="dark">Тёмная</button>
-          <button class="theme-choice" data-theme="light">Светлая</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div><strong>Зелёное свечение</strong><small>Неоновая подсветка элементов</small></div>
-        <button class="toggle-switch active" id="glowToggle" role="switch" aria-checked="true" aria-label="Зелёное свечение"></button>
-      </div>
-      <div class="setting-row">
-        <div><strong>Стеклянные эффекты</strong><small>Прозрачность и размытие панелей</small></div>
-        <button class="toggle-switch active" id="glassToggle" role="switch" aria-checked="true" aria-label="Стеклянные эффекты"></button>
-      </div>
-      <div class="setting-row">
-        <div><strong>Анимации</strong><small>Плавные переходы и движение</small></div>
-        <button class="toggle-switch active" id="motionToggle" role="switch" aria-checked="true" aria-label="Анимации"></button>
-      </div>
-      <button class="secondary-action" id="resetSettings">Сбросить настройки</button>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="createModal" hidden>
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="createTitle">
-      <div class="sheet-handle"></div>
-      <button class="sheet-close" data-close="createModal" aria-label="Закрыть">×</button>
-      <div class="sheet-kicker">ТОРГОВАЯ ПЛОЩАДКА</div>
-      <h2 id="createTitle">Создать объявление</h2>
-      <p class="sheet-description">Выбери, что хочешь выставить на продажу.</p>
-      <form id="listingForm" class="email-form listing-form">
-        <label for="listingGameSelect">Игра или приложение</label>
-        <button class="opti-select-trigger" id="listingGameTrigger" type="button" data-picker="listingGameSelect" aria-haspopup="dialog" aria-expanded="false"><span class="opti-select-value is-placeholder">Выбери игру</span><span class="opti-select-chevron">⌄</span></button><select id="listingGameSelect" class="opti-native-select" tabindex="-1" aria-hidden="true"><option value="">Выбери игру</option><option value="roblox">Roblox</option><option value="fortnite">Fortnite</option><option value="brawl">Brawl Stars</option><option value="genshin">Genshin Impact</option><option value="minecraft">Minecraft</option><option value="standoff">Standoff 2</option><option value="cs2">Counter-Strike 2</option><option value="pubg">PUBG Mobile</option><option value="dota">Dota 2</option><option value="freefire">Free Fire</option><option value="valorant">VALORANT</option><option value="telegram">Telegram</option><option value="gta6">GTA VI</option></select>
-        <label for="listingCategory">Категория</label>
-        <button class="opti-select-trigger is-disabled" id="listingCategoryTrigger" type="button" data-picker="listingCategory" aria-haspopup="dialog" aria-expanded="false" disabled><span class="opti-select-value is-placeholder">Сначала выбери игру</span><span class="opti-select-chevron">⌄</span></button><select id="listingCategory" class="opti-native-select" tabindex="-1" aria-hidden="true" disabled><option value="">Сначала выбери игру</option></select>
-        <label for="listingTitle">Название объявления</label>
-        <input id="listingTitle" maxlength="80" minlength="3" placeholder="Например, Game Pass" required>
-        <label for="listingDescription">Описание</label>
-        <textarea id="listingDescription" maxlength="1000" rows="3" placeholder="Расскажи о предложении"></textarea>
-        <div id="listingGameField" class="listing-field" hidden>
-          <label for="listingGame">Сервер / плейс / режим</label>
-          <input id="listingGame" maxlength="80" placeholder="Например, сервер или плейс Minecraft">
-        </div>
-        <label for="listingPrice">Цена, ₽</label>
-        <input id="listingPrice" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0" required>
-        <label for="listingImage">Ссылка на изображение (необязательно)</label>
-        <input id="listingImage" type="url" placeholder="https://...">
-        <p class="fine-print">Загрузка фотографий с устройства появится после включения хранилища изображений.</p>
-        <button class="primary-action" type="submit">Опубликовать объявление</button>
-        <p class="fine-print">Публикация бесплатная. Оплата и передача товаров проходят вне OPTIMARKET. Не указывай пароли и личные данные.</p>
-      </form>
-    </section>
-  </div>
-
-  <section class="listings-section" id="listingsSection" aria-live="polite" hidden>
-    <div class="listings-heading"><div class="catalog-heading-main"><button id="catalogBack" type="button" aria-label="Назад к категориям">←</button><span>ОБЪЯВЛЕНИЯ</span></div><button id="refreshListings" type="button">Обновить ↻</button></div>
-    <div class="catalog-tools"><input id="listingSearch" type="search" placeholder="Найти товар или игру…" aria-label="Поиск объявлений"><select id="listingSort" aria-label="Сортировка объявлений"><option value="newest">Сначала новые</option><option value="price-low">Сначала дешевле</option><option value="price-high">Сначала дороже</option></select></div>
-    <div id="listingsGrid" class="listings-grid"><p class="listings-empty">Загружаем объявления…</p></div>
-  </section>
-
-  <div class="profile-page" id="profileModal" hidden>
-    <section class="profile-page-content" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-      <div class="profile-page-top"><button class="profile-back" data-close="profileModal" aria-label="Назад">←</button><span>OPTIMARKET</span></div>
-      <div class="sheet-kicker">OPTIMARKET</div>
-      <h2 id="profileTitle">Мой профиль</h2>
-      <div id="profileSummary"><p class="listings-empty">Загружаем профиль…</p></div>
-      <div class="listings-heading"><span>МОИ СДЕЛКИ</span><button id="refreshOrders" type="button">Обновить ↻</button></div>
-      <div id="myOrders"><p class="listings-empty">Загружаем сделки…</p></div>
-      <p class="fine-print">Приём платежей пока не подключён. Деньги не списываются, а выплаты не выполняются. Не отправляй пароли и коды доступа.</p>
-    </section>
-  </div>
-
-  <section class="admin-page" id="adminPage" hidden aria-label="Административная панель">
-    <div class="admin-page-content">
-      <header class="admin-top"><button id="adminBack" type="button" aria-label="Назад">←</button><div><span class="admin-kicker">OPTIMARKET CONTROL</span><h1>Администрирование</h1></div><span class="admin-live-dot"></span></header>
-      <div id="adminIdentity" class="admin-identity"><span class="admin-rank-badge">ADMIN</span><span>Проверяем доступ…</span></div>
-      <nav class="admin-tabs" aria-label="Разделы панели">
-        <button class="admin-tab active" data-admin-tab="overview">Обзор</button><button class="admin-tab" data-admin-tab="staff">Команда</button><button class="admin-tab" data-admin-tab="applications">Заявки</button><button class="admin-tab" data-admin-tab="security">Безопасность</button>
-      </nav>
-      <div class="admin-notice"><strong>Защищённый режим</strong><span>Изменение рангов, FREEZE ALL и технические работы пока заблокированы до подключения и проверки двухфакторной аутентификации.</span></div>
-      <div id="adminContent" class="admin-content"><p class="listings-empty">Загружаем данные панели…</p></div>
-      <div class="admin-footer">OPTIMARKET · ADMIN CONSOLE</div>
-    </div>
-  </section>
-  <div class="opti-picker-backdrop" id="optiPicker" hidden>
-    <section class="opti-picker" role="dialog" aria-modal="true" aria-labelledby="optiPickerTitle">
-      <div class="opti-picker-handle"></div>
-      <div class="opti-picker-head"><div><span class="opti-picker-kicker">OPTIMARKET SELECT</span><h3 id="optiPickerTitle">Выбери игру</h3></div><button class="opti-picker-close" id="optiPickerClose" type="button" aria-label="Закрыть">×</button></div>
-      <label class="opti-picker-search"><span aria-hidden="true">⌕</span><input id="optiPickerSearch" type="search" placeholder="Поиск..." autocomplete="off"></label>
-      <div class="opti-picker-list" id="optiPickerList" role="listbox"></div>
-      <div class="opti-picker-footer"><span class="opti-picker-dot"></span>ТВОЙ ВЫБОР · OPTIMARKET</div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=193-opti-custom-picker"></script>
+  <input type="file" id="fileInput" hidden>
+  <script src="app.js?v=madon-1"></script>
 </body>
 </html>
