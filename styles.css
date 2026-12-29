@@ -143,3 +143,8 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
  .bottom-tabs{height:calc(58px + env(safe-area-inset-bottom));padding:4px 5px calc(4px + env(safe-area-inset-bottom))}
  .bottom-tab{height:48px;font-size:10px}
 }
+
+.chat-list.editing .chat-item{padding-left:42px}
+.chat-list.editing .chat-item:before{content:"";position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);border:1.5px solid #cbd5c5;border-radius:50%;background:#fff}
+.chat-list.editing .chat-item.selected:before{content:"✓";display:grid;place-items:center;border-color:#86d650;background:#86d650;color:#fff;font-size:12px;font-weight:800}
+.chat-list.editing .chat-item:after{left:76px}
