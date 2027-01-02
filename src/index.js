@@ -153,6 +153,17 @@ async function handleTelegramWebhook(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/loveline/me" && request.method === "GET") {
+      const auth = await requireUser(request, env);
+      if (auth.error) return auth.error;
+      return json({ user: {
+        id: auth.user.id,
+        username: auth.user.username || null,
+        first_name: auth.user.first_name || null,
+        last_name: auth.user.last_name || null,
+        telegram_id: String(auth.user.id).replace(/^tg_/, "")
+      } });
+    }
     if (url.pathname === "/api/admin/me" && request.method === "GET") {
       const auth=await requireAdmin(request,env); if(auth.error)return auth.error;
       return json({admin:{rank:auth.staff.rank,status:auth.staff.status,appointedAt:auth.staff.appointed_at,optimarketId:auth.user.optimarketId},controls:auth.state});
