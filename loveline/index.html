@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LOVELINE — находи людей для общения и дружбы.">
+  <title>LOVELINE — meet your people</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="LOVELINE home">LOVE<span>LINE</span><i></i></a>
+      <button class="avatar-button" id="profileShortcut" aria-label="Открыть профиль"><span id="avatarInitial">·</span></button>
+    </header>
+
+    <section class="welcome">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR PEOPLE ARE OUT THERE</div>
+      <h1>Мир становится<br>ближе <em>здесь.</em></h1>
+      <p>Новые знакомства, общение и дружба — без лишнего шума.</p>
+    </section>
+
+    <section class="discovery" id="discoverPanel">
+      <div class="section-heading"><div><span class="section-kicker">DISCOVER</span><h2>Твоя новая история</h2></div><button class="filter-button" id="filterButton" aria-label="Фильтры">☷</button></div>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="peopleSearch" type="search" placeholder="Имя или интерес…" aria-label="Поиск по имени или интересам"><kbd>⌘ K</kbd></div>
+      <div class="feature-card">
+        <div class="feature-orbit orbit-a"></div><div class="feature-orbit orbit-b"></div>
+        <div class="feature-copy"><span class="feature-tag">A LITTLE MORE HUMAN</span><h3>Хорошее общение<br>начинается с «привет».</h3><p>Расскажи о себе — и находи людей, с которыми есть о чём поговорить.</p><button id="completeProfile" class="lime-button">Заполнить профиль <span>↗</span></button></div>
+        <div class="feature-symbol" aria-hidden="true">L<span>·</span></div>
+      </div>
+      <div class="empty-state" id="emptyState"><div class="empty-icon">✳</div><h3>Здесь скоро появятся люди</h3><p>Мы готовим безопасную ленту знакомств. Пока можно авторизоваться и оформить профиль.</p></div>
+    </section>
+
+    <section class="simple-panel" id="likesPanel" hidden><span class="section-kicker">YOUR CONNECTIONS</span><h2>Симпатии</h2><p>Когда появятся первые знакомства, они будут собраны здесь.</p><div class="quiet-icon">♡</div></section>
+    <section class="simple-panel" id="chatsPanel" hidden><span class="section-kicker">MESSAGES</span><h2>Сообщения</h2><p>Личные сообщения появятся после запуска безопасной системы знакомств.</p><div class="quiet-icon">✉</div></section>
+    <section class="simple-panel" id="profilePanel" hidden><span class="section-kicker">YOUR SPACE</span><h2>Твой профиль</h2><div class="profile-card"><div class="profile-avatar" id="profileAvatar">·</div><div><strong id="profileName">Гость LOVELINE</strong><small id="profileHandle">Войди через Telegram</small></div><span class="verified-mark">✦</span></div><div class="profile-note" id="profileNote">Авторизация через Telegram — в один шаг. Пароль от Telegram не нужен.</div><button class="lime-button full" id="loginButton">Продолжить с Telegram <span>↗</span></button></section>
+  </main>
+
+  <nav class="dock" aria-label="Главная навигация">
+    <button class="dock-item active" data-tab="discover" aria-current="page"><span class="dock-icon">⌂</span><small>Главная</small></button>
+    <button class="dock-item" data-tab="likes"><span class="dock-icon">♡</span><small>Симпатии</small></button>
+    <button class="dock-item" data-tab="chats"><span class="dock-icon">▱</span><small>Чаты</small></button>
+    <button class="dock-item" data-tab="profile"><span class="dock-icon">◯</span><small>Профиль</small></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
